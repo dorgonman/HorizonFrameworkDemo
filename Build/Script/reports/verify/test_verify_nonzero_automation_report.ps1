@@ -1,0 +1,184 @@
+Set-StrictMode -Version 2.0
+$ErrorActionPreference = "Stop"
+
+$scriptDirectory = Split-Path -Parent $MyInvocation.MyCommand.Path
+$verifierPath = Join-Path $scriptDirectory "verify_nonzero_automation_report.ps1"
+$tempRoot = Join-Path ([System.IO.Path]::GetTempPath()) (
+    "hfw-nonzero-automation-report-{0}" -f [System.Guid]::NewGuid().ToString("N")
+)
+
+function Get-CurrentPowerShellExecutable {
+    $executableName = "powershell.exe"
+    if ($PSVersionTable.PSEdition -eq "Core") {
+        $executableName = "pwsh.exe"
+    }
+
+    $executablePath = Join-Path $PSHOME $executableName
+    if (Test-Path -LiteralPath $executablePath -PathType Leaf) {
+        return $executablePath
+    }
+
+    throw "unable to resolve the current PowerShell executable"
+}
+
+function Write-Fixture {
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$Path,
+
+        [Parameter(Mandatory = $true)]
+        [string]$Content
+    )
+
+    $utf8WithoutBom = New-Object System.Text.UTF8Encoding($false)
+    [System.IO.File]::WriteAllText($Path, $Content, $utf8WithoutBom)
+}
+
+function Invoke-Verifier {
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$ReportPath
+    )
+
+    $arguments = @(
+        "-NoLogo",
+        "-NoProfile",
+        "-NonInteractive",
+        "-ExecutionPolicy", "Bypass",
+        "-File", $script:verifierPath,
+        "-ReportPath", $ReportPath
+    )
+
+    $savedErrorActionPreference = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = "Continue"
+        $output = & $script:powerShellExecutable @arguments 2>&1
+        $exitCode = $LASTEXITCODE
+    }
+    finally {
+        $ErrorActionPreference = $savedErrorActionPreference
+    }
+
+    $outputText = ($output | ForEach-Object { $_.ToString() }) -join [Environment]::NewLine
+    return [PSCustomObject]@{
+        ExitCode = $exitCode
+        Output = $outputText
+    }
+}
+
+function Assert-VerifierResult {
+    param(
+        [Parameter(Mandatory = $true)]
+        [hashtable]$Case,
+
+        [Parameter(Mandatory = $true)]
+        [PSCustomObject]$Result
+    )
+
+    if ($Case.ShouldPass) {
+        if ($Result.ExitCode -ne 0) {
+            throw "case '$($Case.Name)' exited $($Result.ExitCode): $($Result.Output)"
+        }
+        if ($Result.Output -notlike "*$($Case.Summary)*") {
+            throw "case '$($Case.Name)' omitted summary '$($Case.Summary)': $($Result.Output)"
+        }
+    }
+    elseif ($Result.ExitCode -eq 0) {
+        throw "case '$($Case.Name)' unexpectedly passed: $($Result.Output)"
+    }
+}
+
+if (-not (Test-Path -LiteralPath $verifierPath -PathType Leaf)) {
+    [Console]::Error.WriteLine("[nonzero-automation-report-test] FAIL: verifier script is missing")
+    exit 1
+}
+
+$powerShellExecutable = Get-CurrentPowerShellExecutable
+$cases = @(
+    @{
+        Name = "missing report"
+        Content = $null
+        ShouldPass = $false
+    },
+    @{
+        Name = "malformed report"
+        Content = '{"succeeded":'
+        ShouldPass = $false
+    },
+    @{
+        Name = "absent counters"
+        Content = '{"succeeded":0,"succeededWithWarnings":0,"failed":0,"notRun":0}'
+        ShouldPass = $false
+    },
+    @{
+        Name = "zero selected tests"
+        Content = '{"succeeded":0,"succeededWithWarnings":0,"failed":0,"notRun":0,"inProcess":0}'
+        ShouldPass = $false
+    },
+    @{
+        Name = "non-numeric counter"
+        Content = '{"succeeded":"1","succeededWithWarnings":0,"failed":0,"notRun":0,"inProcess":0}'
+        ShouldPass = $false
+    },
+    @{
+        Name = "negative counter"
+        Content = '{"succeeded":-1,"succeededWithWarnings":0,"failed":2,"notRun":0,"inProcess":0}'
+        ShouldPass = $false
+    },
+    @{
+        Name = "fractional counter"
+        Content = '{"succeeded":1.5,"succeededWithWarnings":0,"failed":0,"notRun":0,"inProcess":0}'
+        ShouldPass = $false
+    },
+    @{
+        Name = "one success"
+        Content = '{"succeeded":1,"succeededWithWarnings":0,"failed":0,"notRun":0,"inProcess":0}'
+        ShouldPass = $true
+        Summary = "selected=1 succeeded=1 succeededWithWarnings=0 failed=0 notRun=0 inProcess=0"
+    },
+    @{
+        Name = "one failure"
+        Content = '{"succeeded":0,"succeededWithWarnings":0,"failed":1,"notRun":0,"inProcess":0}'
+        ShouldPass = $true
+        Summary = "selected=1 succeeded=0 succeededWithWarnings=0 failed=1 notRun=0 inProcess=0"
+    },
+    @{
+        Name = "historical 28 plus 1"
+        Content = '{"succeeded":28,"succeededWithWarnings":0,"failed":1,"notRun":0,"inProcess":0}'
+        ShouldPass = $true
+        Summary = "selected=29 succeeded=28 succeededWithWarnings=0 failed=1 notRun=0 inProcess=0"
+    }
+)
+
+$failureMessage = $null
+$passedCaseCount = 0
+try {
+    [void](New-Item -ItemType Directory -Path $tempRoot)
+    foreach ($case in $cases) {
+        $reportPath = Join-Path $tempRoot (($case.Name -replace "[^A-Za-z0-9]+", "-") + ".json")
+        if ($null -ne $case.Content) {
+            Write-Fixture -Path $reportPath -Content $case.Content
+        }
+
+        $result = Invoke-Verifier -ReportPath $reportPath
+        Assert-VerifierResult -Case $case -Result $result
+        $passedCaseCount++
+        [Console]::Out.WriteLine("[nonzero-automation-report-test] PASS: {0}", $case.Name)
+    }
+}
+catch {
+    $failureMessage = $_.Exception.Message
+}
+finally {
+    if (Test-Path -LiteralPath $tempRoot) {
+        Remove-Item -LiteralPath $tempRoot -Recurse -Force
+    }
+}
+
+if ($null -ne $failureMessage) {
+    [Console]::Error.WriteLine("[nonzero-automation-report-test] FAIL: {0}", $failureMessage)
+    exit 1
+}
+
+[Console]::Out.WriteLine("[nonzero-automation-report-test] PASS: {0} cases", $passedCaseCount)
+exit 0
