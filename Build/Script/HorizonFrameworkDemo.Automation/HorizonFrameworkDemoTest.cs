@@ -20,7 +20,7 @@ namespace UnrealGame
 		public string AdditionalCommandLine2 = "-d3d12";
 		
 		[AutoParam]
-		public string ExecCmds = "automation RunTests StartsWith:Plugin+StartsWith:_Game+StartsWith:Project.Functional Tests;Quit";
+		public string ExecCmds = "Automation RunTests Plugin.HorizonFramework;Quit";
         
 
         /// <summary>
@@ -55,7 +55,7 @@ namespace UnrealGame
 			// Set ExecCmds BEFORE RequireRole — RequireRole internally calls ApplyToConfig()
 			// which builds the client command line. If we set ExecCmds first, the value
 			// is already present when the command line is constructed.
-			Config.ExecCmds = "automation RunTests StartsWith:Plugin+StartsWith:_Game+StartsWith:Project.Functional Tests;Quit";
+			Config.ExecCmds = "Automation RunTests Plugin.HorizonFramework;Quit";
 
 			if (ClientCount > 0)
 			{
