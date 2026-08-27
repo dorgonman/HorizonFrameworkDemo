@@ -1,0 +1,7 @@
+test.default_filter = "HorizonFrameworkDemoTest"
+
+[test.suites]
+full = "Plugin.HorizonFramework"
+
+[test.required]
+full = "HorizonFramework lifecycle and runtime contracts are required."

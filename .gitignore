@@ -71,4 +71,5 @@ EditorOpenOrder.log
 /.vsconfig
 *.props
 /.kano/cache/
-.kano/
+.kano/*
+!.kano/kano_cpp_test_config.toml
