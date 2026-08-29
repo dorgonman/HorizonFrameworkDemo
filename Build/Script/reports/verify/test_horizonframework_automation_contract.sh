@@ -11,6 +11,12 @@ PRODUCT_CS_NODE="${REPO_ROOT}/Build/Script/HorizonFrameworkDemo.Automation/Horiz
 EXPECTED_NODE="HorizonFrameworkDemoTest"
 NARROW_COMMAND="Automation RunTests Plugin.HorizonFramework;Quit"
 BROAD_COMMAND="StartsWith:Plugin+StartsWith:_Game+StartsWith:Project.Functional Tests"
+EDITOR_ROLE="Config.RequireRole(UnrealTargetRole.Editor);"
+CLIENT_ROLE="UnrealTargetRole.Client"
+SERVER_ROLE="UnrealTargetRole.Server"
+CLIENT_COUNT_PARAM='ParseValue("numclients"'
+SERVER_PARAM='ParseParam("server")'
+MAX_DURATION="Config.MaxDuration = 5 * 600;"
 NATIVE_REPORT_NORMALIZATION='KANOBUILD_TEST_RESULT_REPORT_DIRECTORY="$(build_native_path "${KANOBUILD_TEST_RESULT_REPORT_DIRECTORY}")"'
 
 fail() { printf 'FAIL: %s\n' "$*" >&2; exit 1; }
@@ -59,5 +65,11 @@ assert_contains "Build/Script/win64/editor/test.sh" "${WRAPPER_BODY}" "${NATIVE_
 CS_BODY="$(cat "${PRODUCT_CS_NODE}")"
 assert_contains "Build/Script/HorizonFrameworkDemo.Automation/HorizonFrameworkDemoTest.cs" "${CS_BODY}" "${NARROW_COMMAND}"
 assert_not_contains "Build/Script/HorizonFrameworkDemo.Automation/HorizonFrameworkDemoTest.cs" "${CS_BODY}" "${BROAD_COMMAND}"
+assert_contains "Build/Script/HorizonFrameworkDemo.Automation/HorizonFrameworkDemoTest.cs editor role" "${CS_BODY}" "${EDITOR_ROLE}"
+assert_not_contains "Build/Script/HorizonFrameworkDemo.Automation/HorizonFrameworkDemoTest.cs client role" "${CS_BODY}" "${CLIENT_ROLE}"
+assert_not_contains "Build/Script/HorizonFrameworkDemo.Automation/HorizonFrameworkDemoTest.cs server role" "${CS_BODY}" "${SERVER_ROLE}"
+assert_not_contains "Build/Script/HorizonFrameworkDemo.Automation/HorizonFrameworkDemoTest.cs client count" "${CS_BODY}" "${CLIENT_COUNT_PARAM}"
+assert_not_contains "Build/Script/HorizonFrameworkDemo.Automation/HorizonFrameworkDemoTest.cs server parameter" "${CS_BODY}" "${SERVER_PARAM}"
+assert_contains "Build/Script/HorizonFrameworkDemo.Automation/HorizonFrameworkDemoTest.cs timeout" "${CS_BODY}" "${MAX_DURATION}"
 
 printf '[test_horizonframework_automation_contract] PASS\n'

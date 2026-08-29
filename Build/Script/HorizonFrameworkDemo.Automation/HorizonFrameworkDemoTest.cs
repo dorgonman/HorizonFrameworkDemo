@@ -46,28 +46,14 @@ namespace UnrealGame
 
 		public override HorizonFrameworkDemoTestConfig GetConfiguration()
 		{
-			// just need a single client
 			HorizonFrameworkDemoTestConfig Config = base.GetConfiguration();
 			Config.MaxDuration = 5 * 600;		// 5min should be plenty
-			int ClientCount = Context.TestParams.ParseValue("numclients", 1);
-			bool WithServer = Context.TestParams.ParseParam("server");
 
-			// Set ExecCmds BEFORE RequireRole — RequireRole internally calls ApplyToConfig()
-			// which builds the client command line. If we set ExecCmds first, the value
+			// Set ExecCmds before RequireRole because RequireRole calls ApplyToConfig,
+			// which builds the editor command line. If we set ExecCmds first, the value
 			// is already present when the command line is constructed.
 			Config.ExecCmds = "Automation RunTests Plugin.HorizonFramework;Quit";
-
-			if (ClientCount > 0)
-			{
-				Config.RequireRoles(UnrealTargetRole.Client, ClientCount);
-			}
-
-			if (WithServer)
-			{
-				Config.RequireRoles(UnrealTargetRole.Server, 1);
-			}
-
-			UnrealTestRole ClientRole = Config.RequireRole(UnrealTargetRole.Client);
+			Config.RequireRole(UnrealTargetRole.Editor);
 
 			return Config;
 		}
