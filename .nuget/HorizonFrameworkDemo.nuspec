@@ -17,6 +17,7 @@
         <!-- A readme.txt to display when the package is installed -->
   </metadata>
   <files>
-        <file src="**" target="" />
+        <file src="Binaries\**\*" target="Binaries" />
+        <file src="Plugins\**\*" target="Plugins" />
   </files>
 </package>
