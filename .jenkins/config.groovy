@@ -100,6 +100,7 @@ def projectConfig() {
         // === Test + Coverage ===
         bRunTestWin64Standalone: true,
         coverageFormat:     ['xml', 'html'],
+        coverageProvider:   'opencppcoverage',
         buildConfiguration: 'Development',
         bDeploySentrySymbols: false,
         bDeploySentryForeignUnrealEngineSymbols: false,
