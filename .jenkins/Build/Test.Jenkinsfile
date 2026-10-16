@@ -12,6 +12,8 @@ pipeline {
 
     environment {
         // Framework's native coverage export needs more time after Gauntlet has exited.
+        // Prevent ShaderCompileWorker children from outliving the app while OpenCppCoverage tracks children.
+        KANOBUILD_GAUNTLET_ADDITIONAL_COMMAND_LINE = '-noshaderworker'
         KANOBUILD_GAUNTLET_TIMEOUT_SECONDS = '7200'
         KANOBUILD_OPENCPPCOVERAGE_VERBOSE = '0'
     }
