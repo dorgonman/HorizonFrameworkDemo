@@ -13,6 +13,7 @@ pipeline {
     environment {
         // Framework's native coverage export needs more time after Gauntlet has exited.
         KANOBUILD_GAUNTLET_TIMEOUT_SECONDS = '7200'
+        KANOBUILD_OPENCPPCOVERAGE_VERBOSE = '0'
     }
 
     triggers {
@@ -51,50 +52,60 @@ pipeline {
 
         // === Test ===
         booleanParam name: 'bRunTestWin64Standalone', defaultValue: true, description: 'Run Win64 standalone tests'
+        booleanParam(
+            name: 'bEnableOpenCppCoverageDiagnostics',
+            defaultValue: false,
+            description: 'Enable bounded OpenCppCoverage diagnostic trace'
+        )
     }
 
     stages {
         stage('Build and Test') {
             steps {
                 script {
-                    unrealPipelineFromProjectConfig(
-                        bootstrapAgentLabel: 'lightweight',
-                        projectConfigPath: '.jenkins/config.groovy',
-                        configOverrides: [
-                            // Platform
-                            bBuildStandaloneWin64: params.bBuildStandaloneWin64,
-                            bBuildServerWin64: params.bBuildServerWin64,
-                            bBuildStandaloneAndroid: params.bBuildStandaloneAndroid,
-                            bBuildServerAndroid: params.bBuildServerAndroid,
-                            bBuildStandaloneIOS: params.bBuildStandaloneIOS,
-                            bBuildServerIOS: params.bBuildServerIOS,
-                            bBuildStandaloneMac: params.bBuildStandaloneMac,
-                            bBuildServerMac: params.bBuildServerMac,
-                            bBuildStandaloneXSX: params.bBuildStandaloneXSX,
-                            bBuildServerXSX: params.bBuildServerXSX,
-                            bBuildStandalonePS5: params.bBuildStandalonePS5,
-                            bBuildServerPS5: params.bBuildServerPS5,
-                            bBuildStandaloneSwitch2: params.bBuildStandaloneSwitch2,
-                            bBuildServerSwitch2: params.bBuildServerSwitch2,
-                            bBuildStandaloneLinux: params.bBuildStandaloneLinux,
-                            bBuildServerLinux: params.bBuildServerLinux,
-                            // Plugin
-                            bValidatePlugins: params.bValidatePlugins,
-                            bBuildPluginWin64: params.bBuildPluginWin64,
-                            bBuildPluginAndroid: params.bBuildPluginAndroid,
-                            bBuildPluginIOS: params.bBuildPluginIOS,
-                            bBuildPluginMac: params.bBuildPluginMac,
-                            bBuildPluginXSX: params.bBuildPluginXSX,
-                            bBuildPluginPS5: params.bBuildPluginPS5,
-                            bBuildPluginSwitch2: params.bBuildPluginSwitch2,
-                            bBuildPluginLinux: params.bBuildPluginLinux,
-                            // Test
-                            bRunTestWin64Standalone: params.bRunTestWin64Standalone,
-                            // Config
-                            buildConfiguration: 'Development',
-                            workspaceSlot: 'Test',
-                        ]
-                    )
+                    def coverageEnvironment = params.bEnableOpenCppCoverageDiagnostics
+                        ? ['KANOBUILD_GAUNTLET_TIMEOUT_SECONDS=900', 'KANOBUILD_OPENCPPCOVERAGE_VERBOSE=1']
+                        : ['KANOBUILD_GAUNTLET_TIMEOUT_SECONDS=7200', 'KANOBUILD_OPENCPPCOVERAGE_VERBOSE=0']
+                    withEnv(coverageEnvironment) {
+                        unrealPipelineFromProjectConfig(
+                            bootstrapAgentLabel: 'lightweight',
+                            projectConfigPath: '.jenkins/config.groovy',
+                            configOverrides: [
+                                // Platform
+                                bBuildStandaloneWin64: params.bBuildStandaloneWin64,
+                                bBuildServerWin64: params.bBuildServerWin64,
+                                bBuildStandaloneAndroid: params.bBuildStandaloneAndroid,
+                                bBuildServerAndroid: params.bBuildServerAndroid,
+                                bBuildStandaloneIOS: params.bBuildStandaloneIOS,
+                                bBuildServerIOS: params.bBuildServerIOS,
+                                bBuildStandaloneMac: params.bBuildStandaloneMac,
+                                bBuildServerMac: params.bBuildServerMac,
+                                bBuildStandaloneXSX: params.bBuildStandaloneXSX,
+                                bBuildServerXSX: params.bBuildServerXSX,
+                                bBuildStandalonePS5: params.bBuildStandalonePS5,
+                                bBuildServerPS5: params.bBuildServerPS5,
+                                bBuildStandaloneSwitch2: params.bBuildStandaloneSwitch2,
+                                bBuildServerSwitch2: params.bBuildServerSwitch2,
+                                bBuildStandaloneLinux: params.bBuildStandaloneLinux,
+                                bBuildServerLinux: params.bBuildServerLinux,
+                                // Plugin
+                                bValidatePlugins: params.bValidatePlugins,
+                                bBuildPluginWin64: params.bBuildPluginWin64,
+                                bBuildPluginAndroid: params.bBuildPluginAndroid,
+                                bBuildPluginIOS: params.bBuildPluginIOS,
+                                bBuildPluginMac: params.bBuildPluginMac,
+                                bBuildPluginXSX: params.bBuildPluginXSX,
+                                bBuildPluginPS5: params.bBuildPluginPS5,
+                                bBuildPluginSwitch2: params.bBuildPluginSwitch2,
+                                bBuildPluginLinux: params.bBuildPluginLinux,
+                                // Test
+                                bRunTestWin64Standalone: params.bRunTestWin64Standalone,
+                                // Config
+                                buildConfiguration: 'Development',
+                                workspaceSlot: 'Test',
+                            ]
+                        )
+                    }
                 }
             }
         }
