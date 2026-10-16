@@ -10,6 +10,11 @@ pipeline {
         skipDefaultCheckout(true)
     }
 
+    environment {
+        // Framework's native coverage export needs more time after Gauntlet has exited.
+        KANOBUILD_GAUNTLET_TIMEOUT_SECONDS = '7200'
+    }
+
     triggers {
         pollSCM('H H * * *')
     }
