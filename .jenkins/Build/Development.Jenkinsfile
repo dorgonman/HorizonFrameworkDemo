@@ -8,6 +8,8 @@ pipeline {
 
     environment {
         UNREAL_BUILD_MACHINE = '1'
+        // Prevent ShaderCompileWorker children from outliving the app while OpenCppCoverage tracks children.
+        KANOBUILD_GAUNTLET_ADDITIONAL_COMMAND_LINE = '-noshaderworker'
     }
 
     options {
