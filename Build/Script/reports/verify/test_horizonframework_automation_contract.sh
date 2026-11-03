@@ -11,7 +11,6 @@ PRODUCT_CS_NODE="${REPO_ROOT}/Build/Script/HorizonFrameworkDemo.Automation/Horiz
 EXPECTED_SUITE="full"
 EXPECTED_FILTER="Plugin.HorizonFramework"
 EXPECTED_TIMEOUT_SECONDS="3000"
-NARROW_COMMAND="Automation RunTests Plugin.HorizonFramework;Quit"
 BROAD_COMMAND="StartsWith:Plugin+StartsWith:_Game+StartsWith:Project.Functional Tests"
 EDITOR_ROLE="Config.RequireRole(UnrealTargetRole.Editor);"
 CLIENT_ROLE="UnrealTargetRole.Client"
@@ -92,7 +91,11 @@ assert_contains "Build/Script/win64/editor/test.sh" "${WRAPPER_BODY}" "KANOBUILD
 assert_contains "Build/Script/win64/editor/test.sh" "${WRAPPER_BODY}" "${NATIVE_REPORT_NORMALIZATION}"
 
 CS_BODY="$(cat "${PRODUCT_CS_NODE}")"
-assert_contains "Build/Script/HorizonFrameworkDemo.Automation/HorizonFrameworkDemoTest.cs" "${CS_BODY}" "${NARROW_COMMAND}"
+CS_BODY_LOWER="${CS_BODY,,}"
+assert_not_contains "C# node command field" "${CS_BODY_LOWER}" 'public string execcmds'
+assert_not_contains "C# node command assignment" "${CS_BODY_LOWER}" 'config.execcmds'
+assert_not_contains "C# node command injection" "${CS_BODY_LOWER}" '-execcmds'
+assert_contains "C# node forced log flush" "${CS_BODY}" '" -FORCELOGFLUSH"'
 assert_not_contains "Build/Script/HorizonFrameworkDemo.Automation/HorizonFrameworkDemoTest.cs" "${CS_BODY}" "${BROAD_COMMAND}"
 assert_contains "Build/Script/HorizonFrameworkDemo.Automation/HorizonFrameworkDemoTest.cs editor role" "${CS_BODY}" "${EDITOR_ROLE}"
 assert_not_contains "Build/Script/HorizonFrameworkDemo.Automation/HorizonFrameworkDemoTest.cs client role" "${CS_BODY}" "${CLIENT_ROLE}"

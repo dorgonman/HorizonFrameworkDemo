@@ -19,9 +19,6 @@ namespace UnrealGame
 		[AutoParam]
 		public string AdditionalCommandLine2 = "-d3d12";
 		
-		[AutoParam]
-		public string ExecCmds = "Automation RunTests Plugin.HorizonFramework;Quit";
-        
 
         /// <summary>
         /// Applies these options to the provided app config
@@ -31,7 +28,7 @@ namespace UnrealGame
 		{
 			base.ApplyToConfig(AppConfig, ConfigRole, OtherRoles);
 
-			AppConfig.CommandLine += " -ExecCmds=\"" + ExecCmds + "\" -FORCELOGFLUSH";
+			AppConfig.CommandLine += " -FORCELOGFLUSH";
 			AppConfig.CommandLine += AdditionalCommandLine;
 			AppConfig.CommandLine += AdditionalCommandLine2;
 			
@@ -49,10 +46,6 @@ namespace UnrealGame
 			HorizonFrameworkDemoTestConfig Config = base.GetConfiguration();
 			Config.MaxDuration = 5 * 600;		// 5min should be plenty
 
-			// Set ExecCmds before RequireRole because RequireRole calls ApplyToConfig,
-			// which builds the editor command line. If we set ExecCmds first, the value
-			// is already present when the command line is constructed.
-			Config.ExecCmds = "Automation RunTests Plugin.HorizonFramework;Quit";
 			Config.RequireRole(UnrealTargetRole.Editor);
 
 			return Config;
