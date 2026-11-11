@@ -17,7 +17,7 @@ CLIENT_ROLE="UnrealTargetRole.Client"
 SERVER_ROLE="UnrealTargetRole.Server"
 CLIENT_COUNT_PARAM='ParseValue("numclients"'
 SERVER_PARAM='ParseParam("server")'
-MAX_DURATION="Config.MaxDuration = 5 * 600;"
+MAX_DURATION='Config.MaxDuration = Context.TestParams.ParseValue("MaxDuration", 3000);'
 NATIVE_REPORT_NORMALIZATION='KANOBUILD_TEST_RESULT_REPORT_DIRECTORY="$(build_native_path "${KANOBUILD_TEST_RESULT_REPORT_DIRECTORY}")"'
 
 fail() { printf 'FAIL: %s\n' "$*" >&2; exit 1; }

@@ -5,6 +5,7 @@ Saved
 *.opensdf
 *.sdf
 *.sln
+*.slnx
 *.suo
 *.xcodeproj
 *.xcworkspace
@@ -53,6 +54,7 @@ Saved
 /Build/TVOS/FileOpenOrder/CookerOpenOrder.log
 /Build/TVOSClient/FileOpenOrder/CookerOpenOrder.log
 /Build/Windows/FileOpenOrder/CookerOpenOrder.log
+/Build/Windows/ChunkLayerInfo/
 /Build/WindowsClient/FileOpenOrder/CookerOpenOrder.log
 /Build/WindowsServer/FileOpenOrder/CookerOpenOrder.log
 /Content/NonUFS/Copy/Game.version

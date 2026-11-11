@@ -1,41 +1,60 @@
 # AGENTS.md — HorizonFrameworkDemo
 
-Unreal Engine 5.7 plugin demo project. Build/test via `Build/Script/` local overrides and `Build/Base/Script/` shared scripts.
+Unreal Engine 5.9 plugin demo project. Build/test via `Build/Script/` local overrides and `Build/Base/Script/` shared scripts.
 
 ## Quick Start
 
-From repo root (Git Bash on Windows):
+Initialize the pinned submodules from the repository root:
 ```sh
-./git_submodule_update.sh
-./git_checkout_main.sh
+git submodule update --init --recursive
 ```
 
 ## Build Commands
 
-Run from Git Bash on Windows unless noted otherwise.
+Use the shared Pixi manifest from the repository root. Set the engine only in the
+current process; ambient `UNREAL_ENGINE_ROOT` may point at another source checkout.
 
-**Plugin (Shipping):**
-```sh
-./Build/Script/win64/plugin/shipping.sh
+```powershell
+$env:UNREAL_ENGINE_ROOT = 'H:/EpicGames/Installed/UE_5.9'
+$env:KANOBUILD_PROJECT_ROOT = (Get-Location).Path.Replace('\', '/')
+$env:PROJECT_NAME = 'HorizonFrameworkDemo'
+$env:PROJECT_BRANCH = 'dev/5.9'
+$env:KANOBUILD_SKIP_SUBST = '1'
+pixi run --manifest-path Build/Base/pixi.toml build-win64-editor-development
+pixi run --manifest-path Build/Base/pixi.toml build-win64-standalone-development
+pixi run --manifest-path Build/Base/pixi.toml build-win64-plugin-shipping
 ```
 
-**Standalone (Development):**
-```sh
-./Build/Base/Script/win64/standalone/development.sh
-```
+`PROJECT_NAME` comes from `HorizonFrameworkDemo.uproject`, even when the checkout
+directory is named `HorizonFrameworkDemo2`. Leave `KANOBUILD_UBT_ARGS` and
+`PROJECT_UBT_ARGS` unset so Unreal selects its supported compiler.
+
+After changing engines, regenerate Visual Studio project files with the selected
+engine's UnrealBuildTool. UE 5.9 generates ignored `.sln` and `.slnx` files.
+The Automation C# project imports generated `.csproj.props`, prefers UBT's
+`EngineDir`, then falls back to `UNREAL_ENGINE_ROOT`. Installed engines use
+prebuilt AutomationTool DLLs automatically.
+
+See `docs/installed-engine-upgrade-sop.md` for the validated installed-engine
+commands, evidence locations, and remaining validation limits.
 
 ## Test Commands
 
 **Run full test suite:**
-```sh
-./Build/Script/win64/editor/test.sh
+```powershell
+$env:KANOBUILD_GAUNTLET_TEST_SUITE = 'full'
+$env:KANOBUILD_GAUNTLET_TEST_NODE_NAME = 'HorizonFrameworkDemoTest'
+$env:KANOBUILD_ALLOW_EXTERNAL_GAUNTLET_TEST_NODE = '1'
+pixi run --manifest-path Build/Base/pixi.toml run-win64-editor-gauntlet-test-no-coverage
 ```
 
-**Run single automation test:**
-```sh
-export EXTRA_PARAMETERS='-ExecCmds="Automation RunTests Plugin.HorizonFramework; Quit"'
-AUTOMATION_TEST_FILTER='Plugin.HorizonFramework' ./Build/Script/win64/editor/test.sh
-```
+The full suite routes to `Plugin.HorizonFramework` with a 3000-second timeout.
+The C# node keeps that default and accepts `KANOBUILD_GAUNTLET_EXTRA_ARGS=-MaxDuration=<seconds>`.
+Do not inject competing `ExecCmds`; the semantic suite owns the Automation command.
+The shared wrapper creates a certified project junction on the engine drive.
+Keep custom Gauntlet temp, user, and report roots under that junction to preserve
+Unreal's relative runtime paths. Disable MCP auto-start for a validation run with
+`KANOBUILD_GAUNTLET_ADDITIONAL_COMMAND_LINE=-ini:EditorPerProjectUserSettings:[/Script/ModelContextProtocol.ModelContextProtocolSettings]:bAutoStartServer=False`.
 
 Available tests (from `Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Test/`):
 - `Plugin.HorizonFramework`

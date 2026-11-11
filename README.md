@@ -25,7 +25,7 @@ How to Run Demo Project before purchase:(Only for Win64 editor build, no source 
 ----------------------------------------------  
 <h2 align="center">				
 			HorizonFrameworkPlugin<br>
-					5.8.0   <br>
+					5.9.0   <br>
 			http://dorgon.horizon-studio.net  <br>
 				dorgonman@hotmail.com  <br>
 </h2>
@@ -36,7 +36,10 @@ How to Run Demo Project before purchase:(Only for Win64 editor build, no source 
 -----------------------  
 System Requirements
 -----------------------  
-Supported UnrealEngine version: 4.18-5.8
+Supported UnrealEngine version: 4.18-5.9
+
+See [Installed Engine Upgrade SOP](docs/installed-engine-upgrade-sop.md) for UE 5.9 build,
+test, package commands, and validation evidence.
 
 
 -----------------------
@@ -130,6 +133,13 @@ email: dorgonman@hotmail.com
 -----------------------
  Version History
 -----------------------
+
+*5.9.0
+
+* Update to 5.9.0
+
+* Win64 Development validation passed: 43/43 plugin tests and Game cook, Pak, stage, and archive,
+  with zero test or cook warnings.
 
 *5.8.0
 

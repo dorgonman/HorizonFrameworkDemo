@@ -30,7 +30,7 @@ namespace UnrealGame
 
 			AppConfig.CommandLine += " -FORCELOGFLUSH";
 			AppConfig.CommandLine += AdditionalCommandLine;
-			AppConfig.CommandLine += AdditionalCommandLine2;
+			AppConfig.CommandLine += " " + AdditionalCommandLine2;
 			
 	
 		}
@@ -44,7 +44,7 @@ namespace UnrealGame
 		public override HorizonFrameworkDemoTestConfig GetConfiguration()
 		{
 			HorizonFrameworkDemoTestConfig Config = base.GetConfiguration();
-			Config.MaxDuration = 5 * 600;		// 5min should be plenty
+			Config.MaxDuration = Context.TestParams.ParseValue("MaxDuration", 3000);
 
 			Config.RequireRole(UnrealTargetRole.Editor);
 
