@@ -65,7 +65,7 @@ Saved
 /Build/**/obj/Development
 .vs
 /Build/WindowsNoEditor/FileOpenOrder/EditorOpenOrder.log
-Releases
+/Releases/
 /LastCoverageResults.log
 /Build/Script/**/bin/
 /Build/Script/**/obj/
