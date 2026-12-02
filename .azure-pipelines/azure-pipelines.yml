@@ -22,6 +22,10 @@ variables:
     value: '.'
   - name: AZP_AGENT_ALLOW_WORK_DIRECTORY_REPOSITORIES
     value: "true"
+  - name: KANOBUILD_GAUNTLET_TEST_SUITE
+    value: runtime
+  - name: KANOBUILD_ALLOW_EXTERNAL_GAUNTLET_TEST_NODE
+    value: '1'
 
 
 parameters:
@@ -81,9 +85,8 @@ jobs:
 
     - template: job/verify-plugin-build.yml@templates
       parameters:
-        # Framework automation runs in the Jenkins Test job. This template's
-        # legacy Standalone runner cannot resolve the current Build/Base scripts.
-        bRunAutomationTest: false
+        bRunAutomationTest: true
+        gauntletTestName: HorizonFrameworkDemoTest
         bCleanSCM: ${{ parameters.bCleanSCM }}
         bBuildWin64: ${{ parameters.bBuildWin64 }}
         bBuildPluginWin64: ${{ parameters.bBuildPluginWin64 }}

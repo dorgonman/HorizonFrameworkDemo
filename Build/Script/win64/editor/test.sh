@@ -63,6 +63,7 @@ if [[ "${KANOBUILD_GAUNTLET_TEST_SUITE}" == "full" ]]; then
         Plugin.HorizonFramework.Materials.EditorInstanceReregistration
         Plugin.HorizonFramework.Tutorial.FirstRun.SaveContract
     )
-    POWERSHELL_ARGS+=(-RequiredCaseList "$(IFS=,; echo "${REQUIRED_CASES[*]}")")
+    # Guard the qualified inventory floor while allowing new product cases.
+    POWERSHELL_ARGS+=(-MinimumExecutedCount 43 -RequiredCaseList "$(IFS=,; echo "${REQUIRED_CASES[*]}")")
 fi
 "${POWERSHELL_BIN}" "${POWERSHELL_ARGS[@]}"

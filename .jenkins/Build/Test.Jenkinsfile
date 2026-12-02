@@ -11,10 +11,8 @@ pipeline {
     }
 
     environment {
-        // Outer coverage process budget in seconds, including export after Gauntlet exits.
         // Prevent ShaderCompileWorker children from outliving the app while OpenCppCoverage tracks children.
         KANOBUILD_GAUNTLET_ADDITIONAL_COMMAND_LINE = '-noshaderworker'
-        KANOBUILD_GAUNTLET_TIMEOUT_SECONDS = '7200'
         KANOBUILD_GAUNTLET_TEST_NODE_NAME = 'HorizonFrameworkDemoTest'
         KANOBUILD_ALLOW_EXTERNAL_GAUNTLET_TEST_NODE = '1'
     }
@@ -66,8 +64,11 @@ pipeline {
         stage('Build and Test') {
             steps {
                 script {
-                    def coverageVerbose = params.bEnableOpenCppCoverageDiagnostics ? '1' : '0'
-                    withEnv(["KANOBUILD_OPENCPPCOVERAGE_VERBOSE=${coverageVerbose}"]) {
+                    // Outer coverage wrapper budget in seconds. The node owns MaxDuration.
+                    def coverageEnvironment = params.bEnableOpenCppCoverageDiagnostics
+                        ? ['KANOBUILD_GAUNTLET_TIMEOUT_SECONDS=900', 'KANOBUILD_OPENCPPCOVERAGE_VERBOSE=1']
+                        : ['KANOBUILD_GAUNTLET_TIMEOUT_SECONDS=7200', 'KANOBUILD_OPENCPPCOVERAGE_VERBOSE=0']
+                    withEnv(coverageEnvironment) {
                         unrealPipelineFromProjectConfig(
                             bootstrapAgentLabel: 'lightweight',
                             projectConfigPath: '.jenkins/config.groovy',

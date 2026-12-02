@@ -39,7 +39,9 @@ function Invoke-Verifier {
         [Parameter(Mandatory = $true)]
         [string]$ReportPath,
 
-        [string]$RequiredCaseList = ""
+        [string]$RequiredCaseList = "",
+
+        [int]$MinimumExecutedCount = 1
     )
 
     $arguments = @(
@@ -48,7 +50,8 @@ function Invoke-Verifier {
         "-NonInteractive",
         "-ExecutionPolicy", "Bypass",
         "-File", $script:verifierPath,
-        "-ReportPath", $ReportPath
+        "-ReportPath", $ReportPath,
+        "-MinimumExecutedCount", "$MinimumExecutedCount"
     )
     if ($RequiredCaseList) {
         $arguments += @("-RequiredCaseList", $RequiredCaseList)
@@ -183,6 +186,20 @@ $cases = @(
         RequiredCaseList = "Plugin.Example.Required"
         ShouldPass = $true
         Summary = "selected=1 succeeded=1 succeededWithWarnings=0 failed=0 notRun=0 inProcess=0"
+    },
+    @{
+        Name = "partial suite"
+        Content = '{"succeeded":3,"succeededWithWarnings":0,"failed":0,"notRun":0,"inProcess":0}'
+        MinimumExecutedCount = 43
+        ShouldPass = $false
+        Error = "expected at least 43"
+    },
+    @{
+        Name = "inflated counters"
+        Content = '{"succeeded":2,"succeededWithWarnings":0,"failed":0,"notRun":0,"inProcess":0,"tests":[{"state":"Success","fullTestPath":"Plugin.Example.Required"}]}'
+        RequiredCaseList = "Plugin.Example.Required"
+        ShouldPass = $false
+        Error = "successful case inventory does not match"
     }
 )
 
@@ -196,7 +213,11 @@ try {
             Write-Fixture -Path $reportPath -Content $case.Content
         }
 
-        $result = Invoke-Verifier -ReportPath $reportPath -RequiredCaseList $case["RequiredCaseList"]
+        $verifierArguments = @{ ReportPath = $reportPath; RequiredCaseList = $case["RequiredCaseList"] }
+        if ($case.ContainsKey("MinimumExecutedCount")) {
+            $verifierArguments.MinimumExecutedCount = $case.MinimumExecutedCount
+        }
+        $result = Invoke-Verifier @verifierArguments
         Assert-VerifierResult -Case $case -Result $result
         $passedCaseCount++
         [Console]::Out.WriteLine("[nonzero-automation-report-test] PASS: {0}", $case.Name)

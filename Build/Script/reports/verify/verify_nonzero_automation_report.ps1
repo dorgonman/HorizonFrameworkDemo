@@ -4,7 +4,10 @@ param(
     [ValidateNotNullOrEmpty()]
     [string]$ReportPath,
 
-    [string]$RequiredCaseList = ""
+    [string]$RequiredCaseList = "",
+
+    [ValidateRange(1, [int]::MaxValue)]
+    [int]$MinimumExecutedCount = 1
 )
 
 Set-StrictMode -Version 2.0
@@ -97,6 +100,10 @@ try {
         }
     }
 
+    if ($selectedCount -lt $MinimumExecutedCount) {
+        throw "automation report has $selectedCount executed cases, expected at least $MinimumExecutedCount"
+    }
+
     if ($RequiredCaseList) {
         $testsProperty = $report.PSObject.Properties["tests"]
         if ($null -eq $testsProperty -or $testsProperty.Value -isnot [array]) {
@@ -105,6 +112,10 @@ try {
 
         $successfulCases = @($testsProperty.Value | Where-Object { $_.state -ceq "Success" } |
             ForEach-Object { $_.fullTestPath })
+        if ($successfulCases.Count -ne $selectedCount -or
+                @($successfulCases | Sort-Object -Unique).Count -ne $selectedCount) {
+            throw "successful case inventory does not match the report counters"
+        }
         foreach ($requiredCase in $RequiredCaseList.Split(",")) {
             if ($requiredCase -cnotin $successfulCases) {
                 throw "required automation case did not succeed: $requiredCase"
