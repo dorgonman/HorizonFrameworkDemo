@@ -37,7 +37,9 @@ function Write-Fixture {
 function Invoke-Verifier {
     param(
         [Parameter(Mandatory = $true)]
-        [string]$ReportPath
+        [string]$ReportPath,
+
+        [string]$RequiredCaseList = ""
     )
 
     $arguments = @(
@@ -48,6 +50,9 @@ function Invoke-Verifier {
         "-File", $script:verifierPath,
         "-ReportPath", $ReportPath
     )
+    if ($RequiredCaseList) {
+        $arguments += @("-RequiredCaseList", $RequiredCaseList)
+    }
 
     $savedErrorActionPreference = $ErrorActionPreference
     try {
@@ -83,8 +88,13 @@ function Assert-VerifierResult {
             throw "case '$($Case.Name)' omitted summary '$($Case.Summary)': $($Result.Output)"
         }
     }
-    elseif ($Result.ExitCode -eq 0) {
-        throw "case '$($Case.Name)' unexpectedly passed: $($Result.Output)"
+    else {
+        if ($Result.ExitCode -eq 0) {
+            throw "case '$($Case.Name)' unexpectedly passed: $($Result.Output)"
+        }
+        if ($Case["Error"] -and $Result.Output -notlike "*$($Case['Error'])*") {
+            throw "case '$($Case.Name)' omitted error '$($Case['Error'])': $($Result.Output)"
+        }
     }
 }
 
@@ -139,14 +149,40 @@ $cases = @(
     @{
         Name = "one failure"
         Content = '{"succeeded":0,"succeededWithWarnings":0,"failed":1,"notRun":0,"inProcess":0}'
-        ShouldPass = $true
-        Summary = "selected=1 succeeded=0 succeededWithWarnings=0 failed=1 notRun=0 inProcess=0"
+        ShouldPass = $false
+        Error = "failed=1 notRun=0 inProcess=0"
     },
     @{
         Name = "historical 28 plus 1"
         Content = '{"succeeded":28,"succeededWithWarnings":0,"failed":1,"notRun":0,"inProcess":0}'
+        ShouldPass = $false
+        Error = "failed=1 notRun=0 inProcess=0"
+    },
+    @{
+        Name = "skipped test"
+        Content = '{"succeeded":1,"succeededWithWarnings":0,"failed":0,"notRun":1,"inProcess":0}'
+        ShouldPass = $false
+        Error = "notRun=1"
+    },
+    @{
+        Name = "running test"
+        Content = '{"succeeded":1,"succeededWithWarnings":0,"failed":0,"notRun":0,"inProcess":1}'
+        ShouldPass = $false
+        Error = "inProcess=1"
+    },
+    @{
+        Name = "missing required case"
+        Content = '{"succeeded":1,"succeededWithWarnings":0,"failed":0,"notRun":0,"inProcess":0,"tests":[{"state":"Success","fullTestPath":"Plugin.Example.Unrelated"}]}'
+        RequiredCaseList = "Plugin.Example.Required"
+        ShouldPass = $false
+        Error = "required automation case did not succeed: Plugin.Example.Required"
+    },
+    @{
+        Name = "required case present"
+        Content = '{"succeeded":1,"succeededWithWarnings":0,"failed":0,"notRun":0,"inProcess":0,"tests":[{"state":"Success","fullTestPath":"Plugin.Example.Required"}]}'
+        RequiredCaseList = "Plugin.Example.Required"
         ShouldPass = $true
-        Summary = "selected=29 succeeded=28 succeededWithWarnings=0 failed=1 notRun=0 inProcess=0"
+        Summary = "selected=1 succeeded=1 succeededWithWarnings=0 failed=0 notRun=0 inProcess=0"
     }
 )
 
@@ -160,7 +196,7 @@ try {
             Write-Fixture -Path $reportPath -Content $case.Content
         }
 
-        $result = Invoke-Verifier -ReportPath $reportPath
+        $result = Invoke-Verifier -ReportPath $reportPath -RequiredCaseList $case["RequiredCaseList"]
         Assert-VerifierResult -Case $case -Result $result
         $passedCaseCount++
         [Console]::Out.WriteLine("[nonzero-automation-report-test] PASS: {0}", $case.Name)

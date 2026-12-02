@@ -2,7 +2,9 @@
 param(
     [Parameter(Mandatory = $true, Position = 0)]
     [ValidateNotNullOrEmpty()]
-    [string]$ReportPath
+    [string]$ReportPath,
+
+    [string]$RequiredCaseList = ""
 )
 
 Set-StrictMode -Version 2.0
@@ -86,6 +88,28 @@ try {
 
     if ($selectedCount -eq 0) {
         throw "selected test count is zero"
+    }
+
+    $unfinishedCounters = @("failed", "notRun", "inProcess")
+    foreach ($counterName in $unfinishedCounters) {
+        if ($counterValues[$counterName] -gt 0) {
+            throw "automation report has incomplete or failed results: failed=$($counterValues['failed']) notRun=$($counterValues['notRun']) inProcess=$($counterValues['inProcess'])"
+        }
+    }
+
+    if ($RequiredCaseList) {
+        $testsProperty = $report.PSObject.Properties["tests"]
+        if ($null -eq $testsProperty -or $testsProperty.Value -isnot [array]) {
+            throw "report has no test inventory for required cases"
+        }
+
+        $successfulCases = @($testsProperty.Value | Where-Object { $_.state -ceq "Success" } |
+            ForEach-Object { $_.fullTestPath })
+        foreach ($requiredCase in $RequiredCaseList.Split(",")) {
+            if ($requiredCase -cnotin $successfulCases) {
+                throw "required automation case did not succeed: $requiredCase"
+            }
+        }
     }
 }
 catch {

@@ -1,8 +1,11 @@
 [test.suites]
 full = "Plugin.HorizonFramework"
+runtime = "Plugin.HorizonFramework"
 
 [test.required]
 full = "HorizonFramework lifecycle and runtime contracts are required."
+runtime = "HorizonFramework runtime cases supported by the packaged Development target are required."
 
 [test.timeout_seconds]
 full = 3000
+runtime = 3000

@@ -46,7 +46,9 @@ namespace UnrealGame
 			HorizonFrameworkDemoTestConfig Config = base.GetConfiguration();
 			Config.MaxDuration = Context.TestParams.ParseValue("MaxDuration", 3000);
 
-			Config.RequireRole(UnrealTargetRole.Editor);
+			bool IsEditorBuild = string.Equals(Context.Options.Build, "editor", System.StringComparison.OrdinalIgnoreCase)
+				|| Context.TestParams.ParseParam("editor");
+			Config.RequireRole(IsEditorBuild ? UnrealTargetRole.Editor : UnrealTargetRole.Client);
 
 			return Config;
 		}

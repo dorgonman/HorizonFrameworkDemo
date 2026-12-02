@@ -1,7 +1,7 @@
 // .jenkins/Build/Test.Jenkinsfile
 // Copyable test-focused consumer entrypoint.
 
-@Library('kano-jenkins-unreal-pipeline-library') _
+@Library('kano-jenkins-unreal-pipeline-library@b89c00dcfb0d7bff9c28f96b58bdebc96ee51bd4') _
 
 pipeline {
     agent none
@@ -11,11 +11,12 @@ pipeline {
     }
 
     environment {
-        // Framework's native coverage export needs more time after Gauntlet has exited.
+        // Outer coverage process budget in seconds, including export after Gauntlet exits.
         // Prevent ShaderCompileWorker children from outliving the app while OpenCppCoverage tracks children.
         KANOBUILD_GAUNTLET_ADDITIONAL_COMMAND_LINE = '-noshaderworker'
         KANOBUILD_GAUNTLET_TIMEOUT_SECONDS = '7200'
-        KANOBUILD_OPENCPPCOVERAGE_VERBOSE = '0'
+        KANOBUILD_GAUNTLET_TEST_NODE_NAME = 'HorizonFrameworkDemoTest'
+        KANOBUILD_ALLOW_EXTERNAL_GAUNTLET_TEST_NODE = '1'
     }
 
     triggers {
@@ -53,7 +54,7 @@ pipeline {
         booleanParam name: 'bBuildPluginLinux', defaultValue: false, description: 'Build Linux Plugin Shipping'
 
         // === Test ===
-        booleanParam name: 'bRunTestWin64Standalone', defaultValue: true, description: 'Run Win64 standalone tests'
+        booleanParam name: 'bRunTestWin64Standalone', defaultValue: true, description: 'Run Win64 Standalone and Editor automation'
         booleanParam(
             name: 'bEnableOpenCppCoverageDiagnostics',
             defaultValue: false,
@@ -65,10 +66,8 @@ pipeline {
         stage('Build and Test') {
             steps {
                 script {
-                    def coverageEnvironment = params.bEnableOpenCppCoverageDiagnostics
-                        ? ['KANOBUILD_GAUNTLET_TIMEOUT_SECONDS=900', 'KANOBUILD_OPENCPPCOVERAGE_VERBOSE=1']
-                        : ['KANOBUILD_GAUNTLET_TIMEOUT_SECONDS=7200', 'KANOBUILD_OPENCPPCOVERAGE_VERBOSE=0']
-                    withEnv(coverageEnvironment) {
+                    def coverageVerbose = params.bEnableOpenCppCoverageDiagnostics ? '1' : '0'
+                    withEnv(["KANOBUILD_OPENCPPCOVERAGE_VERBOSE=${coverageVerbose}"]) {
                         unrealPipelineFromProjectConfig(
                             bootstrapAgentLabel: 'lightweight',
                             projectConfigPath: '.jenkins/config.groovy',
@@ -102,6 +101,9 @@ pipeline {
                                 bBuildPluginLinux: params.bBuildPluginLinux,
                                 // Test
                                 bRunTestWin64Standalone: params.bRunTestWin64Standalone,
+                                gauntletEditorTestSuite: 'full',
+                                gauntletEditorPostTestScript: 'Build/Script/win64/editor/test.sh',
+                                coveragePolicy: 'required',
                                 // Config
                                 buildConfiguration: 'Development',
                                 workspaceSlot: 'Test',

@@ -12,8 +12,7 @@ EXPECTED_SUITE="full"
 EXPECTED_FILTER="Plugin.HorizonFramework"
 EXPECTED_TIMEOUT_SECONDS="3000"
 BROAD_COMMAND="StartsWith:Plugin+StartsWith:_Game+StartsWith:Project.Functional Tests"
-EDITOR_ROLE="Config.RequireRole(UnrealTargetRole.Editor);"
-CLIENT_ROLE="UnrealTargetRole.Client"
+TEST_ROLE='Config.RequireRole(IsEditorBuild ? UnrealTargetRole.Editor : UnrealTargetRole.Client);'
 SERVER_ROLE="UnrealTargetRole.Server"
 CLIENT_COUNT_PARAM='ParseValue("numclients"'
 SERVER_PARAM='ParseParam("server")'
@@ -97,8 +96,8 @@ assert_not_contains "C# node command assignment" "${CS_BODY_LOWER}" 'config.exec
 assert_not_contains "C# node command injection" "${CS_BODY_LOWER}" '-execcmds'
 assert_contains "C# node forced log flush" "${CS_BODY}" '" -FORCELOGFLUSH"'
 assert_not_contains "Build/Script/HorizonFrameworkDemo.Automation/HorizonFrameworkDemoTest.cs" "${CS_BODY}" "${BROAD_COMMAND}"
-assert_contains "Build/Script/HorizonFrameworkDemo.Automation/HorizonFrameworkDemoTest.cs editor role" "${CS_BODY}" "${EDITOR_ROLE}"
-assert_not_contains "Build/Script/HorizonFrameworkDemo.Automation/HorizonFrameworkDemoTest.cs client role" "${CS_BODY}" "${CLIENT_ROLE}"
+assert_contains "C# node build kind" "${CS_BODY}" 'Context.Options.Build, "editor"'
+assert_contains "C# node editor or client role" "${CS_BODY}" "${TEST_ROLE}"
 assert_not_contains "Build/Script/HorizonFrameworkDemo.Automation/HorizonFrameworkDemoTest.cs server role" "${CS_BODY}" "${SERVER_ROLE}"
 assert_not_contains "Build/Script/HorizonFrameworkDemo.Automation/HorizonFrameworkDemoTest.cs client count" "${CS_BODY}" "${CLIENT_COUNT_PARAM}"
 assert_not_contains "Build/Script/HorizonFrameworkDemo.Automation/HorizonFrameworkDemoTest.cs server parameter" "${CS_BODY}" "${SERVER_PARAM}"

@@ -7,6 +7,11 @@ trigger:
       - main
   paths:
     include:
+      - .azure-pipelines/azure-pipelines.yml
+      - .kano/kano_cpp_test_config.toml
+      - Build/Base
+      - Build/Script/*
+      - Config/*
       - Source/*
       - Plugins/*
       - Content/*
@@ -68,6 +73,7 @@ resources:
     - repository: templates
       type: git
       name: EpicGames/azure-pipelines-template
+      ref: 681d9e487476edb3c8724a2bf2169fcdfa0727d7
 
 # verify-plugin-build
 jobs:
@@ -75,8 +81,9 @@ jobs:
 
     - template: job/verify-plugin-build.yml@templates
       parameters:
-        bRunAutomationTest: true
-        gauntletTestName: 'Plugin.HorizonFramework.*'
+        # Framework automation runs in the Jenkins Test job. This template's
+        # legacy Standalone runner cannot resolve the current Build/Base scripts.
+        bRunAutomationTest: false
         bCleanSCM: ${{ parameters.bCleanSCM }}
         bBuildWin64: ${{ parameters.bBuildWin64 }}
         bBuildPluginWin64: ${{ parameters.bBuildPluginWin64 }}

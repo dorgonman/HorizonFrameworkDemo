@@ -16,25 +16,27 @@ KANOBUILD_GAUNTLET_TEST_SUITE="${KANOBUILD_GAUNTLET_TEST_SUITE:-full}"
 KANOBUILD_GAUNTLET_TEST_NODE_NAME="${KANOBUILD_GAUNTLET_TEST_NODE_NAME:-HorizonFrameworkDemoTest}"
 KANOBUILD_ALLOW_EXTERNAL_GAUNTLET_TEST_NODE="${KANOBUILD_ALLOW_EXTERNAL_GAUNTLET_TEST_NODE:-1}"
 
-if [[ -z "${KANOBUILD_TEST_RESULT_REPORT_DIRECTORY:-}" ]]; then
-    AUTOMATION_REPORT_ROOT="${REPO_ROOT}/Intermediate/Automation"
-    mkdir -p "${AUTOMATION_REPORT_ROOT}"
-    KANOBUILD_TEST_RESULT_REPORT_DIRECTORY="$(
-        mktemp -d "${AUTOMATION_REPORT_ROOT}/editor-test.XXXXXXXX"
-    )"
-fi
-KANOBUILD_TEST_RESULT_REPORT_DIRECTORY="$(build_native_path "${KANOBUILD_TEST_RESULT_REPORT_DIRECTORY}")"
+if [[ -n "${KANOBUILD_EDITOR_REPORT_RESULT_DIR:-}" ]]; then
+    # The shared Jenkins Editor pass supplies its freshly generated report.
+    REPORT_INDEX_PATH="${KANOBUILD_EDITOR_REPORT_RESULT_DIR}/index.json"
+else
+    if [[ -z "${KANOBUILD_TEST_RESULT_REPORT_DIRECTORY:-}" ]]; then
+        AUTOMATION_REPORT_ROOT="${REPO_ROOT}/Intermediate/Automation"
+        mkdir -p "${AUTOMATION_REPORT_ROOT}"
+        KANOBUILD_TEST_RESULT_REPORT_DIRECTORY="$(mktemp -d "${AUTOMATION_REPORT_ROOT}/editor-test.XXXXXXXX")"
+    fi
+    KANOBUILD_TEST_RESULT_REPORT_DIRECTORY="$(build_native_path "${KANOBUILD_TEST_RESULT_REPORT_DIRECTORY}")"
 
-export HOST_PLATFORM TARGET_PLATFORM TARGET_CONFIGURATION
-export KANOBUILD_GAUNTLET_BUILD_KIND KANOBUILD_GAUNTLET_TEST_BUILD_PATH KANOBUILD_GAUNTLET_ENABLE_COVERAGE
-export KANOBUILD_GAUNTLET_TEST_SUITE KANOBUILD_ALLOW_EXTERNAL_GAUNTLET_TEST_NODE
-export KANOBUILD_GAUNTLET_TEST_NODE_NAME
-export KANOBUILD_TEST_RESULT_REPORT_DIRECTORY
+    export HOST_PLATFORM TARGET_PLATFORM TARGET_CONFIGURATION
+    export KANOBUILD_GAUNTLET_BUILD_KIND KANOBUILD_GAUNTLET_TEST_BUILD_PATH KANOBUILD_GAUNTLET_ENABLE_COVERAGE
+    export KANOBUILD_GAUNTLET_TEST_SUITE KANOBUILD_ALLOW_EXTERNAL_GAUNTLET_TEST_NODE
+    export KANOBUILD_GAUNTLET_TEST_NODE_NAME KANOBUILD_TEST_RESULT_REPORT_DIRECTORY
 
-build_run_gauntlet_test "$@"
-
-if [[ "${KANOBUILD_DRY_RUN:-}" == "1" ]]; then
-    exit 0
+    build_run_gauntlet_test "$@"
+    if [[ "${KANOBUILD_DRY_RUN:-}" == "1" ]]; then
+        exit 0
+    fi
+    REPORT_INDEX_PATH="${KANOBUILD_TEST_RESULT_REPORT_DIRECTORY}/index.json"
 fi
 
 if command -v pwsh >/dev/null 2>&1; then
@@ -47,7 +49,6 @@ else
 fi
 
 VERIFIER_PATH="${REPO_ROOT}/Build/Script/reports/verify/verify_nonzero_automation_report.ps1"
-REPORT_INDEX_PATH="${KANOBUILD_TEST_RESULT_REPORT_DIRECTORY}/index.json"
 POWERSHELL_ARGS=(
     -NoLogo
     -NoProfile
@@ -56,4 +57,12 @@ POWERSHELL_ARGS=(
     -File "$(build_native_path "${VERIFIER_PATH}")"
     -ReportPath "$(build_native_path "${REPORT_INDEX_PATH}")"
 )
+if [[ "${KANOBUILD_GAUNTLET_TEST_SUITE}" == "full" ]]; then
+    REQUIRED_CASES=(
+        Plugin.HorizonFramework.Editor.StringTableFactory.ImportAndReimport
+        Plugin.HorizonFramework.Materials.EditorInstanceReregistration
+        Plugin.HorizonFramework.Tutorial.FirstRun.SaveContract
+    )
+    POWERSHELL_ARGS+=(-RequiredCaseList "$(IFS=,; echo "${REQUIRED_CASES[*]}")")
+fi
 "${POWERSHELL_BIN}" "${POWERSHELL_ARGS[@]}"
