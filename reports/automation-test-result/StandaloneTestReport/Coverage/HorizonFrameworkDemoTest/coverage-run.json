@@ -1,0 +1,15 @@
+{
+  "outputs": {
+    "cobertura.xml": "fca84ab589f93b7534bed03d3fdbe89e7784b338efc4c5bdd2a0e8981f1f0c3d",
+    "coverage-usability.txt": "ee172ecffdee903319eabe0672f36ca974413a78747b82fa7af946ed73d5f511",
+    "report-html/index.html": "8615e0c9a8dc4d157be6c26b419c06dde1ee71cc15b5b28f654b5e9e9e603ff5",
+    "summary.txt": "9e4be6243a7e77611c4bc4b519ebcb1b06aa40ed71cbb7aa3b0623bdd70b9d7c"
+  },
+  "product": "HorizonFrameworkDemo",
+  "reason": "expected-coverage-present",
+  "revision": "311:772a1c7",
+  "run_id": "fefc6107f5974e40a0975ad57ffb1693",
+  "schema": "kanobuild.coverage-run.v1",
+  "started_ns": 1795459767129948200,
+  "status": "usable"
+}

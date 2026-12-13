@@ -1,0 +1,156 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonGameInstance.spec.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+#if WITH_DEV_AUTOMATION_TESTS
+
+#include "HorizonFrameworkPrivate.h"
+
+#include "Test/HorizonGameInstanceTestTypes.h"
+
+// Core
+#include "Misc/AutomationTest.h"
+#include "UObject/StrongObjectPtr.h"
+
+#if UE_VERSION_OLDER_THAN(5,5,0)
+constexpr EAutomationTestFlags HorizonGameInstanceTestContext =
+	EAutomationTestFlags::ProductFilter | EAutomationTestFlags::ApplicationContextMask;
+#else
+constexpr EAutomationTestFlags HorizonGameInstanceTestContext =
+	EAutomationTestFlags::ProductFilter | EAutomationTestFlags_ApplicationContextMask;
+#endif
+
+<span style = "background-color:#dfd">IMPLEMENT_SIMPLE_AUTOMATION_TEST(</span>
+	FHorizonGameInstanceMaterializationTest,
+	"Plugin.HorizonFramework.GameInstance.SaveGame.MaterializationDoesNotWrite",
+<span style = "background-color:#dfd">	HorizonGameInstanceTestContext)</span>
+
+bool FHorizonGameInstanceMaterializationTest::RunTest(const FString&amp; Parameters)
+<span style = "background-color:#dfd">{
+	TStrongObjectPtr&lt;UHorizonGameInstanceTestDouble&gt; GameInstance(</span>
+		NewObject&lt;UHorizonGameInstanceTestDouble&gt;());
+
+<span style = "background-color:#dfd">	UHorizonSaveGame* SaveGame = GameInstance-&gt;GetSaveGame();
+	TestNotNull(TEXT("A fresh save game is materialized"), SaveGame);
+	TestEqual(TEXT("A save object is created once"), GameInstance-&gt;CreateCallCount, 1);
+	TestEqual(TEXT("The configured slot is checked once"), GameInstance-&gt;LoadCallCount, 1);
+	TestEqual(TEXT("Materialization does not write"), GameInstance-&gt;WriteCallCount, 0);
+	TestTrue(TEXT("Fresh save preserves first-run state"), SaveGame &amp;&amp; SaveGame-&gt;bFirstAppRun);</span>
+<span style = "background-color:#fdd">	TestFalse(TEXT("The UPROPERTY-owned save is not rooted"), SaveGame &amp;&amp; SaveGame-&gt;IsRooted());</span>
+
+<span style = "background-color:#dfd">	return true;
+}</span>
+
+<span style = "background-color:#dfd">IMPLEMENT_SIMPLE_AUTOMATION_TEST(</span>
+	FHorizonGameInstanceSaveRollbackTest,
+	"Plugin.HorizonFramework.GameInstance.SaveGame.FirstRunRollback",
+<span style = "background-color:#dfd">	HorizonGameInstanceTestContext)</span>
+
+bool FHorizonGameInstanceSaveRollbackTest::RunTest(const FString&amp; Parameters)
+<span style = "background-color:#dfd">{
+	TStrongObjectPtr&lt;UHorizonGameInstanceTestDouble&gt; GameInstance(</span>
+		NewObject&lt;UHorizonGameInstanceTestDouble&gt;());
+<span style = "background-color:#dfd">	UHorizonSaveGame* SaveGame = GameInstance-&gt;GetSaveGame();</span>
+
+<span style = "background-color:#dfd">	GameInstance-&gt;bWriteSucceeds = false;
+	GameInstance-&gt;SaveGame();
+	TestEqual(TEXT("Failed save attempts one write"), GameInstance-&gt;WriteCallCount, 1);
+	TestTrue(TEXT("Failed save restores first-run state"), SaveGame &amp;&amp; SaveGame-&gt;bFirstAppRun);</span>
+
+<span style = "background-color:#dfd">	GameInstance-&gt;bWriteSucceeds = true;
+	GameInstance-&gt;SaveGame();
+	TestEqual(TEXT("Successful retry performs a second write"), GameInstance-&gt;WriteCallCount, 2);
+	TestFalse(TEXT("Successful save commits first-run state"), SaveGame &amp;&amp; SaveGame-&gt;bFirstAppRun);</span>
+
+<span style = "background-color:#dfd">	return true;
+}</span>
+
+<span style = "background-color:#dfd">IMPLEMENT_SIMPLE_AUTOMATION_TEST(</span>
+	FHorizonGameInstanceAutosaveMaterializationTest,
+	"Plugin.HorizonFramework.GameInstance.SaveGame.AutosaveRequiresMaterialization",
+<span style = "background-color:#dfd">	HorizonGameInstanceTestContext)</span>
+
+bool FHorizonGameInstanceAutosaveMaterializationTest::RunTest(const FString&amp; Parameters)
+<span style = "background-color:#dfd">{
+	TStrongObjectPtr&lt;UHorizonGameInstanceTestDouble&gt; GameInstance(</span>
+		NewObject&lt;UHorizonGameInstanceTestDouble&gt;());
+<span style = "background-color:#dfd">	GameInstance-&gt;bAutoSave = true;</span>
+
+<span style = "background-color:#dfd">	GameInstance-&gt;InvokeApplicationWillEnterBackground();
+	TestEqual(TEXT("Background autosave does not create save state"), GameInstance-&gt;CreateCallCount, 0);
+	TestEqual(TEXT("Background autosave does not write before materialization"), GameInstance-&gt;WriteCallCount, 0);</span>
+
+<span style = "background-color:#dfd">	UHorizonSaveGame* SaveGame = GameInstance-&gt;GetSaveGame();
+	GameInstance-&gt;InvokeApplicationWillEnterBackground();
+	TestEqual(TEXT("Background autosave writes materialized state"), GameInstance-&gt;WriteCallCount, 1);
+	TestFalse(TEXT("Successful autosave commits first-run state"), SaveGame &amp;&amp; SaveGame-&gt;bFirstAppRun);</span>
+
+<span style = "background-color:#dfd">	return true;
+}</span>
+
+<span style = "background-color:#dfd">IMPLEMENT_SIMPLE_AUTOMATION_TEST(</span>
+	FHorizonGameInstanceDelegateLifecycleTest,
+	"Plugin.HorizonFramework.GameInstance.Delegates.IdempotentRegistration",
+<span style = "background-color:#dfd">	HorizonGameInstanceTestContext)</span>
+
+bool FHorizonGameInstanceDelegateLifecycleTest::RunTest(const FString&amp; Parameters)
+<span style = "background-color:#dfd">{
+	TStrongObjectPtr&lt;UHorizonGameInstanceTestDouble&gt; GameInstance(</span>
+		NewObject&lt;UHorizonGameInstanceTestDouble&gt;());
+
+<span style = "background-color:#dfd">	GameInstance-&gt;RegisterDelegates();
+	TestTrue(TEXT("Loading delegates are registered"), GameInstance-&gt;AreLoadingDelegatesRegistered());
+	TestTrue(TEXT("Background delegate is registered"), GameInstance-&gt;IsBackgroundDelegateRegistered());</span>
+
+<span style = "background-color:#dfd">	GameInstance-&gt;RegisterDelegates();
+	TestTrue(TEXT("Repeated loading registration remains valid"), GameInstance-&gt;AreLoadingDelegatesRegistered());
+	TestTrue(TEXT("Repeated background registration remains valid"), GameInstance-&gt;IsBackgroundDelegateRegistered());</span>
+
+<span style = "background-color:#dfd">	GameInstance-&gt;UnregisterDelegates();
+	TestFalse(TEXT("Loading delegates are removed by exact handles"), GameInstance-&gt;AreLoadingDelegatesRegistered());
+	TestFalse(TEXT("Background delegate is removed by its exact handle"), GameInstance-&gt;IsBackgroundDelegateRegistered());</span>
+
+<span style = "background-color:#dfd">	GameInstance-&gt;UnregisterDelegates();
+	TestFalse(TEXT("Repeated teardown remains idempotent"), GameInstance-&gt;AreLoadingDelegatesRegistered());
+	TestFalse(TEXT("Repeated background teardown remains idempotent"), GameInstance-&gt;IsBackgroundDelegateRegistered());</span>
+
+<span style = "background-color:#dfd">	GameInstance-&gt;RegisterDelegates();
+	GameInstance-&gt;Shutdown();
+	TestFalse(TEXT("Shutdown removes loading delegates"), GameInstance-&gt;AreLoadingDelegatesRegistered());
+	TestFalse(TEXT("Shutdown removes the background delegate"), GameInstance-&gt;IsBackgroundDelegateRegistered());</span>
+
+<span style = "background-color:#dfd">	TStrongObjectPtr&lt;UHorizonGameInstanceTestDouble&gt; BeginDestroyInstance(</span>
+		NewObject&lt;UHorizonGameInstanceTestDouble&gt;());
+<span style = "background-color:#dfd">	BeginDestroyInstance-&gt;RegisterDelegates();
+	BeginDestroyInstance-&gt;ConditionalBeginDestroy();
+	TestFalse(TEXT("BeginDestroy removes loading delegates"),</span>
+		BeginDestroyInstance-&gt;AreLoadingDelegatesRegistered());
+<span style = "background-color:#dfd">	TestFalse(TEXT("BeginDestroy removes the background delegate"),</span>
+		BeginDestroyInstance-&gt;IsBackgroundDelegateRegistered());
+
+<span style = "background-color:#dfd">	return true;
+}</span>
+
+#endif</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

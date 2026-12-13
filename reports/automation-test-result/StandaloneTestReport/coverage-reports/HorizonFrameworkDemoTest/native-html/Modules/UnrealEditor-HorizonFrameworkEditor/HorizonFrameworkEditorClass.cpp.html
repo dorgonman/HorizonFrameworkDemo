@@ -1,0 +1,174 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonFrameworkEditorClass.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+// Created by dorgon, All Rights Reserved. 
+// Date of intended publication: 2018/02/21
+// email: dorgonman@hotmail.com
+// blog: dorgon.horizon-studio.net
+
+#include "DetailCustomization/Class/HorizonFrameworkEditorClass.h"
+#include "HorizonFrameworkEditorPrivate.h"
+//#include "Editor/PropertyEditor/Public/PropertyEditorModule.h"
+//#include "Editor/PropertyEditor/Public/PropertyEditing.h"
+
+
+// HorizonFramework
+#include "Actor/Scene/HorizonSceneBase.h"
+
+
+
+
+
+
+
+
+
+#define LOCTEXT_NAMESPACE "FHorizonSceneBaseDetailsCustomization"
+
+
+
+
+TSharedRef&lt;IDetailCustomization&gt; FHorizonSceneBaseDetailsCustomization::MakeInstance()
+<span style = "background-color:#fdd">{
+	return MakeShareable(new FHorizonSceneBaseDetailsCustomization);
+}</span>
+
+
+
+void FHorizonSceneBaseDetailsCustomization::CustomizeDetails(IDetailLayoutBuilder&amp; DetailBuilder)
+<span style = "background-color:#fdd">{</span>
+#if UE_VERSION_NEWER_THAN_OR_EQUAL(5, 6, 0)
+<span style = "background-color:#fdd">    TArray&lt; TWeakObjectPtr&lt;UObject&gt; &gt; SelectedObjects = DetailBuilder.GetDetailsViewSharedPtr()-&gt;GetSelectedObjects();</span>
+#else
+	TArray&lt; TWeakObjectPtr&lt;UObject&gt; &gt; SelectedObjects = DetailBuilder.GetDetailsView()-&gt;GetSelectedObjects();
+#endif // UE_VERSION_NEWER_THAN_OR_EQUAL(5, 6, 0)
+<span style = "background-color:#fdd">	if (SelectedObjects.Num() &gt; 0) {
+		MyHorizonSceneBase = Cast&lt;AHorizonSceneBase&gt;(SelectedObjects[0].Get());</span>
+
+		//auto b = FAssetEditorManager::Get().OpenEditorForAsset(MyHorizonSceneBase.Get());
+		//auto pHorizonSceneBase = Cast&lt;AHorizonSceneBase&gt;(SelectedObjects[0].Get());
+		//MyHorizonSceneBasePtr = pHorizonSceneBase;
+		//ensureMsgf(pHorizonSceneBase != nullptr, TEXT("oops! something error"));
+<span style = "background-color:#fdd">		if (MyHorizonSceneBase.IsValid()) {
+			CustomizeHorizonSceneBaseDetails(DetailBuilder);</span>
+		}
+	}
+<span style = "background-color:#fdd">}</span>
+
+
+<span style = "background-color:#fdd">void FHorizonSceneBaseDetailsCustomization::CustomizeHorizonSceneBaseDetails(IDetailLayoutBuilder&amp; DetailBuilder) {</span>
+	//pHorizonSceneBase-&gt;UserWidgetClassList;
+<span style = "background-color:#fdd">	UserWidgetAnimationNames.Add(UHorizonFrameworkEditorLibrary::FHorizonNameComboBoxValue_t(new FName(NAME_None)));</span>
+	//for (auto it : MyHorizonSceneBase-&gt;UserWidgetClassList)
+	{
+<span style = "background-color:#fdd">		UWidgetBlueprintGeneratedClass* BGClass = Cast&lt;UWidgetBlueprintGeneratedClass&gt;(MyHorizonSceneBase-&gt;GetWidgetClass());</span>
+		if (BGClass) {
+<span style = "background-color:#fdd">			for (UWidgetAnimation* Animation : BGClass-&gt;Animations)</span>
+			{
+<span style = "background-color:#fdd">				if (Animation-&gt;MovieScene)</span>
+				{
+<span style = "background-color:#fdd">					UserWidgetAnimationNames.Add(UHorizonFrameworkEditorLibrary::FHorizonNameComboBoxValue_t(new FName(Animation-&gt;MovieScene-&gt;GetFName())));</span>
+				
+				}
+			}
+		}
+	}
+
+
+	//TSharedRef&lt;IPropertyHandle&gt; PropertyHandle = DetailBuilder.GetProperty(GET_MEMBER_NAME_CHECKED(AHorizonSceneBase, TransOutAnimationName));
+	//PropertyHandle-&gt;MarkHiddenByCustomization();
+<span style = "background-color:#fdd">	FString contexStr = FString::Printf(TEXT("%s of TransInAnimationName"), *MyHorizonSceneBase-&gt;GetName());
+    UHorizonFrameworkEditorLibrary::InitHorizonNameComboBox(MyTransInComboBoxPtr, MyHorizonSceneBase-&gt;GetTransInAnimationName(), UserWidgetAnimationNames,
+		[this](UHorizonFrameworkEditorLibrary::FHorizonNameComboBoxValue_t item, ESelectInfo::Type type) {
+		if (item.IsValid()) {
+			MyHorizonSceneBase-&gt;SetTransInAnimationName(*item.Get());
+		}</span>
+		else {
+<span style = "background-color:#fdd">			MyHorizonSceneBase-&gt;SetTransInAnimationName(NAME_None);</span>
+
+		}
+<span style = "background-color:#fdd">		FTransaction ModifierTransaction;
+		ModifierTransaction.SaveObject(MyHorizonSceneBase.Get());</span>
+		//if (PropertyHandle-&gt;IsValidHandle()) {
+			//PropertyHandle-&gt;GetProperty()-&gt;Modify();
+		//	}
+		//MyHorizonSceneBase-&gt;Modify();
+
+<span style = "background-color:#fdd">	}, contexStr);</span>
+
+<span style = "background-color:#fdd">	contexStr = FString::Printf(TEXT("%s of TransOutAnimationName"), *MyHorizonSceneBase-&gt;GetName());
+    UHorizonFrameworkEditorLibrary::InitHorizonNameComboBox(MyTransOutComboBoxPtr, MyHorizonSceneBase-&gt;GetTransOutAnimationName(), UserWidgetAnimationNames,
+		[this](UHorizonFrameworkEditorLibrary::FHorizonNameComboBoxValue_t item, ESelectInfo::Type type) {
+		if (item.IsValid()) {
+			MyHorizonSceneBase-&gt;SetTransOutAnimationName(*item.Get());</span>
+
+<span style = "background-color:#fdd">		}</span>
+		else {
+<span style = "background-color:#fdd">			MyHorizonSceneBase-&gt;SetTransOutAnimationName(NAME_None);</span>
+		}
+<span style = "background-color:#fdd">		FTransaction ModifierTransaction;
+		ModifierTransaction.SaveObject(MyHorizonSceneBase.Get());</span>
+
+<span style = "background-color:#fdd">	}, contexStr);</span>
+
+	{
+<span style = "background-color:#fdd">		IDetailCategoryBuilder&amp; pluginCategory = DetailBuilder.EditCategory("HorizonPlugin", LOCTEXT("HorizonPlugin", "HorizonPlugin"));
+		IDetailGroup&amp; sceneGroup = pluginCategory.AddGroup("Framework", LOCTEXT("Framework", "Framework"));
+		IDetailGroup&amp;  animationGroup = sceneGroup.AddGroup("Animation", LOCTEXT("Animation", "Animation"));
+		animationGroup.AddWidgetRow()</span>
+			.NameContent()
+			[
+				SNew(STextBlock)
+				.ToolTipText(LOCTEXT("HorizonSceneBaseAnimaiton_ToolTipText", "Trans In animation for UMG in HorizonSceneBase"))
+				.Text(LOCTEXT("HorizonSceneBaseTransInAnimaiton_Text", "Trans In Animation Name"))
+				.Font(IDetailLayoutBuilder::GetDetailFont())
+			]
+		.ValueContent()
+			[
+				MyTransInComboBoxPtr.ToSharedRef()
+			];
+
+<span style = "background-color:#fdd">		animationGroup.AddWidgetRow()</span>
+			.NameContent()
+			[
+				SNew(STextBlock)
+				.ToolTipText(LOCTEXT("Animations_Tooltip", "Trans Out animation for UMG in HorizonSceneBase"))
+				.Text(LOCTEXT("HorizonSceneBaseTransOutAnimaiton_Text", "Trans Out Animation Name"))
+				.Font(IDetailLayoutBuilder::GetDetailFont())
+			]
+		.ValueContent()
+			[
+				MyTransOutComboBoxPtr.ToSharedRef()
+			];
+	}
+
+<span style = "background-color:#fdd">}</span>
+
+
+
+#undef LOCTEXT_NAMESPACE
+
+</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

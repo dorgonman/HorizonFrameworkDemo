@@ -1,0 +1,426 @@
+Log started at 11/24/2026 2:49:33 AM (2026-11-23T18:49:33Z)
+Starting AutomationTool...
+Parsing command line: -NoP4 -NoSubmit RunUnreal -ScriptsForProject=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\HorizonFrameworkDemo.uproject -project=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\HorizonFrameworkDemo.uproject -platform=Win64 -configuration=Development -test=HorizonFrameworkDemoTest -build=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildUpstreamInput\GauntletBuildRoot -AdditionalCommandLine="-ReportExportPath=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTestReports\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\AutomationReport -ReportURL=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTestReports\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\AutomationReport -nopause -UTF8Output -Deterministic -fps=60 -nohmd -p:UnrealEngineRoot=E:\EpicGames\Installed\UE_5.9 -RetainDeviceArtifacts -UDPMESSAGING_TRANSPORT_ENABLE=false -noshaderworker -InjectionSandbox=../../../HorizonFrameworkDemo;C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package" -ArtifactName=HorizonFrameworkDemoTest_Win64_Development_standalone-client0 -TempDir=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTemp\HorizonFrameworkDemoTest_Win64_Development_standalone-client0 -verbose -ExecCmds="Automation RunTests Plugin.HorizonFramework; Quit" -logdir=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTemp\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\Logs -ClientPlatform=Win64
+Found project file: E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\HorizonFrameworkDemo.uproject
+Found 1 scripts to execute:
+  RunUnreal(project=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\HorizonFrameworkDemo.uproject, platform=Win64, configuration=Development, test=HorizonFrameworkDemoTest, build=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildUpstreamInput\GauntletBuildRoot, AdditionalCommandLine=-ReportExportPath=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTestReports\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\AutomationReport -ReportURL=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTestReports\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\AutomationReport -nopause -UTF8Output -Deterministic -fps=60 -nohmd -p:UnrealEngineRoot=E:\EpicGames\Installed\UE_5.9 -RetainDeviceArtifacts -UDPMESSAGING_TRANSPORT_ENABLE=false -noshaderworker -InjectionSandbox=../../../HorizonFrameworkDemo;C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package, ArtifactName=HorizonFrameworkDemoTest_Win64_Development_standalone-client0, TempDir=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTemp\HorizonFrameworkDemoTest_Win64_Development_standalone-client0, verbose, ExecCmds=Automation RunTests Plugin.HorizonFramework; Quit, logdir=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTemp\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\Logs, ClientPlatform=Win64)
+Running on Windows as a 64-bit process.
+CWD=E:\EpicGames\Installed\UE_5.9
+UnrealEngine ver. 5.8.0.0
+Initializing script modules...
+Find 2 directories time: 0.00 s
+Find 26 projects time: 0.18 s
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\Android.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\Apple.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\AutomatedPerfTesting.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\AutomationScripts.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\AutomationUtils.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\BuildGraph.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\CookedEditor.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\CrowdinLocalization.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.Analytics.Telemetry.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.Build.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.BuildGraph.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.Core.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.Horde.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.IoHash.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.IoStore.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.LogMatchers.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.MsBuild.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.OIDC.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.Oodle.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.OpenTelemetry.Exporters.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.Perforce.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.ProjectStore.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.Serialization.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.UBA.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.UHT.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\Gauntlet.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\ICVFX.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\Insights.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\IOS.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\Linux.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\LiveLinkHub.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\Localization.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\LowLevelTests.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\Mac.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\Microsoft.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\Mutable.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\SmartlingLocalization.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\SteamDeck.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\Turnkey.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\TVOS.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\UnrealBuildTool.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\VisionOS.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\Wasm.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\Win.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\XLocLocalization.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\Android.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\Apple.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\AutomatedPerfTesting.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\AutomationScripts.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\AutomationUtils.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\BuildGraph.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\CookedEditor.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\CrowdinLocalization.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.Analytics.Telemetry.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.Build.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.BuildGraph.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.Core.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.Horde.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.IoHash.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.IoStore.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.LogMatchers.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.MsBuild.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.OIDC.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.Oodle.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.OpenTelemetry.Exporters.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.Perforce.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.ProjectStore.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.Serialization.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.UBA.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\EpicGames.UHT.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\Gauntlet.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\ICVFX.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\Insights.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\IOS.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\Linux.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\LiveLinkHub.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\Localization.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\LowLevelTests.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\Mac.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\Microsoft.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\Mutable.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\SmartlingLocalization.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\SteamDeck.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\Turnkey.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\TVOS.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\UnrealBuildTool.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\VisionOS.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\Wasm.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\Win.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\Engine\Intermediate\ScriptModules\XLocLocalization.Automation.json
+Loaded script module build record E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\ScriptModules\HorizonFrameworkDemo.Automation.json
+Total script module initialization time: 0.30 s.
+IsBuildMachine=False
+ShouldKillProcesses=True
+Setting up command environment.
+GetEnvironmentVariable uebp_LOCAL_ROOT=
+GetEnvironmentVariable uebp_LOCAL_ROOT=
+GetEnvironmentVariable uebp_EngineSavedFolder=
+SetEnvVar uebp_EngineSavedFolder=[redacted-path]
+GetEnvironmentVariable uebp_EngineSavedFolder=[redacted-path]
+GetEnvironmentVariable uebp_CSVFile=
+GetEnvironmentVariable uebp_LogFolder=C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Intermediate\JenkinsReports\cov\s-d58c52a5529046dc\uat-live
+DeleteDirectoryContents(C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Intermediate\JenkinsReports\cov\s-d58c52a5529046dc\uat-live)
+GetEnvironmentVariable uebp_FinalLogFolder=C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Intermediate\JenkinsReports\cov\s-d58c52a5529046dc\uat-live
+SetEnvVar MallocNanoZone=0
+GetEnvironmentVariable uebp_UATChildInstance=0
+Found VisualStudio2026 installation: C:\Program Files\Microsoft Visual Studio\18\Community (Product=Microsoft.VisualStudio.Product.Community, Version=18.10.12224.181)
+Using C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\MSBuild.exe
+CompilationEvironment.HasCapabilityToCompile=True
+CompilationEvironment.FrameworkMsbuildExe=C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\MSBuild.exe
+CompilationEvironment.DotnetMsbuildExe=E:\EpicGames\Installed\UE_5.9\Engine\Binaries\ThirdParty\DotNet\10.0\win-x64\dotnet.exe
+Command Environment settings:
+CmdExe=C:\WINDOWS\system32\cmd.exe
+EngineSavedFolder=[redacted-path]
+HasCapabilityToCompile=True
+LocalRoot=[redacted-path]
+LogFolder=C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Intermediate\JenkinsReports\cov\s-d58c52a5529046dc\uat-live
+MountExe=C:\WINDOWS\system32\mount.exe
+FrameworkMsbuildExe=C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\MSBuild.exe
+DotnetMsbuildExe=E:\EpicGames\Installed\UE_5.9\Engine\Binaries\ThirdParty\DotNet\10.0\win-x64\dotnet.exe
+RobocopyExe=C:\WINDOWS\system32\robocopy.exe
+TimestampAsString=2026-11-24_02.49.33
+AutomationToolDll=E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationTool.dll
+
+No project directory provided for project scope BuildConfiguration.xml resolution.
+No config file at C:\ProgramData\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+No config file at C:\Users\dorgo\AppData\Local\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+No config file at C:\Users\dorgo\Documents\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Configuration will be read from:
+  C:\Users\dorgo\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (C:\Users\dorgo\AppData\Local\UnrealEngine\XmlConfigCache-E+EpicGames+Installed+UE_5.9.bin): C:\Users\dorgo\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (C:\Users\dorgo\AppData\Local\UnrealEngine\XmlConfigCache-E+EpicGames+Installed+UE_5.9.bin): C:\Users\dorgo\AppData\Local\UnrealEngine\Intermediate\Build\UnrealBuildTool.Env.BuildConfiguration.xml
+    Registering build platform: UnrealBuildTool.AndroidPlatformFactory
+Android using Auto SDK r27c from: D:\UESDKRoot\HostWin64\Android\-28 0x41FDC
+        Registering build platform: Android - buildable: True
+    Registering build platform: UnrealBuildTool.IOSPlatformFactory
+    Registering build platform: UnrealBuildTool.LinuxPlatformFactory
+    Registering build platform: UnrealBuildTool.MacPlatformFactory
+    Registering build platform: UnrealBuildTool.TVOSPlatformFactory
+    Registering build platform: UnrealBuildTool.WindowsPlatformFactory
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (1)
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (2)
+Found Windows 10 AutoSDK root at D:\UESDKRoot\HostWin64\Win64\Windows Kits\10
+Found Windows 10 SDK version 10.0.10240.0 at C:\Program Files (x86)\Windows Kits\10
+Found Universal CRT version 10.0.10240.0 at C:\Program Files (x86)\Windows Kits\10
+Found Windows 10 SDK version 10.0.22621.0 at C:\Program Files (x86)\Windows Kits\10
+Found Universal CRT version 10.0.22621.0 at C:\Program Files (x86)\Windows Kits\10
+Found Windows 10 SDK version 10.0.26100.0 at C:\Program Files (x86)\Windows Kits\10
+Found Universal CRT version 10.0.26100.0 at C:\Program Files (x86)\Windows Kits\10
+Found Windows 10 SDK version 10.0.10240.0 at D:\UESDKRoot\HostWin64\Win64\Windows Kits\10
+Found Universal CRT version 10.0.10240.0 at D:\UESDKRoot\HostWin64\Win64\Windows Kits\10
+Found Windows 10 SDK version 10.0.10586.0 at D:\UESDKRoot\HostWin64\Win64\Windows Kits\10
+Found Universal CRT version 10.0.10586.0 at D:\UESDKRoot\HostWin64\Win64\Windows Kits\10
+Found Windows 10 SDK version 10.0.14393.0 at D:\UESDKRoot\HostWin64\Win64\Windows Kits\10
+Found Universal CRT version 10.0.14393.0 at D:\UESDKRoot\HostWin64\Win64\Windows Kits\10
+Found Windows 10 SDK version 10.0.15063.0 at D:\UESDKRoot\HostWin64\Win64\Windows Kits\10
+Found Universal CRT version 10.0.15063.0 at D:\UESDKRoot\HostWin64\Win64\Windows Kits\10
+Found Windows 10 SDK version 10.0.16299.0 at D:\UESDKRoot\HostWin64\Win64\Windows Kits\10
+Found Universal CRT version 10.0.16299.0 at D:\UESDKRoot\HostWin64\Win64\Windows Kits\10
+Found Windows 10 SDK version 10.0.17134.0 at D:\UESDKRoot\HostWin64\Win64\Windows Kits\10
+Found Universal CRT version 10.0.17134.0 at D:\UESDKRoot\HostWin64\Win64\Windows Kits\10
+Found Windows 10 SDK version 10.0.17763.0 at D:\UESDKRoot\HostWin64\Win64\Windows Kits\10
+Found Universal CRT version 10.0.17763.0 at D:\UESDKRoot\HostWin64\Win64\Windows Kits\10
+Found Windows 10 SDK version 10.0.19041.0 at D:\UESDKRoot\HostWin64\Win64\Windows Kits\10
+Found Universal CRT version 10.0.19041.0 at D:\UESDKRoot\HostWin64\Win64\Windows Kits\10
+Win64 Installed SDK(s): MinVersion_Sdk=10.0.22621.0, MaxVersion_Sdk=10.9.99999.0, CurrentVersion_Sdk=10.0.26100.0, Version_AutoSdk=10.0.26100.0, CurrentVersion_AutoSdk=
+        Registering build platform: Win64 - buildable: True
+    Registering build platform: UnrealBuildTool.VisionOSPlatformFactory
+    Registering build platform: UnrealBuildTool.WasmPlatformFactory
+Wasm emsdk: E:\EpicGames\Installed\UE_5.9\Engine\Platforms\Wasm\NoEmsdk (none found; not an AutoSDK folder)
+Wasm needs emscripten 6.0.10 (emsdk). Set WASM_EMSDK_ROOT (or EMSDK) to an emsdk folder with 'emsdk install 6.0.10' and 'emsdk activate 6.0.10' done, or place it at D:\UESDKRoot\HostWin64\Wasm\6.0.10 (or its Emscripten subfolder). Looked at: E:\EpicGames\Installed\UE_5.9\Engine\Platforms\Wasm\NoEmsdk (installed version: none)
+Unable to find valid SDK(s) for Wasm:
+  Found Sdk Version, Required=6.0.10.
+  Found AutoSdk Version, Required=6.0.10.
+Wasm needs emscripten 6.0.10 (emsdk). Set WASM_EMSDK_ROOT (or EMSDK) to an emsdk folder with 'emsdk install 6.0.10' and 'emsdk activate 6.0.10' done, or place it at D:\UESDKRoot\HostWin64\Wasm\6.0.10 (or its Emscripten subfolder). Looked at: E:\EpicGames\Installed\UE_5.9\Engine\Platforms\Wasm\NoEmsdk (installed version: none)
+        Registering build platform: Wasm - buildable: False
+Cleaning up project rules folder
+DeleteDirectoryContents(C:\Users\dorgo\AppData\Local\Temp\UAT\E+EpicGames+Installed+UE_5.9\Rules)
+SafeDeleteFile C:\Users\dorgo\AppData\Local\Temp\UAT\E+EpicGames+Installed+UE_5.9\Rules\UATRules-2918a2c343f8a12a2aa08feb7d9b2643.dll
+SafeDeleteFile C:\Users\dorgo\AppData\Local\Temp\UAT\E+EpicGames+Installed+UE_5.9\Rules\UATRules-2918a2c343f8a12a2aa08feb7d9b2643.pdb
+SafeDeleteFile C:\Users\dorgo\AppData\Local\Temp\UAT\E+EpicGames+Installed+UE_5.9\Rules\UATRules-2918a2c343f8a12a2aa08feb7d9b2643Manifest.json
+Loading script DLL: E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Android\net10.0\Android.Automation.dll
+Loading script DLL: E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Apple\net10.0\Apple.Automation.dll
+Loading script DLL: E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\AutomatedPerfTesting\net10.0\AutomatedPerfTesting.Automation.dll
+Loading script DLL: E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Scripts\net10.0\AutomationScripts.Automation.dll
+Loading script DLL: E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationUtils\net10.0\AutomationUtils.Automation.dll
+Loading script DLL: E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\BuildGraph\net10.0\BuildGraph.Automation.dll
+Loading script DLL: E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\CookedEditor\net10.0\CookedEditor.Automation.dll
+Loading script DLL: E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\CrowdinLocalization\net10.0\CrowdinLocalization.Automation.dll
+Loading script DLL: E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Gauntlet\net10.0\Gauntlet.Automation.dll
+Loading script DLL: E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\ICVFX\net10.0\ICVFX.Automation.dll
+Loading script DLL: E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Insights\net10.0\Insights.Automation.dll
+Loading script DLL: E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\IOS\net10.0\IOS.Automation.dll
+Loading script DLL: E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Linux\net10.0\Linux.Automation.dll
+Loading script DLL: E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\LiveLinkHub\net10.0\LiveLinkHub.Automation.dll
+Loading script DLL: E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Localization\net10.0\Localization.Automation.dll
+Loading script DLL: E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\LowLevelTests\net10.0\LowLevelTests.Automation.dll
+Loading script DLL: E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Mac\net10.0\Mac.Automation.dll
+Loading script DLL: E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Microsoft\net10.0\Microsoft.Automation.dll
+Loading script DLL: E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Mutable\net10.0\Mutable.Automation.dll
+Loading script DLL: E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\SmartlingLocalization\net10.0\SmartlingLocalization.Automation.dll
+Loading script DLL: E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\SteamDeck\net10.0\SteamDeck.Automation.dll
+Loading script DLL: E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Turnkey\net10.0\Turnkey.Automation.dll
+Loading script DLL: E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\TVOS\net10.0\TVOS.Automation.dll
+Loading script DLL: E:\EpicGames\Installed\UE_5.9\Engine\Platforms\VisionOS\Binaries\DotNET\AutomationTool\AutomationScripts\net10.0\VisionOS.Automation.dll
+Loading script DLL: E:\EpicGames\Installed\UE_5.9\Engine\Platforms\Wasm\Binaries\DotNET\AutomationTool\AutomationScripts\net10.0\Wasm.Automation.dll
+Loading script DLL: E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Windows\net10.0\Win.Automation.dll
+Loading script DLL: E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\XLocLocalization\net10.0\XLocLocalization.Automation.dll
+Loading script DLL: E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\HorizonFrameworkDemo.Automation.dll
+Creating platforms.
+Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Android\net10.0\Android.Automation.dll
+Creating platform AndroidPlatform from E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Android\net10.0\Android.Automation.dll.
+Creating platform AndroidPlatformMulti from E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Android\net10.0\Android.Automation.dll.
+Creating platform AndroidPlatformDXT from E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Android\net10.0\Android.Automation.dll.
+Creating platform AndroidPlatformETC2 from E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Android\net10.0\Android.Automation.dll.
+Creating platform AndroidPlatformASTC from E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Android\net10.0\Android.Automation.dll.
+Creating platform AndroidPlatformOpenXR from E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Android\net10.0\Android.Automation.dll.
+Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\TVOS\net10.0\Apple.Automation.dll
+Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\AutomatedPerfTesting\net10.0\AutomatedPerfTesting.Automation.dll
+Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\AutomationScripts.Automation.dll
+Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationUtils\net10.0\AutomationUtils.Automation.dll
+Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\BuildGraph\net10.0\BuildGraph.Automation.dll
+Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\LiveLinkHub\net10.0\CookedEditor.Automation.dll
+Creating platform WindowsCookedEditor from E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\LiveLinkHub\net10.0\CookedEditor.Automation.dll.
+Creating platform LinuxCookedEditor from E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\LiveLinkHub\net10.0\CookedEditor.Automation.dll.
+Creating platform MacCookedEditor from E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\LiveLinkHub\net10.0\CookedEditor.Automation.dll.
+Creating platform WindowsCookedCooker from E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\LiveLinkHub\net10.0\CookedEditor.Automation.dll.
+Creating platform LinuxCookedCooker from E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\LiveLinkHub\net10.0\CookedEditor.Automation.dll.
+Creating platform MacCookedCooker from E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\LiveLinkHub\net10.0\CookedEditor.Automation.dll.
+Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\CrowdinLocalization\net10.0\CrowdinLocalization.Automation.dll
+Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Mutable\net10.0\Gauntlet.Automation.dll
+Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\ICVFX\net10.0\ICVFX.Automation.dll
+Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Insights\net10.0\Insights.Automation.dll
+Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\IOS\net10.0\IOS.Automation.dll
+Creating platform IOSPlatform from E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\IOS\net10.0\IOS.Automation.dll.
+Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Linux\net10.0\Linux.Automation.dll
+Creating platform GenericLinuxPlatform from E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Linux\net10.0\Linux.Automation.dll.
+Creating platform GenericLinuxPlatformArm64 from E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Linux\net10.0\Linux.Automation.dll.
+Creating platform LinuxPlatformArm64DXT from E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Linux\net10.0\Linux.Automation.dll.
+Creating platform LinuxPlatformArm64ASTC from E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Linux\net10.0\Linux.Automation.dll.
+Creating platform LinuxPlatformArm64ETC2 from E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Linux\net10.0\Linux.Automation.dll.
+Creating platform LinuxPlatformArm64Multi from E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Linux\net10.0\Linux.Automation.dll.
+Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\LiveLinkHub\net10.0\LiveLinkHub.Automation.dll
+Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Localization\net10.0\Localization.Automation.dll
+Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\LowLevelTests\net10.0\LowLevelTests.Automation.dll
+Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Mac\net10.0\Mac.Automation.dll
+Creating platform MacPlatform from E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Mac\net10.0\Mac.Automation.dll.
+Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Microsoft\net10.0\Microsoft.Automation.dll
+Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Mutable\net10.0\Mutable.Automation.dll
+Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\SmartlingLocalization\net10.0\SmartlingLocalization.Automation.dll
+Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Windows\net10.0\SteamDeck.Automation.dll
+Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Turnkey\net10.0\Turnkey.Automation.dll
+Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\TVOS\net10.0\TVOS.Automation.dll
+Creating platform TVOSPlatform from E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\TVOS\net10.0\TVOS.Automation.dll.
+Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Platforms\VisionOS\Binaries\DotNET\AutomationTool\AutomationScripts\net10.0\VisionOS.Automation.dll
+Creating platform VisionOSPlatform from E:\EpicGames\Installed\UE_5.9\Engine\Platforms\VisionOS\Binaries\DotNET\AutomationTool\AutomationScripts\net10.0\VisionOS.Automation.dll.
+Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Platforms\Wasm\Binaries\DotNET\AutomationTool\AutomationScripts\net10.0\Wasm.Automation.dll
+Creating platform WasmPlatform from E:\EpicGames\Installed\UE_5.9\Engine\Platforms\Wasm\Binaries\DotNET\AutomationTool\AutomationScripts\net10.0\Wasm.Automation.dll.
+Creating platform WasmPlatformASTC from E:\EpicGames\Installed\UE_5.9\Engine\Platforms\Wasm\Binaries\DotNET\AutomationTool\AutomationScripts\net10.0\Wasm.Automation.dll.
+Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Windows\net10.0\Win.Automation.dll
+Creating platform Win64Platform from E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Windows\net10.0\Win.Automation.dll.
+Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\XLocLocalization\net10.0\XLocLocalization.Automation.dll
+Looking for platforms in E:\EpicGames\Installed\UE_5.9\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\HorizonFrameworkDemo.Automation.dll
+Initializing AllowSubmit.
+AllowSubmit=False
+Initializing P4Enabled.
+P4Enabled=False
+P4CLRequired=False
+Executing commands...
+Attempting to execute RunUnreal(project=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\HorizonFrameworkDemo.uproject, platform=Win64, configuration=Development, test=HorizonFrameworkDemoTest, build=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildUpstreamInput\GauntletBuildRoot, AdditionalCommandLine=-ReportExportPath=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTestReports\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\AutomationReport -ReportURL=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTestReports\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\AutomationReport -nopause -UTF8Output -Deterministic -fps=60 -nohmd -p:UnrealEngineRoot=E:\EpicGames\Installed\UE_5.9 -RetainDeviceArtifacts -UDPMESSAGING_TRANSPORT_ENABLE=false -noshaderworker -InjectionSandbox=../../../HorizonFrameworkDemo;C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package, ArtifactName=HorizonFrameworkDemoTest_Win64_Development_standalone-client0, TempDir=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTemp\HorizonFrameworkDemoTest_Win64_Development_standalone-client0, verbose, ExecCmds=Automation RunTests Plugin.HorizonFramework; Quit, logdir=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTemp\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\Logs, ClientPlatform=Win64)
+Added device Win64:default to pool
+Mapped Role Unknown to RoleContext Win64 Development Unknown
+Mapped Role Editor to RoleContext Win64 Development Editor
+Mapped Role EditorGame to RoleContext Win64 Development EditorGame
+Mapped Role EditorServer to RoleContext Win64 Development EditorServer
+Mapped Role Client to RoleContext Win64 Development Client
+Mapped Role Server to RoleContext Win64 Development Server
+Mapped Role Host to RoleContext Win64 Development Host
+Mapped Role CookedEditor to RoleContext Win64 Development CookedEditor
+Preparing to start 1 automation test(s)
+Starting test iteration 1 of 1
+Created SessionRole Win64 Development Editor  from RoleContext Win64 Development Editor (RoleType=Editor)
+Discovering builds for Win64
+Looking for targets for project E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\HorizonFrameworkDemo.uproject
+Searching for target rule files in [redacted-path]
+Found 2 target rule files:
+  E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Source\HorizonFrameworkDemo.Target.cs
+  E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Source\HorizonFrameworkDemoEditor.Target.cs
+Compiling targets DLL: C:\Users\dorgo\AppData\Local\Temp\UAT\E+EpicGames+Installed+UE_5.9\Rules\UATRules-e4f82c21d4536e1fff1e664070f8a819.dll
+Compiling C:\Users\dorgo\AppData\Local\Temp\UAT\E+EpicGames+Installed+UE_5.9\Rules\UATRules-e4f82c21d4536e1fff1e664070f8a819.dll: Assembly does not exist
+Creating target rules object: HorizonFrameworkDemoTarget
+Applying default C++ Compiler warnings for the Target(HorizonFrameworkDemo) context.
+Adding target: HorizonFrameworkDemoTarget (Game)
+Creating target rules object: HorizonFrameworkDemoEditorTarget
+Applying default C++ Compiler warnings for the Target(HorizonFrameworkDemoEditor) context.
+Adding target: HorizonFrameworkDemoEditorTarget (Editor)
+Loading ini files for E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\HorizonFrameworkDemo.uproject
+Adding Win64 EditorBuild | Configuration: Development | Flavor: None | Flags: Loose, CanReplaceCommandLine | PreferenceOrder: 0
+Adding Win64 StagedBuild | Configuration: Development | Flavor: None | Flags: Loose, CanReplaceCommandLine, CanReplaceExecutable | PreferenceOrder: 1
+Test UnrealGame.HorizonFrameworkDemoTest (Win64 Development Editor) is ready to run
+Status: Completed:0, Running:0, Starting: 1, Waiting:0
+Starting Test UnrealGame.HorizonFrameworkDemoTest (Win64 Development Editor)
+Creating artifact path E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTemp\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\Logs\HorizonFrameworkDemoTest_Win64_Development_standalone-client0
+Win64: 1 devices required. Total:11, Available:11
+Enumerating devices for constraint Win64
+   Available devices:
+   Unprovisioned devices:
+      LocalDevice0 @ . Platform=Win64 Model=Unspecified
+      LocalDevice1 @ . Platform=Win64 Model=Unspecified
+      LocalDevice2 @ . Platform=Win64 Model=Unspecified
+      LocalDevice3 @ . Platform=Win64 Model=Unspecified
+      LocalDevice4 @ . Platform=Win64 Model=Unspecified
+      LocalDevice5 @ . Platform=Win64 Model=Unspecified
+      LocalDevice6 @ . Platform=Win64 Model=Unspecified
+      LocalDevice7 @ . Platform=Win64 Model=Unspecified
+      LocalDevice8 @ . Platform=Win64 Model=Unspecified
+      LocalDevice9 @ . Platform=Win64 Model=Unspecified
+      default @ default. Platform=Win64 Model=Unspecified
+Provisioning device LocalDevice0 for the pool
+Cleaning stale client device cache...
+Deleting directory E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTemp\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\DeviceCache\Win64\LocalDevice0.
+Client device cache set to E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTemp\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\DeviceCache\Win64\LocalDevice0
+Added device LocalDevice0 to pool
+Checking LocalDevice0 against predicate
+Device LocalDevice0: Available:True, Have:False, HasProblem:False
+Acquiring device LocalDevice0
+Creating configuration Role Win64 Development Editor 
+Selected build Gauntlet.EditorBuild for test run.
+Processing CommandLine  -ExecCmds="Automation RunTests Plugin.HorizonFramework; Quit"  -gauntlet  -log  -unattended  -nosplash  -stdout  -FullStdOutLogOutput  -gauntlet.heartbeatperiod=30  -FORCELOGFLUSH  -ReportExportPath=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTestReports\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\AutomationReport  -ReportURL=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTestReports\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\AutomationReport  -nopause  -UTF8Output  -Deterministic  -fps=60  -nohmd  -p:UnrealEngineRoot=E:\EpicGames\Installed\UE_5.9  -RetainDeviceArtifacts  -UDPMESSAGING_TRANSPORT_ENABLE=false  -noshaderworker  -InjectionSandbox=../../../HorizonFrameworkDemo;C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package  -d3d12 
+Pre-formatting Commandline:  -ExecCmds="Automation RunTests Plugin.HorizonFramework; Quit"  -gauntlet  -log  -unattended  -nosplash  -stdout  -FullStdOutLogOutput  -gauntlet.heartbeatperiod=30  -FORCELOGFLUSH  -ReportExportPath=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTestReports\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\AutomationReport  -ReportURL=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTestReports\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\AutomationReport  -nopause  -UTF8Output  -Deterministic  -fps=60  -nohmd  -p:UnrealEngineRoot=E:\EpicGames\Installed\UE_5.9  -RetainDeviceArtifacts  -UDPMESSAGING_TRANSPORT_ENABLE=false  -noshaderworker  -InjectionSandbox=../../../HorizonFrameworkDemo;C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package  -d3d12 
+Post-formatting Commandline: -ExecCmds="Automation RunTests Plugin.HorizonFramework; Quit" -gauntlet -log -unattended -nosplash -stdout -FullStdOutLogOutput -gauntlet.heartbeatperiod=30 -FORCELOGFLUSH -ReportExportPath=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTestReports\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\AutomationReport -ReportURL=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTestReports\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\AutomationReport -nopause -UTF8Output -Deterministic -fps=60 -nohmd -p:UnrealEngineRoot=E:\EpicGames\Installed\UE_5.9 -RetainDeviceArtifacts -UDPMESSAGING_TRANSPORT_ENABLE=false -noshaderworker -InjectionSandbox=../../../HorizonFrameworkDemo;C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package -d3d12 
+Installing GauntletBuildRoot of type EditorBuild to LocalDevice0...
+Skipping installation of EditorBuild
+Installation completed in 0 secs
+Launching Gauntlet.WindowsAppInstall on LocalDevice0
+Launching GauntletBuildRoot on LocalDevice0
+	"E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\HorizonFrameworkDemo.uproject"  -ExecCmds="Automation RunTests Plugin.HorizonFramework; Quit"  -gauntlet  -log  -unattended  -nosplash  -stdout  -FullStdOutLogOutput  -gauntlet.heartbeatperiod=30  -FORCELOGFLUSH  -ReportExportPath=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTestReports\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\AutomationReport  -ReportURL=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTestReports\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\AutomationReport  -nopause  -UTF8Output  -Deterministic  -fps=60  -nohmd  -p:UnrealEngineRoot=E:\EpicGames\Installed\UE_5.9  -RetainDeviceArtifacts  -UDPMESSAGING_TRANSPORT_ENABLE=false  -noshaderworker  -InjectionSandbox=../../../HorizonFrameworkDemo;C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package  -d3d12  -DeviceTag=LocalDevice0  -userdir="E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTemp\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\DeviceCache\Win64\LocalDevice0\UserDir" -abslog="E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTemp\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\DeviceCache\Win64\LocalDevice0\UserDir\Saved\Logs\HorizonFrameworkDemo_Editor.log"
+Running: UnrealEditor.exe "E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\HorizonFrameworkDemo.uproject"  -ExecCmds="Automation RunTests Plugin.HorizonFramework; Quit"  -gauntlet  -log  -unattended  -nosplash  -stdout  -FullStdOutLogOutput  -gauntlet.heartbeatperiod=30  -FORCELOGFLUSH  -ReportExportPath=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTestReports\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\AutomationReport  -ReportURL=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTestReports\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\AutomationReport  -nopause  -UTF8Output  -Deterministic  -fps=60  -nohmd  -p:UnrealEngineRoot=E:\EpicGames\Installed\UE_5.9  -RetainDeviceArtifacts  -UDPMESSAGING_TRANSPORT_ENABLE=false  -noshaderworker  -InjectionSandbox=../../../HorizonFrameworkDemo;C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package  -d3d12  -DeviceTag=LocalDevice0  -userdir="E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTemp\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\DeviceCache\Win64\LocalDevice0\UserDir" -abslog="E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTemp\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\DeviceCache\Win64\LocalDevice0\UserDir\Saved\Logs\HorizonFrameworkDemo_Editor.log"
+Launched test UnrealGame.HorizonFrameworkDemoTest at 2:49:36
+Test UnrealGame.HorizonFrameworkDemoTest (Win64 Development Editor) is still running. 59 seconds elapsed, will timeout in 2941 seconds
+Test UnrealGame.HorizonFrameworkDemoTest (Win64 Development Editor) is still running. 59 seconds elapsed, will timeout in 2941 seconds
+Status: Completed:0, Running:1, Starting: 0, Waiting:0
+*
+****************************************************************
+Finished Test: UnrealGame.HorizonFrameworkDemoTest (Win64 Development Editor) in 01:06
+Saving artifacts to E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTemp\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\Logs\HorizonFrameworkDemoTest_Win64_Development_standalone-client0
+Skipping archival of assets for editor Editor
+Wrote Editor Log to E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTemp\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\Logs\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\Editor\EditorOutput.log
+UnrealGame.HorizonFrameworkDemoTest (Win64 Development Editor) result=Passed
+****************************************************************
+*
+Test UnrealGame.HorizonFrameworkDemoTest (Win64 Development Editor) Passed
+Test Time: 01:12 (Waited:00:00, Setup:00:00)
+ --------------------------------------------------------------------------------
+ # Test Summary: UnrealGame.HorizonFrameworkDemoTest
+ --------------------------------------------------------------------------------
+ ### UnrealGame.HorizonFrameworkDemoTest Passed ***
+
+ Editor Role: Tests exited with error code 0 (ExitOk, ExitCode=0)
+
+ * Main Context: Win64 Development Editor
+ * Log Errors: 3
+ * Log Warnings: 12
+ * Result: Passed
+
+ See 'Role Report' below for more details on each role
+
+ --------------------------------------------------------------------------------
+ # Role(s): UnrealGame.HorizonFrameworkDemoTest
+ --------------------------------------------------------------------------------
+ #### Role: Editor (Win64 Development)
+ #### Editor completed: Tests exited with error code 0 (ExitOk, ExitCode=0)
+ * CommandLine: "E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\HorizonFrameworkDemo.uproject"  -ExecCmds="Automation RunTests Plugin.HorizonFramework; Quit"  -gauntlet  -log  -unattended  -nosplash  -stdout  -FullStdOutLogOutput  -gauntlet.heartbeatperiod=30  -FORCELOGFLUSH  -ReportExportPath=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTestReports\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\AutomationReport  -ReportURL=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTestReports\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\AutomationReport  -nopause  -UTF8Output  -Deterministic  -fps=60  -nohmd  -p:UnrealEngineRoot=E:\EpicGames\Installed\UE_5.9  -RetainDeviceArtifacts  -UDPMESSAGING_TRANSPORT_ENABLE=false  -noshaderworker  -InjectionSandbox=../../../HorizonFrameworkDemo;C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package  -d3d12  -DeviceTag=LocalDevice0  -userdir="E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTemp\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\DeviceCache\Win64\LocalDevice0\UserDir" -abslog="E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTemp\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\DeviceCache\Win64\LocalDevice0\UserDir\Saved\Logs\HorizonFrameworkDemo_Editor.log"
+ * Log: E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTemp\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\Logs\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\Editor\EditorOutput.log
+ * SavedDir: E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTemp\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\Logs\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\Editor
+ * Log Errors: 3
+ * Log Warnings: 12
+
+ --------------------------------------------------------------------------------
+ # Gauntlet summary events:
+ --------------------------------------------------------------------------------
+ ##### No Gauntlet Events were fired during this test!
+UnrealGame.HorizonFrameworkDemoTest (Win64 Development Editor) result=Passed
+How to run locally: (RunUAT RunUnreal -Test="UnrealGame.HorizonFrameworkDemoTest" -project=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\HorizonFrameworkDemo.uproject -configuration=Development -build=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildUpstreamInput\GauntletBuildRoot -AdditionalCommandLine="-ReportExportPath=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTestReports\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\AutomationReport -ReportURL=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTestReports\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\AutomationReport -nopause -UTF8Output -Deterministic -fps=60 -nohmd -p:UnrealEngineRoot=E:\EpicGames\Installed\UE_5.9 -RetainDeviceArtifacts -UDPMESSAGING_TRANSPORT_ENABLE=false -noshaderworker -InjectionSandbox=../../../HorizonFrameworkDemo;C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package" -ArtifactName=HorizonFrameworkDemoTest_Win64_Development_standalone-client0 -verbose -ExecCmds="Automation RunTests Plugin.HorizonFramework; Quit" -ClientPlatform=Win64)
+Arguments used:
+	RunUAT
+	RunUnreal
+	-Test="UnrealGame.HorizonFrameworkDemoTest"
+	-project=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\HorizonFrameworkDemo.uproject
+	-configuration=Development
+	-build=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildUpstreamInput\GauntletBuildRoot
+	-AdditionalCommandLine="-ReportExportPath=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTestReports\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\AutomationReport
+	-ReportURL=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTestReports\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\AutomationReport
+	-nopause
+	-UTF8Output
+	-Deterministic
+	-fps=60
+	-nohmd
+	-p:UnrealEngineRoot=E:\EpicGames\Installed\UE_5.9
+	-RetainDeviceArtifacts
+	-UDPMESSAGING_TRANSPORT_ENABLE=false
+	-noshaderworker
+	-InjectionSandbox=../../../HorizonFrameworkDemo;C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package"
+	-ArtifactName=HorizonFrameworkDemoTest_Win64_Development_standalone-client0
+	-verbose
+	-ExecCmds="Automation
+	RunTests
+	Plugin.HorizonFramework;
+	Quit"
+	-ClientPlatform=Win64
+  
+BUILD SUCCESSFUL
+AutomationTool executed for 0h 1m 16s
+AutomationTool exiting with ExitCode=0 (Success)

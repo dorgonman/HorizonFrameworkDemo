@@ -4,8 +4,8 @@
 			"deviceName": "redacted-device",
 			"instance": "redacted-instance",
 			"instanceName": "redacted-instance",
-			"platform": "Windows",
-			"oSVersion": "Windows (redacted)",
+			"platform": "WindowsEditor",
+			"oSVersion": "WindowsEditor (redacted)",
 			"model": "redacted-model",
 			"gPU": "redacted-gpu",
 			"cPUModel": "redacted-cpu",
@@ -15,26 +15,668 @@
 			"appInstanceLog": ""
 		}
 	],
-	"reportCreatedOn": "2026.06.17-15.07.05",
-	"succeeded": 1,
+	"reportCreatedOn": "2026.11.23-18.50.42",
+	"succeeded": 43,
 	"succeededWithWarnings": 0,
 	"failed": 0,
 	"notRun": 0,
 	"inProcess": 0,
-	"totalDuration": 0.0026848018169403076,
+	"totalDuration": 1.3483624458312988,
 	"comparisonExported": false,
 	"comparisonExportDirectory": "[redacted-path]",
 	"tests": [
 		{
-			"testDisplayName": "HelloWorld",
-			"fullTestPath": "Plugin.HorizonFramework.HorizonFrameworkTest.HelloWorld",
+			"testDisplayName": "ImportAndReimport",
+			"fullTestPath": "Plugin.HorizonFramework.Editor.StringTableFactory.ImportAndReimport",
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"B16F54EA4396FABD593D17867FD2BC78"
+				"BA4AD2864D3949B128A7EEBC2CB13236"
 			],
-			"duration": 0.0026848018169403076,
-			"dateTime": "2026.06.17-15.07.04",
+			"duration": 0.01752379909157753,
+			"dateTime": "2026.11.23-18.50.40",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "IdempotentRegistration",
+			"fullTestPath": "Plugin.HorizonFramework.GameInstance.Delegates.IdempotentRegistration",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.010167799890041351,
+			"dateTime": "2026.11.23-18.50.40",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "AutosaveRequiresMaterialization",
+			"fullTestPath": "Plugin.HorizonFramework.GameInstance.SaveGame.AutosaveRequiresMaterialization",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.009178899228572845,
+			"dateTime": "2026.11.23-18.50.40",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "FirstRunRollback",
+			"fullTestPath": "Plugin.HorizonFramework.GameInstance.SaveGame.FirstRunRollback",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.006579600274562836,
+			"dateTime": "2026.11.23-18.50.40",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MaterializationDoesNotWrite",
+			"fullTestPath": "Plugin.HorizonFramework.GameInstance.SaveGame.MaterializationDoesNotWrite",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.005190499126911163,
+			"dateTime": "2026.11.23-18.50.40",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "CallerAssignedSharedMID",
+			"fullTestPath": "Plugin.HorizonFramework.Materials.CallerAssignedSharedMID",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.07735230028629303,
+			"dateTime": "2026.11.23-18.50.40",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "EditorInstanceCacheReconstructionSmoke",
+			"fullTestPath": "Plugin.HorizonFramework.Materials.EditorInstanceCacheReconstructionSmoke",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.02628139778971672,
+			"dateTime": "2026.11.23-18.50.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "EditorInstanceReregistration",
+			"fullTestPath": "Plugin.HorizonFramework.Materials.EditorInstanceReregistration",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.02351360023021698,
+			"dateTime": "2026.11.23-18.50.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "IntentionalSourceReplacement",
+			"fullTestPath": "Plugin.HorizonFramework.Materials.IntentionalSourceReplacement",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.029111802577972412,
+			"dateTime": "2026.11.23-18.50.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RuntimeRepeatedRegistration",
+			"fullTestPath": "Plugin.HorizonFramework.Materials.RuntimeRepeatedRegistration",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.04735169932246208,
+			"dateTime": "2026.11.23-18.50.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "cancels cached change completion when the scene transition callback clears the stack",
+			"fullTestPath": "Plugin.HorizonFramework.Scene lifecycle.cancels cached change completion when the scene transition callback clears the stack",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.05910959839820862,
+			"dateTime": "2026.11.23-18.50.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "clears the stack safely when an exit callback reenters clear",
+			"fullTestPath": "Plugin.HorizonFramework.Scene lifecycle.clears the stack safely when an exit callback reenters clear",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.028465498238801956,
+			"dateTime": "2026.11.23-18.50.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "commits push top before event completion and preserves FIFO removal",
+			"fullTestPath": "Plugin.HorizonFramework.Scene lifecycle.commits push top before event completion and preserves FIFO removal",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.02890240028500557,
+			"dateTime": "2026.11.23-18.50.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "does not commit a push after covered-scene teardown",
+			"fullTestPath": "Plugin.HorizonFramework.Scene lifecycle.does not commit a push after covered-scene teardown",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.03179129958152771,
+			"dateTime": "2026.11.23-18.50.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "does not enter a scene after reentrant manager teardown",
+			"fullTestPath": "Plugin.HorizonFramework.Scene lifecycle.does not enter a scene after reentrant manager teardown",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.030427899211645126,
+			"dateTime": "2026.11.23-18.50.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "finalizes clear-scene transitions exactly once with one atomic top change",
+			"fullTestPath": "Plugin.HorizonFramework.Scene lifecycle.finalizes clear-scene transitions exactly once with one atomic top change",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.03369529917836189,
+			"dateTime": "2026.11.23-18.50.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "notifies covered and revealed scenes on push and pop",
+			"fullTestPath": "Plugin.HorizonFramework.Scene lifecycle.notifies covered and revealed scenes on push and pop",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.035764001309871674,
+			"dateTime": "2026.11.23-18.50.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "rolls back a cached incoming scene when a covered-scene callback clears the stack",
+			"fullTestPath": "Plugin.HorizonFramework.Scene lifecycle.rolls back a cached incoming scene when a covered-scene callback clears the stack",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.035087499767541885,
+			"dateTime": "2026.11.23-18.50.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "adopts caller-spawned scenes and tears them down with the manager",
+			"fullTestPath": "Plugin.HorizonFramework.Scene ownership.adopts caller-spawned scenes and tears them down with the manager",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.03597959876060486,
+			"dateTime": "2026.11.23-18.50.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "applies widget request data to instances without mutating native CDOs",
+			"fullTestPath": "Plugin.HorizonFramework.Scene ownership.applies widget request data to instances without mutating native CDOs",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.03795040026307106,
+			"dateTime": "2026.11.23-18.50.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "cancels and drains an event whose scene is destroyed while waiting",
+			"fullTestPath": "Plugin.HorizonFramework.Scene ownership.cancels and drains an event whose scene is destroyed while waiting",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.03366450220346451,
+			"dateTime": "2026.11.23-18.50.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "cancels in-flight events when their manager is destroyed",
+			"fullTestPath": "Plugin.HorizonFramework.Scene ownership.cancels in-flight events when their manager is destroyed",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.03542980179190636,
+			"dateTime": "2026.11.23-18.50.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "clears cached scenes after they become inactive",
+			"fullTestPath": "Plugin.HorizonFramework.Scene ownership.clears cached scenes after they become inactive",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.02937699854373932,
+			"dateTime": "2026.11.23-18.50.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "keeps cached adoption exclusive to one manager and one instance",
+			"fullTestPath": "Plugin.HorizonFramework.Scene ownership.keeps cached adoption exclusive to one manager and one instance",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.03407420217990875,
+			"dateTime": "2026.11.23-18.50.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "preserves pending and active cached scenes during normal cache clears",
+			"fullTestPath": "Plugin.HorizonFramework.Scene ownership.preserves pending and active cached scenes during normal cache clears",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.035697001963853836,
+			"dateTime": "2026.11.23-18.50.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "rejects duplicate pending cached transitions",
+			"fullTestPath": "Plugin.HorizonFramework.Scene ownership.rejects duplicate pending cached transitions",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.035457298159599304,
+			"dateTime": "2026.11.23-18.50.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "rejects duplicate removal of the same pending scene",
+			"fullTestPath": "Plugin.HorizonFramework.Scene ownership.rejects duplicate removal of the same pending scene",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.03503600135445595,
+			"dateTime": "2026.11.23-18.50.42",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "reuses one manager-owned direct cached scene without re-entering",
+			"fullTestPath": "Plugin.HorizonFramework.Scene ownership.reuses one manager-owned direct cached scene without re-entering",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.03472369909286499,
+			"dateTime": "2026.11.23-18.50.42",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "reveals the previous scene when an active top is destroyed externally",
+			"fullTestPath": "Plugin.HorizonFramework.Scene ownership.reveals the previous scene when an active top is destroyed externally",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.03407450020313263,
+			"dateTime": "2026.11.23-18.50.42",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "uses manager ownership for events and spawned scenes",
+			"fullTestPath": "Plugin.HorizonFramework.Scene ownership.uses manager ownership for events and spawned scenes",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.03248840197920799,
+			"dateTime": "2026.11.23-18.50.42",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "destroys subsystem-owned managers during deinitialization",
+			"fullTestPath": "Plugin.HorizonFramework.Subsystem, data, and save contracts.destroys subsystem-owned managers during deinitialization",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.041222598403692245,
+			"dateTime": "2026.11.23-18.50.42",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "keeps a fresh save observable as first-run and UObject-owned",
+			"fullTestPath": "Plugin.HorizonFramework.Subsystem, data, and save contracts.keeps a fresh save observable as first-run and UObject-owned",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.028717700392007828,
+			"dateTime": "2026.11.23-18.50.42",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "keeps world subsystem manager identities stable",
+			"fullTestPath": "Plugin.HorizonFramework.Subsystem, data, and save contracts.keeps world subsystem manager identities stable",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.035723499953746796,
+			"dateTime": "2026.11.23-18.50.42",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "preserves public request and save defaults",
+			"fullTestPath": "Plugin.HorizonFramework.Subsystem, data, and save contracts.preserves public request and save defaults",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.02721409872174263,
+			"dateTime": "2026.11.23-18.50.42",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "NegativeIndex",
+			"fullTestPath": "Plugin.HorizonFramework.Tutorial.Bounds.NegativeIndex",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.028757598251104355,
+			"dateTime": "2026.11.23-18.50.42",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "NumAndEmpty",
+			"fullTestPath": "Plugin.HorizonFramework.Tutorial.Bounds.NumAndEmpty",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.02261659875512123,
+			"dateTime": "2026.11.23-18.50.42",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "SaveContract",
+			"fullTestPath": "Plugin.HorizonFramework.Tutorial.FirstRun.SaveContract",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.061473000794649124,
+			"dateTime": "2026.11.23-18.50.42",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "NextOnExit",
+			"fullTestPath": "Plugin.HorizonFramework.Tutorial.Sequence.NextOnExit",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.02986619994044304,
+			"dateTime": "2026.11.23-18.50.42",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MissingDependencies",
+			"fullTestPath": "Plugin.HorizonFramework.Tutorial.Start.MissingDependencies",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.01957239955663681,
+			"dateTime": "2026.11.23-18.50.42",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "PendingAndCommittedBusy",
+			"fullTestPath": "Plugin.HorizonFramework.Tutorial.Start.PendingAndCommittedBusy",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.02767309918999672,
+			"dateTime": "2026.11.23-18.50.42",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ReentrantRequest",
+			"fullTestPath": "Plugin.HorizonFramework.Tutorial.Start.ReentrantRequest",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.028348200023174286,
+			"dateTime": "2026.11.23-18.50.42",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "SceneCreationFailure",
+			"fullTestPath": "Plugin.HorizonFramework.Tutorial.Start.SceneCreationFailure",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.02153649926185608,
+			"dateTime": "2026.11.23-18.50.42",
+			"entries": [
+				{
+					"event": {
+						"type": "Info",
+						"message": "Expected failed-spawn ensure count: 1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.23-18.50.42"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ValidIdle",
+			"fullTestPath": "Plugin.HorizonFramework.Tutorial.Start.ValidIdle",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BA4AD2864D3949B128A7EEBC2CB13236"
+			],
+			"duration": 0.02619379758834839,
+			"dateTime": "2026.11.23-18.50.42",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,

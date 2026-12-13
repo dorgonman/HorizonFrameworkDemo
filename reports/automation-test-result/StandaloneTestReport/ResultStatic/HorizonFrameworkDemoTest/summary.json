@@ -4,11 +4,11 @@
   "stats": [
     [
       "Total tests",
-      "1"
+      "43"
     ],
     [
       "Passed",
-      "1"
+      "43"
     ],
     [
       "Warnings",
@@ -24,7 +24,39 @@
     ],
     [
       "Duration (s)",
-      "0.003"
+      "1.348"
+    ],
+    [
+      "Build matrix",
+      "Win64/Development/Standalone (Game/GameStandalone)"
+    ],
+    [
+      "Selected build root",
+      "E:\\EpicGames\\Installed\\UE_5.9/HorizonFrameworkDemo/Intermediate/BuildArtifacts/BuildPackage/Win64/main/5.9.0.311/Development/Standalone"
+    ],
+    [
+      "Adapter target",
+      "E:\\EpicGames\\Installed\\UE_5.9\\HorizonFrameworkDemo\\Intermediate\\BuildArtifacts\\BuildPackage\\Win64\\main\\5.9.0.311\\Development\\Standalone"
+    ],
+    [
+      "Host machine",
+      "PC-TiffanyHo"
+    ],
+    [
+      "Host OS",
+      "Microsoft Windows 10 �M�~��"
+    ],
+    [
+      "Host CPU",
+      "Intel(R) Core(TM) i7-7700K CPU @ 4.20GHz"
+    ],
+    [
+      "Host memory (GiB)",
+      "31.96"
+    ],
+    [
+      "Host GPU(s)",
+      "NVIDIA GeForce RTX 3070"
     ]
   ]
 }

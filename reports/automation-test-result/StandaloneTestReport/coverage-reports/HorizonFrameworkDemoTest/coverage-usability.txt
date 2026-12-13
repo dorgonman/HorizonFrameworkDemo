@@ -1,0 +1,13 @@
+classes=63
+expected_modules=
+expected_sources=
+line_elements=3022
+lines_covered=2043
+lines_valid=3022
+methods=0
+missing_modules=
+missing_sources=
+packages=3
+path=C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Intermediate\JenkinsReports\cov\s-d58c52a5529046dc\cobertura.xml
+reason=expected-coverage-present
+status=usable

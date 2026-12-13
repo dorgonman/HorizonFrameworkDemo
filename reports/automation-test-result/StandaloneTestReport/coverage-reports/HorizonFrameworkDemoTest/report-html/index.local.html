@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coverage Report</title>
+  <style>
+:root {
+  color-scheme: light dark;
+  --bg: #0b1020;
+  --panel: color-mix(in srgb, canvas 92%, #5b7fff 8%);
+  --panel-strong: color-mix(in srgb, canvas 84%, #5b7fff 16%);
+  --text: canvastext;
+  --muted: color-mix(in srgb, canvastext 68%, transparent);
+  --border: color-mix(in srgb, canvastext 12%, transparent);
+  --accent: #6a8cff;
+  --accent-soft: color-mix(in srgb, #6a8cff 20%, transparent);
+  --good: #1f8f4e;
+  --warn: #b98500;
+  --bad: #c13232;
+  --shadow: 0 18px 44px rgba(8, 12, 24, 0.14);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, rgba(106, 140, 255, 0.12), transparent 32%),
+    linear-gradient(180deg, color-mix(in srgb, canvas 97%, #0b1020 3%), canvas 20%);
+}
+
+a { color: var(--accent); }
+code, pre { font-family: Consolas, SFMono-Regular, monospace; }
+code {
+  font-size: 0.95em;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+.page {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 32px 24px 48px;
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.08;
+}
+
+.hero p {
+  margin: 12px 0 0;
+  max-width: 74ch;
+  color: var(--muted);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, canvas 90%, #6a8cff 10%);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.section {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+
+.section h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+}
+
+.muted { color: var(--muted); }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.card .label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.card .value {
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.card .value.compact {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.card .detail {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.link-list {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.link-card {
+  display: block;
+  padding: 16px;
+  border-radius: 16px;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, canvas 88%, #6a8cff 12%);
+  transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.link-card:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  background: color-mix(in srgb, canvas 84%, #6a8cff 16%);
+}
+
+.link-card strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+
+.link-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.coverage-report-table {
+  table-layout: fixed;
+}
+
+.coverage-report-table col.file-col { width: 62%; }
+.coverage-report-table col.name-col { width: 26%; }
+.coverage-report-table col.line-col { width: 6%; }
+.coverage-report-table col.branch-col { width: 6%; }
+
+.coverage-report-table td code {
+  display: block;
+  max-width: 100%;
+}
+
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+thead th {
+  background: color-mix(in srgb, canvas 82%, #6a8cff 18%);
+  font-size: 13px;
+}
+
+tbody tr:hover td {
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.metric-good { color: var(--good); }
+.metric-warn { color: var(--warn); }
+.metric-bad { color: var(--bad); }
+.metric-na { color: var(--muted); }
+
+.report-card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.report-card {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.report-card h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.report-card ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+}
+
+.footer {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.breadcrumbs a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumbs .sep {
+  opacity: 0.65;
+}
+
+@media (max-width: 720px) {
+  .page { padding: 24px 16px 36px; }
+  .section { padding: 16px; }
+  th, td { padding: 9px 10px; }
+}
+.commit-info { font-size: 12px; color: var(--muted); margin: 0 0 12px; } .commit-summary { color: var(--accent); }</style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Kano C++ Test Reports</p>
+        <h1>Coverage Report</h1>
+        <p>Repo-owned static coverage view for dogfooding before extraction into kano-cpp-test-skill.</p>
+      </div>
+      <div class="chip-row"><span class="chip">Files: 63</span><span class="chip">Line: 67.60%</span></div>
+    </header>
+    <div class="commit-info"><span>Report generated from commit <a href="http[redacted-path]" target="_blank" rel="noopener">772a1c7</a> by dorgon.chang on 2026-11-20</span><span class="commit-summary"> — [HorizonFrameworkDemo][CI] Run the Win64 builds on every UE 5.9 capable agent ag</span></div>
+<section class="section">
+  <h2>Summary</h2>
+  <div class="card-grid"><div class="card">
+  <span class="label">Line coverage</span>
+  <div class="value metric-bad">67.60%</div>
+  <div class="detail">2043/3022 lines covered</div>
+</div><div class="card">
+  <span class="label">Files</span>
+  <div class="value ">63</div>
+  <div class="detail">Files included after filtering</div>
+</div></div>
+</section>
+<section class="section">
+  <h2>Modules</h2>
+  <div class="link-list"><a class="link-card" href="local-pages/p0001.html">
+  <strong>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework</strong>
+  <span>52 files</span>
+</a><a class="link-card" href="local-pages/p0002.html">
+  <strong>Plugins/HorizonFrameworkPlugin/Source/HorizonFrameworkEditor</strong>
+  <span>9 files</span>
+</a><a class="link-card" href="local-pages/p0003.html">
+  <strong>Source/HorizonFrameworkDemo</strong>
+  <span>2 files</span>
+</a></div>
+</section>
+<section class="section">
+  <h2>Files</h2>
+  <table class="coverage-report-table">
+    <colgroup>
+      <col class="file-col">
+      <col class="name-col">
+      <col class="line-col">
+      
+    </colgroup>
+    <thead>
+      <tr><th>File</th><th>Name</th><th>Line %</th></tr>
+    </thead>
+    <tbody><tr>
+  <td><a href="local-pages/p0004.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Actor/HorizonSceneManager.cpp</code></a></td>
+  <td>HorizonSceneManager.cpp</td>
+  <td class="metric-bad">61.12%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0005.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Actor/HorizonTutorialSystem.cpp</code></a></td>
+  <td>HorizonTutorialSystem.cpp</td>
+  <td class="metric-warn">71.43%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0006.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Actor/Scene/HorizonScene.cpp</code></a></td>
+  <td>HorizonScene.cpp</td>
+  <td class="metric-bad">23.53%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0007.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Actor/Scene/HorizonSceneBase.cpp</code></a></td>
+  <td>HorizonSceneBase.cpp</td>
+  <td class="metric-bad">61.11%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0008.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Actor/Scene/HorizonTutorialScene.cpp</code></a></td>
+  <td>HorizonTutorialScene.cpp</td>
+  <td class="metric-bad">38.10%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0009.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Component/HorizonStaticMeshComponent.cpp</code></a></td>
+  <td>HorizonStaticMeshComponent.cpp</td>
+  <td class="metric-bad">62.50%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0010.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Event/HorizonChangeSceneEvent.cpp</code></a></td>
+  <td>HorizonChangeSceneEvent.cpp</td>
+  <td class="metric-warn">85.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0011.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Event/HorizonPopSceneEvent.cpp</code></a></td>
+  <td>HorizonPopSceneEvent.cpp</td>
+  <td class="metric-warn">86.36%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0012.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Event/HorizonPushSceneEvent.cpp</code></a></td>
+  <td>HorizonPushSceneEvent.cpp</td>
+  <td class="metric-warn">87.50%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0013.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Event/HorizonRemoveSceneEvent.cpp</code></a></td>
+  <td>HorizonRemoveSceneEvent.cpp</td>
+  <td class="metric-warn">86.36%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0014.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Event/HorizonSceneEvent.cpp</code></a></td>
+  <td>HorizonSceneEvent.cpp</td>
+  <td class="metric-warn">70.09%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0015.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/HorizonFramework.cpp</code></a></td>
+  <td>HorizonFramework.cpp</td>
+  <td class="metric-bad">66.67%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0016.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/HorizonFrameworkFunctionLibrary.cpp</code></a></td>
+  <td>HorizonFrameworkFunctionLibrary.cpp</td>
+  <td class="metric-bad">9.52%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0017.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/HorizonFrameworkPrivate.h</code></a></td>
+  <td>HorizonFrameworkPrivate.h</td>
+  <td class="metric-good">100.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0018.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/HorizonSceneManagerLibrary.cpp</code></a></td>
+  <td>HorizonSceneManagerLibrary.cpp</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0019.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/HorizonSceneManagerProxy.cpp</code></a></td>
+  <td>HorizonSceneManagerProxy.cpp</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0020.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/HorizonSceneSystem.cpp</code></a></td>
+  <td>HorizonSceneSystem.cpp</td>
+  <td class="metric-good">100.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0021.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Serialization/HorizonFrameworkArchive.cpp</code></a></td>
+  <td>HorizonFrameworkArchive.cpp</td>
+  <td class="metric-good">100.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0022.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/StringTable/HorizonStringTable.cpp</code></a></td>
+  <td>HorizonStringTable.cpp</td>
+  <td class="metric-bad">31.25%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0023.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Test/HorizonFramework.spec.cpp</code></a></td>
+  <td>HorizonFramework.spec.cpp</td>
+  <td class="metric-good">96.34%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0024.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Test/HorizonFrameworkTestTypes.cpp</code></a></td>
+  <td>HorizonFrameworkTestTypes.cpp</td>
+  <td class="metric-bad">59.09%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0025.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Test/HorizonFrameworkTestTypes.h</code></a></td>
+  <td>HorizonFrameworkTestTypes.h</td>
+  <td class="metric-bad">50.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0026.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Test/HorizonGameInstance.spec.cpp</code></a></td>
+  <td>HorizonGameInstance.spec.cpp</td>
+  <td class="metric-good">98.55%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0027.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Test/HorizonGameInstanceTestTypes.cpp</code></a></td>
+  <td>HorizonGameInstanceTestTypes.cpp</td>
+  <td class="metric-bad">44.12%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0028.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Test/HorizonGameInstanceTestTypes.h</code></a></td>
+  <td>HorizonGameInstanceTestTypes.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0029.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Test/HorizonStaticMeshComponent.spec.cpp</code></a></td>
+  <td>HorizonStaticMeshComponent.spec.cpp</td>
+  <td class="metric-good">98.41%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0030.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Test/HorizonTutorialSystem.spec.cpp</code></a></td>
+  <td>HorizonTutorialSystem.spec.cpp</td>
+  <td class="metric-good">97.21%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0031.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Test/HorizonTutorialTestTypes.cpp</code></a></td>
+  <td>HorizonTutorialTestTypes.cpp</td>
+  <td class="metric-warn">70.83%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0032.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Test/HorizonTutorialTestTypes.h</code></a></td>
+  <td>HorizonTutorialTestTypes.h</td>
+  <td class="metric-bad">20.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0033.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Util/HorizonGameInstance.cpp</code></a></td>
+  <td>HorizonGameInstance.cpp</td>
+  <td class="metric-bad">53.45%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0034.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Public/Actor/HorizonSceneManager.h</code></a></td>
+  <td>HorizonSceneManager.h</td>
+  <td class="metric-warn">79.17%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0035.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Public/Actor/HorizonTutorialSystem.h</code></a></td>
+  <td>HorizonTutorialSystem.h</td>
+  <td class="metric-good">100.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0036.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Public/Actor/Scene/HorizonScene.h</code></a></td>
+  <td>HorizonScene.h</td>
+  <td class="metric-good">100.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0037.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Public/Actor/Scene/HorizonSceneBase.h</code></a></td>
+  <td>HorizonSceneBase.h</td>
+  <td class="metric-good">90.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0038.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Public/Actor/Scene/HorizonTutorialScene.h</code></a></td>
+  <td>HorizonTutorialScene.h</td>
+  <td class="metric-good">100.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0039.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Public/Component/HorizonStaticMeshComponent.h</code></a></td>
+  <td>HorizonStaticMeshComponent.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0040.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Public/Event/HorizonChangeSceneEvent.h</code></a></td>
+  <td>HorizonChangeSceneEvent.h</td>
+  <td class="metric-bad">25.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0041.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Public/Event/HorizonPopSceneEvent.h</code></a></td>
+  <td>HorizonPopSceneEvent.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0042.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Public/Event/HorizonPushSceneEvent.h</code></a></td>
+  <td>HorizonPushSceneEvent.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0043.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Public/Event/HorizonRemoveSceneEvent.h</code></a></td>
+  <td>HorizonRemoveSceneEvent.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0044.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Public/Event/HorizonSceneEvent.h</code></a></td>
+  <td>HorizonSceneEvent.h</td>
+  <td class="metric-bad">40.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0045.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Public/HorizonFrameworkFunctionLibrary.h</code></a></td>
+  <td>HorizonFrameworkFunctionLibrary.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0046.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Public/HorizonFrameworkSetting.h</code></a></td>
+  <td>HorizonFrameworkSetting.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0047.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Public/HorizonFrameworkType.h</code></a></td>
+  <td>HorizonFrameworkType.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0048.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Public/HorizonSceneManagerLibrary.h</code></a></td>
+  <td>HorizonSceneManagerLibrary.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0049.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Public/HorizonSceneManagerProxy.h</code></a></td>
+  <td>HorizonSceneManagerProxy.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0050.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Public/HorizonSceneSystem.h</code></a></td>
+  <td>HorizonSceneSystem.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0051.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Public/Serialization/HorizonFrameworkArchive.h</code></a></td>
+  <td>HorizonFrameworkArchive.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0052.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Public/StringTable/HorizonStringTable.h</code></a></td>
+  <td>HorizonStringTable.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0053.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Public/Util/HorizonData.h</code></a></td>
+  <td>HorizonData.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0054.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Public/Util/HorizonGameInstance.h</code></a></td>
+  <td>HorizonGameInstance.h</td>
+  <td class="metric-warn">83.33%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0055.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Public/Util/HorizonSaveGame.h</code></a></td>
+  <td>HorizonSaveGame.h</td>
+  <td class="metric-bad">25.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0056.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFrameworkEditor/Private/DetailCustomization/Class/HorizonFrameworkEditorClass.cpp</code></a></td>
+  <td>HorizonFrameworkEditorClass.cpp</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0057.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFrameworkEditor/Private/DetailCustomization/Property/HorizonFrameworkEditorBaseType.cpp</code></a></td>
+  <td>HorizonFrameworkEditorBaseType.cpp</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0058.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFrameworkEditor/Private/Factories/HorizonStringTableFactory.cpp</code></a></td>
+  <td>HorizonStringTableFactory.cpp</td>
+  <td class="metric-warn">70.97%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0059.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFrameworkEditor/Private/HorizonFrameworkEditor.cpp</code></a></td>
+  <td>HorizonFrameworkEditor.cpp</td>
+  <td class="metric-bad">63.16%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0060.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFrameworkEditor/Private/HorizonFrameworkEditorLibrary.cpp</code></a></td>
+  <td>HorizonFrameworkEditorLibrary.cpp</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0061.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFrameworkEditor/Private/Test/HorizonStringTableFactory.spec.cpp</code></a></td>
+  <td>HorizonStringTableFactory.spec.cpp</td>
+  <td class="metric-good">96.49%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0062.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFrameworkEditor/Public/Factories/HorizonStringTableFactory.h</code></a></td>
+  <td>HorizonStringTableFactory.h</td>
+  <td class="metric-warn">80.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0063.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFrameworkEditor/Public/HorizonFrameworkEditorLibrary.h</code></a></td>
+  <td>HorizonFrameworkEditorLibrary.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0064.html"><code>Plugins/HorizonFrameworkPlugin/Source/HorizonFrameworkEditor/Public/HorizonFrameworkEditorSettings.h</code></a></td>
+  <td>HorizonFrameworkEditorSettings.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0065.html"><code>Source/HorizonFrameworkDemo/HorizonFrameworkDemo.cpp</code></a></td>
+  <td>HorizonFrameworkDemo.cpp</td>
+  <td class="metric-good">100.00%</td>
+  
+</tr><tr>
+  <td><a href="local-pages/p0066.html"><code>Source/HorizonFrameworkDemo/HorizonFrameworkDemoGameModeBase.h</code></a></td>
+  <td>HorizonFrameworkDemoGameModeBase.h</td>
+  <td class="metric-bad">0.00%</td>
+  
+</tr></tbody>
+  </table>
+</section>
+
+  </main>
+  
+</body>
+</html>

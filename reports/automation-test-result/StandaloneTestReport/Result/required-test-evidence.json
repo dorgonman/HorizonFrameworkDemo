@@ -1,0 +1,12 @@
+{
+  "authoritativeSource": "index.json",
+  "automationFilter": "Plugin.HorizonFramework",
+  "contractId": "kano-required-test-evidence-v1",
+  "discoveredTestCount": 43,
+  "executedTestCount": 43,
+  "matchedExecutedTestCount": 43,
+  "message": "Required suite reported 43 executed test case(s) (43 discovered), including 43 selected-filter match(es).",
+  "requiredReason": "HorizonFramework lifecycle and runtime contracts are required.",
+  "status": "passed",
+  "suiteKey": "full"
+}

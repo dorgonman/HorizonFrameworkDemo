@@ -1,0 +1,304 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonGameInstance.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+// Created by dorgon, All Rights Reserved. 
+// Date of intended publication: 2018/02/21
+// email: dorgonman@hotmail.com
+// blog: dorgon.horizon-studio.net
+
+#include "Util/HorizonGameInstance.h"
+#include "HorizonFrameworkPrivate.h"
+#include "Util/HorizonSaveGame.h"
+#include "GameMapsSettings.h"
+
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonGameInstance)
+
+
+void UHorizonGameInstance::Init()
+<span style = "background-color:#fdd">{
+	Super::Init();</span>
+#if PLATFORM_WINDOWS
+	//check if in windows and HMD name is GOOGLE then disable HMD
+<span style = "background-color:#fdd">	auto HMDDeviceName = UHeadMountedDisplayFunctionLibrary::GetHMDDeviceName();
+	if ("FGoogleVRHMD" == HMDDeviceName)</span>
+	{
+<span style = "background-color:#fdd">		UHeadMountedDisplayFunctionLibrary::EnableHMD(false);</span>
+	}
+#endif
+
+
+<span style = "background-color:#fdd">	if (!IsRunningDedicatedServer())</span>
+	{
+<span style = "background-color:#fdd">		LoadingScreenAttributes.MoviePaths = MoviePaths;
+		LoadingScreenAttributes.bAutoCompleteWhenLoadingCompletes = bAutoCompleteWhenLoadingCompletes;</span>
+		LoadingScreenAttributes.bMoviesAreSkippable = bMoviesAreSkippable;
+		LoadingScreenAttributes.bWaitForManualStop = bWaitForManualStop;
+
+<span style = "background-color:#fdd">		RegisterLoadingScreenDelegates();</span>
+	}
+
+<span style = "background-color:#fdd">}</span>
+
+
+void UHorizonGameInstance::OnStart()
+<span style = "background-color:#fdd">{
+	Super::OnStart();</span>
+
+	//LoadingScreenAttributes.MoviePaths = MoviePaths;
+<span style = "background-color:#fdd">	RegisterApplicationLifecycleDelegate();
+}</span>
+
+void UHorizonGameInstance::PostInitProperties()
+<span style = "background-color:#dfd">{
+	Super::PostInitProperties();</span>
+	
+}
+
+void UHorizonGameInstance::OnPrepareLoadingScreen_Implementation()
+<span style = "background-color:#fdd">{</span>
+
+<span style = "background-color:#fdd">}</span>
+
+void UHorizonGameInstance::OnBeginLoadingScreen_Implementation(const FString&amp; InMapName)
+<span style = "background-color:#fdd">{</span>
+	
+<span style = "background-color:#fdd">	if (!IsRunningDedicatedServer())</span>
+	{
+<span style = "background-color:#fdd">		auto pWorld = GetWorld();
+		if (pWorld &amp;&amp; pWorld-&gt;WorldType != EWorldType::PIE)</span>
+		{
+<span style = "background-color:#fdd">			const UGameMapsSettings* GameMapsSettings = GetDefault&lt;UGameMapsSettings&gt;();
+			const FString&amp; defaultMap = GameMapsSettings-&gt;GetGameDefaultMap();
+			if (defaultMap != InMapName)</span>
+			{
+<span style = "background-color:#fdd">				if (!IsValid(LoadingScreenWidget))</span>
+				{
+<span style = "background-color:#fdd">					auto userWidgetClass = LoadingScreenWidgetClass.TryLoadClass&lt;UUserWidget&gt;();
+					if (userWidgetClass)</span>
+					{
+<span style = "background-color:#fdd">						LoadingScreenWidget = CreateWidget&lt;UUserWidget&gt;(this, userWidgetClass);</span>
+					}
+				}
+
+<span style = "background-color:#fdd">				if (IsValid(LoadingScreenWidget))</span>
+				{
+<span style = "background-color:#fdd">					LoadingScreenAttributes.WidgetLoadingScreen = LoadingScreenWidget-&gt;TakeWidget();</span>
+				}
+<span style = "background-color:#fdd">				GetMoviePlayer()-&gt;SetupLoadingScreen(LoadingScreenAttributes);</span>
+			}
+<span style = "background-color:#fdd">		}</span>
+	}
+
+<span style = "background-color:#fdd">}</span>
+
+void UHorizonGameInstance::OnEndLoadingScreen_Implementation(UWorld* InLoadedWorld)
+<span style = "background-color:#fdd">{</span>
+
+<span style = "background-color:#fdd">}</span>
+
+
+
+
+void UHorizonGameInstance::BeginDestroy()
+<span style = "background-color:#dfd">{
+	UnregisterLoadingScreenDelegates();
+	UnregisterApplicationLifecycleDelegate();</span>
+
+<span style = "background-color:#dfd">	Super::BeginDestroy();
+}</span>
+
+
+void UHorizonGameInstance::Shutdown()
+<span style = "background-color:#dfd">{
+	if (bAutoSave &amp;&amp; MySaveGame)</span>
+	{
+<span style = "background-color:#fdd">		SaveGame();</span>
+	}
+
+<span style = "background-color:#dfd">	UnregisterLoadingScreenDelegates();
+	UnregisterApplicationLifecycleDelegate();</span>
+
+<span style = "background-color:#dfd">	Super::Shutdown();
+}</span>
+
+
+void UHorizonGameInstance::ApplicationWillEnterBackground()
+<span style = "background-color:#dfd">{
+	if (bAutoSave &amp;&amp; MySaveGame)</span>
+	{
+<span style = "background-color:#dfd">		SaveGame();</span>
+	}
+<span style = "background-color:#dfd">}</span>
+
+
+
+
+
+
+
+void UHorizonGameInstance::SaveGame()
+<span style = "background-color:#dfd">{
+	if (nullptr == MySaveGame)</span>
+	{
+<span style = "background-color:#fdd">		MySaveGame = GetSaveGame();</span>
+	}
+<span style = "background-color:#dfd">	if (MySaveGame)</span>
+	{
+<span style = "background-color:#dfd">		const bool bPreviousFirstAppRun = MySaveGame-&gt;bFirstAppRun;
+		MySaveGame-&gt;bFirstAppRun = false;
+		if (!WriteSaveGameObject(MySaveGame, MySaveGame-&gt;SaveSlotName, MySaveGame-&gt;UserIndex))</span>
+		{
+<span style = "background-color:#dfd">			MySaveGame-&gt;bFirstAppRun = bPreviousFirstAppRun;</span>
+		}
+	}
+<span style = "background-color:#dfd">}</span>
+
+
+UHorizonSaveGame* UHorizonGameInstance::GetSaveGame()
+<span style = "background-color:#dfd">{
+	if (nullptr == MySaveGame)</span>
+	{
+<span style = "background-color:#dfd">		UHorizonSaveGame* NewSaveGame = CreateSaveGameObject(SaveGameClass);
+		if (NewSaveGame)</span>
+		{
+<span style = "background-color:#dfd">			MySaveGame = LoadSaveGameObject(NewSaveGame-&gt;SaveSlotName, NewSaveGame-&gt;UserIndex);
+			if (nullptr == MySaveGame)</span>
+			{
+<span style = "background-color:#dfd">				MySaveGame = NewSaveGame;</span>
+			}
+		}
+	}
+
+<span style = "background-color:#dfd">	return MySaveGame;
+}</span>
+
+UHorizonSaveGame* UHorizonGameInstance::CreateSaveGameObject(TSubclassOf&lt;UHorizonSaveGame&gt; InSaveGameClass)
+<span style = "background-color:#dfd">{
+	return Cast&lt;UHorizonSaveGame&gt;(UGameplayStatics::CreateSaveGameObject(InSaveGameClass));
+}</span>
+
+UHorizonSaveGame* UHorizonGameInstance::LoadSaveGameObject(const FString&amp; InSlotName, int32 InUserIndex)
+<span style = "background-color:#dfd">{
+	if (!UGameplayStatics::DoesSaveGameExist(InSlotName, InUserIndex))</span>
+	{
+<span style = "background-color:#dfd">		return nullptr;</span>
+	}
+
+<span style = "background-color:#fdd">	return Cast&lt;UHorizonSaveGame&gt;(UGameplayStatics::LoadGameFromSlot(InSlotName, InUserIndex));</span>
+<span style = "background-color:#dfd">}</span>
+
+bool UHorizonGameInstance::WriteSaveGameObject(
+	UHorizonSaveGame* InSaveGame,
+	const FString&amp; InSlotName,
+	int32 InUserIndex)
+<span style = "background-color:#fdd">{
+	return UGameplayStatics::SaveGameToSlot(InSaveGame, InSlotName, InUserIndex);</span>
+}
+
+void UHorizonGameInstance::RegisterLoadingScreenDelegates()
+<span style = "background-color:#dfd">{
+	if (!PreLoadMapDelegateHandle.IsValid())</span>
+	{
+<span style = "background-color:#dfd">		PreLoadMapDelegateHandle = FCoreUObjectDelegates::PreLoadMap.AddUObject(</span>
+			this,
+			&amp;ThisClass::OnBeginLoadingScreen);
+	}
+
+<span style = "background-color:#dfd">	if (!PostLoadMapDelegateHandle.IsValid())</span>
+	{
+<span style = "background-color:#dfd">		PostLoadMapDelegateHandle = FCoreUObjectDelegates::PostLoadMapWithWorld.AddUObject(</span>
+			this,
+			&amp;ThisClass::OnEndLoadingScreen);
+	}
+
+<span style = "background-color:#dfd">	if (!PrepareLoadingScreenDelegateHandle.IsValid())</span>
+	{
+<span style = "background-color:#dfd">		if (IGameMoviePlayer* MoviePlayer = GetMoviePlayer())</span>
+		{
+<span style = "background-color:#dfd">			PrepareLoadingScreenDelegateHandle = MoviePlayer-&gt;OnPrepareLoadingScreen().AddUObject(</span>
+				this,
+				&amp;ThisClass::OnPrepareLoadingScreen);
+		}
+	}
+<span style = "background-color:#dfd">}</span>
+
+void UHorizonGameInstance::UnregisterLoadingScreenDelegates()
+<span style = "background-color:#dfd">{
+	if (PreLoadMapDelegateHandle.IsValid())</span>
+	{
+<span style = "background-color:#dfd">		FCoreUObjectDelegates::PreLoadMap.Remove(PreLoadMapDelegateHandle);
+		PreLoadMapDelegateHandle.Reset();</span>
+	}
+
+<span style = "background-color:#dfd">	if (PostLoadMapDelegateHandle.IsValid())</span>
+	{
+<span style = "background-color:#dfd">		FCoreUObjectDelegates::PostLoadMapWithWorld.Remove(PostLoadMapDelegateHandle);
+		PostLoadMapDelegateHandle.Reset();</span>
+	}
+
+<span style = "background-color:#dfd">	if (PrepareLoadingScreenDelegateHandle.IsValid())</span>
+	{
+<span style = "background-color:#dfd">		if (IGameMoviePlayer* MoviePlayer = GetMoviePlayer())</span>
+		{
+<span style = "background-color:#dfd">			MoviePlayer-&gt;OnPrepareLoadingScreen().Remove(PrepareLoadingScreenDelegateHandle);</span>
+		}
+<span style = "background-color:#dfd">		PrepareLoadingScreenDelegateHandle.Reset();</span>
+	}
+<span style = "background-color:#dfd">}</span>
+
+void UHorizonGameInstance::RegisterApplicationLifecycleDelegate()
+<span style = "background-color:#fdd">{
+	if (!ApplicationWillEnterBackgroundDelegateHandle.IsValid())</span>
+	{
+<span style = "background-color:#fdd">		ApplicationWillEnterBackgroundDelegateHandle =</span>
+			FCoreDelegates::ApplicationWillEnterBackgroundDelegate.AddUObject(
+				this,
+				&amp;ThisClass::ApplicationWillEnterBackground);
+	}
+<span style = "background-color:#fdd">}</span>
+
+void UHorizonGameInstance::UnregisterApplicationLifecycleDelegate()
+<span style = "background-color:#fdd">{
+	if (ApplicationWillEnterBackgroundDelegateHandle.IsValid())</span>
+	{
+<span style = "background-color:#fdd">		FCoreDelegates::ApplicationWillEnterBackgroundDelegate.Remove(</span>
+			ApplicationWillEnterBackgroundDelegateHandle);
+<span style = "background-color:#fdd">		ApplicationWillEnterBackgroundDelegateHandle.Reset();</span>
+	}
+<span style = "background-color:#fdd">}</span>
+
+bool UHorizonGameInstance::AreLoadingScreenDelegatesRegistered() const
+<span style = "background-color:#fdd">{
+	return PreLoadMapDelegateHandle.IsValid()</span>
+		&amp;&amp; PostLoadMapDelegateHandle.IsValid()
+		&amp;&amp; PrepareLoadingScreenDelegateHandle.IsValid();
+<span style = "background-color:#fdd">}</span>
+
+bool UHorizonGameInstance::IsApplicationLifecycleDelegateRegistered() const
+<span style = "background-color:#fdd">{
+	return ApplicationWillEnterBackgroundDelegateHandle.IsValid();
+}</span></pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>
