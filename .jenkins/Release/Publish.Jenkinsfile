@@ -19,7 +19,7 @@ unrealReleaseDeployPipeline(
       UPSTREAM_BUILD_NUMBER: '',
       NUGET_FEED_URL: 'https://api.nuget.org/v3/index.json',
       NUGET_CREDENTIAL_ID: 'NUGET_ORG_API_KEY',
-      bDeployNuGetPackage: true,
+      bDeployNuGetPackage: false,
       bPublishGitHubPages: true,
       bSyncToGitHub: true,
       bCreateGitHubRelease: false,
