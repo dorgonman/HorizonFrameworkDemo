@@ -1,3 +1,9 @@
+## Get it on Fab
+
+[Horizon Framework: Stack-Based UMG Manager on Fab](https://www.fab.com/listings/10501a30-8eb2-4a43-9f0e-11584147bd03) — USD 19.99 (price checked 2026-12-13; see the Fab page for current pricing and licensing).
+
+Try before you buy: this demo project plus the free NuGet editor build ([nuget.org/packages/HorizonFrameworkDemo](https://www.nuget.org/packages/HorizonFrameworkDemo/)) let you run the packaged demo before purchase. See "How to Run Demo Project before purchase" below.
+
 [Marketplace](https://www.unrealengine.com/marketplace/horizonframework-plugin) 
 
 

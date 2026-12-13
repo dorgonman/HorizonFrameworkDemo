@@ -1,8 +1,99 @@
 // .jenkins/Release/Publish.Jenkinsfile — release publish entrypoint.
 // Consumes upstream artifacts, syncs public GitHub mirror, publishes NuGet,
 // and builds/publishes the public GitHub Pages site.
+// Non-UI consumers must supply an explicit generic release profile; a CNAME
+// override alone fails closed in the shared library (ReleaseProfileResolver).
 @Library('kano-jenkins-unreal-pipeline-library') _
 
 unrealReleaseDeployPipeline(
-  githubPagesCname: 'ue-horizonframeworkplugin.kanohorizonia.com'
+  releaseProfile: [
+    name: 'generic',
+    projectName: 'HorizonFrameworkDemo',
+    upstreamJob: 'HorizonPlugin/HorizonFrameworkDemo/Build/Development',
+    ugsBuildJob: 'HorizonPlugin/HorizonFrameworkDemo/Build/UGSBuild',
+    defaults: [
+      UPSTREAM_JOB_TYPE: 'Development',
+      MARKETPLACE_UPLOAD_ACTION: 'DRY_RUN',
+      GITHUB_RELEASE_ACTION: 'SKIP',
+      bUseSpecificUpstreamBuild: false,
+      UPSTREAM_BUILD_NUMBER: '',
+      NUGET_FEED_URL: 'https://api.nuget.org/v3/index.json',
+      NUGET_CREDENTIAL_ID: 'NUGET_ORG_API_KEY',
+      bDeployNuGetPackage: true,
+      bPublishGitHubPages: true,
+      bSyncToGitHub: true,
+      bCreateGitHubRelease: false,
+      bGitHubReleaseNotesOnly: true,
+      bStageMarketplacePluginPackage: true,
+      bUploadMarketplacePluginPackage: false,
+      bMarketplacePluginUploadDryRun: true,
+      bConfirmMarketplacePluginUpload: false,
+      MARKETPLACE_PLUGIN_NAME: 'HorizonFrameworkPlugin',
+      MARKETPLACE_RCLONE_REMOTE: '',
+      MARKETPLACE_RCLONE_BASE_FOLDER: '',
+      MARKETPLACE_RCLONE_NODE_LABEL: '',
+      RELEASE_VERSION: '',
+      RELEASE_TAG: '',
+      EXPECTED_UNREAL_ENGINE_VERSION: '5.9.0',
+      RELEASE_NOTES_FILE: 'docs/releases/5.9.0.md',
+      GITHUB_RELEASE_REPOSITORY: 'dorgonman/HorizonFrameworkDemo',
+      GITHUB_RELEASE_CREDENTIAL_ID: 'GITHUB_PAGES_TOKEN',
+      bReleaseDraft: true,
+      bReleasePrerelease: false,
+      bForceUpdateReleaseTag: false,
+      bReplaceExistingGitHubRelease: false,
+      PUBLIC_RELEASE_ASSET_SUFFIXES: '.tar,.tar.gz,.tgz,.zip,.nupkg,.msi,.pkg,.dmg',
+      GITHUB_SYNC_REPO_URL: 'https://github.com/dorgonman/HorizonFrameworkDemo.git',
+      GITHUB_SYNC_CREDENTIAL_ID: 'GITHUB_PAGES_TOKEN',
+      GITHUB_PAGES_REPO_URL: 'https://github.com/dorgonman/HorizonFrameworkDemo.git',
+      QUARTZ_REPO_URL: 'https://github.com/jackyzha0/quartz.git',
+      QUARTZ_VERSION: 'v4.4.0',
+      GITHUB_PAGES_BRANCH: 'gh-pages',
+      GITHUB_PAGES_CNAME: 'ue-horizonframeworkplugin.kanohorizonia.com',
+      GITHUB_PAGES_SITE_DIR: '.',
+      GITHUB_PAGES_CREDENTIAL_ID: 'GITHUB_PAGES_TOKEN',
+    ],
+    site: [
+      reportDirName: 'automation-test-result',
+      resultStaticFolder: 'HorizonFrameworkDemoTest',
+      title: 'HorizonFrameworkDemo Technical Release',
+      heading: 'HorizonFrameworkDemo Technical Release',
+      description: 'HorizonFramework is a stack-based UMG management framework for Unreal Engine: push, pop, change, and replace UI scenes with organized game logic.',
+      packageUrl: 'https://www.nuget.org/packages/HorizonFrameworkDemo/',
+      repoUrl: 'https://github.com/dorgonman/HorizonFrameworkDemo',
+      engineVersion: '5.9',
+      featuresColumnHeading: 'What this demo validates',
+      packageLinkDescription: 'Public package feed for the demo release.',
+      features: [
+        [
+          area: 'Stack-based scene management',
+          description: 'PushScene, PopScene, ChangeScene, and ReplaceScene operations for WidgetBlueprints and related game logic.',
+        ],
+        [
+          area: 'Scene lifecycle callbacks',
+          description: 'AHorizonScene transition callbacks such as OnStartTransInNative and OnTopToBackNative.',
+        ],
+        [
+          area: 'Soft-class and widget-only scenes',
+          description: 'Push or change scenes by soft class, or build scenes from a UserWidget without a Scene Blueprint asset.',
+        ],
+        [
+          area: 'Editor module included',
+          description: 'HorizonFramework (Runtime) plus HorizonFrameworkEditor (Editor) modules.',
+        ],
+        [
+          area: 'Release automation',
+          description: 'Jenkins publishes docs, tests, coverage, NuGet, GitHub mirror, and GitHub Pages in one release pipeline.',
+        ],
+      ],
+      integrationCode: 'PublicDependencyModuleNames.AddRange(new string[] { "HorizonFramework" });',
+      integrationHint: 'Create AHorizonScene classes, assign a Widget Blueprint, and drive the stack through AHorizonSceneManager, UHorizonSceneManagerLibrary, or UHorizonSceneManagerProxy.',
+      reportPublicBaseUrl: 'https://ue-horizonframeworkplugin.kanohorizonia.com',
+      quartzPageTitle: 'HorizonFrameworkDemo Release',
+      quartzBaseUrl: 'dorgonman.github.io/HorizonFrameworkDemo',
+      pagesCommitAuthorName: 'Kano Horizon CI',
+      pagesCommitAuthorEmail: 'ci@horizon-studio.net',
+      pagesCommitMessage: 'docs: publish HorizonFrameworkDemo release reports',
+    ],
+  ]
 )
