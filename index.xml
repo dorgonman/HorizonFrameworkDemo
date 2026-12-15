@@ -1,40 +1,40 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0">
     <channel>
-      <title>HorizonFrameworkDemo Release</title>
-      <link>https://dorgonman.github.io/HorizonFrameworkDemo</link>
-      <description>Last 10 notes on HorizonFrameworkDemo Release</description>
+      <title>Horizon Framework Plugin for Unreal Engine</title>
+      <link>https://ue-horizonframeworkplugin.kanohorizonia.com</link>
+      <description>Last 10 notes on Horizon Framework Plugin for Unreal Engine</description>
       <generator>Quartz -- quartz.jzhao.xyz</generator>
       <item>
-    <title>HorizonFrameworkDemo Technical Release</title>
-    <link>https://dorgonman.github.io/HorizonFrameworkDemo/</link>
-    <guid>https://dorgonman.github.io/HorizonFrameworkDemo/</guid>
-    <description>HorizonFrameworkDemo Technical Release HorizonFramework is a stack-based UMG management framework for Unreal Engine: push, pop, change, and replace UI scenes with organized ...</description>
-    <pubDate>Sun, 13 Dec 2026 23:45:20 GMT</pubDate>
+    <title>Horizon Framework Plugin for Unreal Engine | kanohorizonia</title>
+    <link>https://ue-horizonframeworkplugin.kanohorizonia.com/</link>
+    <guid>https://ue-horizonframeworkplugin.kanohorizonia.com/</guid>
+    <description>Horizon Framework is a stack-based UMG management framework for Unreal Engine: push, pop, change and replace UI scenes with organized game logic and scene lifecycle callbacks. ...</description>
+    <pubDate>Tue, 15 Dec 2026 02:37:35 GMT</pubDate>
   </item><item>
     <title>Coverage Summary</title>
-    <link>https://dorgonman.github.io/HorizonFrameworkDemo/coverage</link>
-    <guid>https://dorgonman.github.io/HorizonFrameworkDemo/coverage</guid>
-    <description>Coverage Summary Publish identity FieldValuePublish build[build-pages] deploy-HorizonFrameworkDemo.5.8.0.283.nupkg-19Release version[build-pages] deploy-HorizonFrameworkDemo.5.8.0.283.nupkg-19Published ...</description>
-    <pubDate>Sun, 13 Dec 2026 23:45:20 GMT</pubDate>
+    <link>https://ue-horizonframeworkplugin.kanohorizonia.com/coverage</link>
+    <guid>https://ue-horizonframeworkplugin.kanohorizonia.com/coverage</guid>
+    <description>Coverage Summary Publish identity FieldValuePublish build[build-pages] deploy-HorizonFrameworkDemo.5.8.0.283.nupkg-20Release version[build-pages] deploy-HorizonFrameworkDemo.5.8.0.283.nupkg-20Published ...</description>
+    <pubDate>Tue, 15 Dec 2026 02:37:35 GMT</pubDate>
   </item><item>
     <title>Automation Test Results</title>
-    <link>https://dorgonman.github.io/HorizonFrameworkDemo/testing</link>
-    <guid>https://dorgonman.github.io/HorizonFrameworkDemo/testing</guid>
-    <description>Automation Test Results Publish identity FieldValuePublish build[build-pages] deploy-HorizonFrameworkDemo.5.8.0.283.nupkg-19Release version[build-pages] deploy-HorizonFrameworkDemo.5.8.0.283.nupkg-19Published ...</description>
-    <pubDate>Sun, 13 Dec 2026 23:45:20 GMT</pubDate>
+    <link>https://ue-horizonframeworkplugin.kanohorizonia.com/testing</link>
+    <guid>https://ue-horizonframeworkplugin.kanohorizonia.com/testing</guid>
+    <description>Automation Test Results Publish identity FieldValuePublish build[build-pages] deploy-HorizonFrameworkDemo.5.8.0.283.nupkg-20Release version[build-pages] deploy-HorizonFrameworkDemo.5.8.0.283.nupkg-20Published ...</description>
+    <pubDate>Tue, 15 Dec 2026 02:37:34 GMT</pubDate>
   </item><item>
     <title>readme</title>
-    <link>https://dorgonman.github.io/HorizonFrameworkDemo/readme</link>
-    <guid>https://dorgonman.github.io/HorizonFrameworkDemo/readme</guid>
+    <link>https://ue-horizonframeworkplugin.kanohorizonia.com/readme</link>
+    <guid>https://ue-horizonframeworkplugin.kanohorizonia.com/readme</guid>
     <description>Get it on Fab Horizon Framework: Stack-Based UMG Manager on Fab — USD 19.99 (price checked 2026-12-13; see the Fab page for current pricing and licensing) ...</description>
-    <pubDate>Sun, 13 Dec 2026 23:45:20 GMT</pubDate>
+    <pubDate>Tue, 15 Dec 2026 02:37:34 GMT</pubDate>
   </item><item>
     <title>project-readme</title>
-    <link>https://dorgonman.github.io/HorizonFrameworkDemo/project-readme</link>
-    <guid>https://dorgonman.github.io/HorizonFrameworkDemo/project-readme</guid>
+    <link>https://ue-horizonframeworkplugin.kanohorizonia.com/project-readme</link>
+    <guid>https://ue-horizonframeworkplugin.kanohorizonia.com/project-readme</guid>
     <description>Get it on Fab Horizon Framework: Stack-Based UMG Manager on Fab — USD 19.99 (price checked 2026-12-13; see the Fab page for current pricing and licensing) ...</description>
-    <pubDate>Sun, 13 Dec 2026 23:45:20 GMT</pubDate>
+    <pubDate>Tue, 15 Dec 2026 02:37:34 GMT</pubDate>
   </item>
     </channel>
   </rss>
