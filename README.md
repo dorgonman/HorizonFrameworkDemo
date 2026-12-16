@@ -31,7 +31,7 @@ How to Run Demo Project before purchase:(Only for Win64 editor build, no source 
 ----------------------------------------------  
 <h2 align="center">				
 			HorizonFrameworkPlugin<br>
-					5.9.0   <br>
+					5.9.1   <br>
 			http://dorgon.horizon-studio.net  <br>
 				dorgonman@hotmail.com  <br>
 </h2>
@@ -139,6 +139,14 @@ email: dorgonman@hotmail.com
 -----------------------
  Version History
 -----------------------
+
+*5.9.1
+
+  Update to 5.9.1
+
+  Refreshed plugin and project version metadata; no runtime behavior change from 5.9.0.
+
+  See docs/releases/5.9.1.md for details.
 
 *5.9.0
 
