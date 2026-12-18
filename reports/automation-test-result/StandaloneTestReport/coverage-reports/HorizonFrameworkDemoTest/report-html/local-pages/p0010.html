@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HorizonChangeSceneEvent.cpp Coverage</title>
+  <title>HorizonPopSceneEvent.cpp Coverage</title>
   <style>
 :root {
   color-scheme: light dark;
@@ -301,19 +301,19 @@ tbody tr:hover td {
     <header class="hero">
       <div>
         <p class="eyebrow">Kano C++ Test Reports</p>
-        <h1>HorizonChangeSceneEvent.cpp</h1>
-        <p>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Event/HorizonChangeSceneEvent.cpp · Per-file coverage drilldown with source embedded at report generation time when resolvable.</p>
+        <h1>HorizonPopSceneEvent.cpp</h1>
+        <p>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Event/HorizonPopSceneEvent.cpp · Per-file coverage drilldown with source embedded at report generation time when resolvable.</p>
       </div>
-      <div class="chip-row"><span class="chip">Line: 85.00%</span></div>
+      <div class="chip-row"><span class="chip">Line: 86.36%</span></div>
     </header>
     
-<nav class="breadcrumbs"><a href="../index.html">Coverage</a><span class="sep">/</span><a href="../modules/plugins-horizonframeworkplugin-source-horizonfra-9c28051e0357.html">Plugins/HorizonFrameworkPlugin/Source/HorizonFramework</a><span class="sep">/</span><span>HorizonChangeSceneEvent.cpp</span></nav>
+<nav class="breadcrumbs"><a href="../index.html">Coverage</a><span class="sep">/</span><a href="../modules/plugins-horizonframeworkplugin-source-horizonfra-9c28051e0357.html">Plugins/HorizonFrameworkPlugin/Source/HorizonFramework</a><span class="sep">/</span><span>HorizonPopSceneEvent.cpp</span></nav>
 
 <section class="section">
   <h2>File overview</h2>
   <div class="card-grid">
     <div class="card"><span class="label">Module</span><div class="value compact">Plugins/HorizonFrameworkPlugin/Source/HorizonFramework</div></div>
-    <div class="card"><span class="label">Line coverage</span><div class="value metric-warn">85.00%</div></div>
+    <div class="card"><span class="label">Line coverage</span><div class="value metric-warn">86.36%</div></div>
     
   </div>
 </section>
@@ -351,32 +351,32 @@ tbody tr:hover td {
   <td>6</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>#include &quot;Event/HorizonPopSceneEvent.h&quot;</pre></td>
 </tr><tr class="source-neutral">
   <td>7</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Event/HorizonChangeSceneEvent.h&quot;</pre></td>
+  <td><pre>#include &quot;HorizonFrameworkPrivate.h&quot;</pre></td>
 </tr><tr class="source-neutral">
   <td>8</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;HorizonFrameworkPrivate.h&quot;</pre></td>
+  <td><pre>#include &quot;Actor/HorizonSceneManager.h&quot;</pre></td>
 </tr><tr class="source-neutral">
   <td>9</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Actor/HorizonSceneManager.h&quot;</pre></td>
+  <td><pre>#include &quot;Actor/Scene/HorizonSceneBase.h&quot;</pre></td>
 </tr><tr class="source-neutral">
   <td>10</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Actor/Scene/HorizonSceneBase.h&quot;</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>11</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Kismet/KismetSystemLibrary.h&quot;</pre></td>
+  <td><pre>#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonPopSceneEvent)</pre></td>
 </tr><tr class="source-neutral">
   <td>12</td>
   <td class="blame-cell no-blame"></td>
@@ -391,537 +391,257 @@ tbody tr:hover td {
   <td>14</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonChangeSceneEvent)</pre></td>
-</tr><tr class="source-neutral">
-  <td>15</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>16</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>void  UHorizonChangeSceneEvent::Processing()</pre></td>
+  <td><pre>void  UHorizonPopSceneEvent::Processing()</pre></td>
 </tr><tr class="source-covered">
-  <td>17</td>
+  <td>15</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>{</pre></td>
 </tr><tr class="source-covered">
+  <td>16</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	DECLARE_HORIZONFRAMEWORK_QUICK_SCOPE_CYCLE_COUNTER(UHorizonPopSceneEvent, Processing)</pre></td>
+</tr><tr class="source-covered">
+  <td>17</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	auto eSceneEventEnum = GetSceneEventEnum();</pre></td>
+</tr><tr class="source-covered">
   <td>18</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	DECLARE_HORIZONFRAMEWORK_QUICK_SCOPE_CYCLE_COUNTER(UHorizonChangeSceneEvent, Processing)</pre></td>
+  <td><pre>	if (eSceneEventEnum == ESceneEvent::Init) {</pre></td>
 </tr><tr class="source-covered">
   <td>19</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>    auto eSceneEventEnum = GetSceneEventEnum();</pre></td>
-</tr><tr class="source-covered">
-  <td>20</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	switch (eSceneEventEnum)</pre></td>
+  <td><pre>		SetSceneEventEnum(ESceneEvent::TransOutCurrent);</pre></td>
 </tr><tr class="source-neutral">
-  <td>21</td>
+  <td>20</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	{</pre></td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-covered">
+  <td>21</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	if (eSceneEventEnum == ESceneEvent::TransOutCurrent) </pre></td>
 </tr><tr class="source-neutral">
   <td>22</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	case UHorizonSceneEvent::ESceneEvent::Init:</pre></td>
+  <td><pre>	{</pre></td>
 </tr><tr class="source-covered">
   <td>23</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		SetSceneEventEnum(ESceneEvent::TransOutCurrent);</pre></td>
+  <td><pre>		ProcessTransOut();</pre></td>
 </tr><tr class="source-neutral">
   <td>24</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	break;</pre></td>
+  <td><pre>	}</pre></td>
 </tr><tr class="source-neutral">
   <td>25</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	case UHorizonSceneEvent::ESceneEvent::TransOutCurrent:</pre></td>
+  <td><pre>	else if (eSceneEventEnum == ESceneEvent::WaitTransOutCurrent)</pre></td>
 </tr><tr class="source-neutral">
   <td>26</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>	{</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-neutral">
   <td>27</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		ProcessTransOut();</pre></td>
+  <td><pre>		//Wait horizon scene callback</pre></td>
 </tr><tr class="source-neutral">
   <td>28</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	}</pre></td>
-</tr><tr class="source-covered">
-  <td>29</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		break;</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
-  <td>30</td>
+  <td>29</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	case UHorizonSceneEvent::ESceneEvent::WaitTransOutCurrent:</pre></td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-covered">
+  <td>30</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
 </tr><tr class="source-neutral">
   <td>31</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	{</pre></td>
-</tr><tr class="source-uncovered">
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
   <td>32</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		ensureMsgf(GetTransOutScene(), TEXT(&quot;SceneEvent eSceneEventEnum == ESceneEvent::WaitTransOutCurrent nullptr&quot;));</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>33</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	}</pre></td>
-</tr><tr class="source-uncovered">
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
   <td>34</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	break;</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>35</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	case UHorizonSceneEvent::ESceneEvent::TransInNext:</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>void UHorizonPopSceneEvent::TransOutFinished()</pre></td>
+</tr><tr class="source-covered">
   <td>36</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	{</pre></td>
+  <td><pre>{</pre></td>
 </tr><tr class="source-covered">
   <td>37</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		ProcessTransIn();</pre></td>
-</tr><tr class="source-neutral">
-  <td>38</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	}</pre></td>
+  <td><pre>	AHorizonSceneManager* SceneManager = ResolveSceneManagerOrCancel();</pre></td>
 </tr><tr class="source-covered">
-  <td>39</td>
+  <td>38</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		break;</pre></td>
+  <td><pre>	if (!SceneManager)</pre></td>
+</tr><tr class="source-neutral">
+  <td>39</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
 </tr><tr class="source-neutral">
   <td>40</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	case UHorizonSceneEvent::ESceneEvent::WaitTransInNext:</pre></td>
+  <td><pre>		return;</pre></td>
 </tr><tr class="source-neutral">
   <td>41</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	{</pre></td>
-</tr><tr class="source-uncovered">
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
   <td>42</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		ensureMsgf(GetTransInScene(), TEXT(&quot;SceneEvent eSceneEventEnum == ESceneEvent::WaitTransInNext nullptr&quot;));</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
   <td>43</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	}</pre></td>
-</tr><tr class="source-uncovered">
-  <td>44</td>
-  <td class="blame-cell no-blame">0</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		break;</pre></td>
-</tr><tr class="source-neutral">
-  <td>45</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	case UHorizonSceneEvent::ESceneEvent::Finished:</pre></td>
-</tr><tr class="source-neutral">
-  <td>46</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		break;</pre></td>
-</tr><tr class="source-neutral">
-  <td>47</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	default:</pre></td>
-</tr><tr class="source-neutral">
-  <td>48</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		break;</pre></td>
-</tr><tr class="source-neutral">
-  <td>49</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>50</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	}</pre></td>
-</tr><tr class="source-neutral">
-  <td>51</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>52</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>       </pre></td>
-</tr><tr class="source-covered">
-  <td>53</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>}</pre></td>
-</tr><tr class="source-neutral">
-  <td>54</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>55</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>void UHorizonChangeSceneEvent::TransOutFinished()</pre></td>
-</tr><tr class="source-covered">
-  <td>56</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>{</pre></td>
-</tr><tr class="source-covered">
-  <td>57</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	AHorizonSceneManager* SceneManager = ResolveSceneManagerOrCancel();</pre></td>
-</tr><tr class="source-covered">
-  <td>58</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	if (!SceneManager)</pre></td>
-</tr><tr class="source-neutral">
-  <td>59</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	{</pre></td>
-</tr><tr class="source-neutral">
-  <td>60</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		return;</pre></td>
-</tr><tr class="source-neutral">
-  <td>61</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	}</pre></td>
-</tr><tr class="source-neutral">
-  <td>62</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-covered">
-  <td>63</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>	Super::TransOutFinished();</pre></td>
 </tr><tr class="source-covered">
-  <td>64</td>
+  <td>44</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>	if (WasCancelled())</pre></td>
 </tr><tr class="source-neutral">
-  <td>65</td>
+  <td>45</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>	{</pre></td>
 </tr><tr class="source-neutral">
-  <td>66</td>
+  <td>46</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>		return;</pre></td>
 </tr><tr class="source-neutral">
-  <td>67</td>
+  <td>47</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>	}</pre></td>
 </tr><tr class="source-neutral">
-  <td>68</td>
+  <td>48</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre></pre></td>
 </tr><tr class="source-covered">
-  <td>69</td>
+  <td>49</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	SceneManager-&gt;ChangeSceneFinished(GetTransInScene(), bClearSceneStack);</pre></td>
+  <td><pre>	SceneManager-&gt;OnPopScene();</pre></td>
 </tr><tr class="source-covered">
-  <td>70</td>
+  <td>50</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>	if (WasCancelled())</pre></td>
 </tr><tr class="source-neutral">
-  <td>71</td>
+  <td>51</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>	{</pre></td>
 </tr><tr class="source-neutral">
-  <td>72</td>
+  <td>52</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>		return;</pre></td>
 </tr><tr class="source-neutral">
-  <td>73</td>
+  <td>53</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>	}</pre></td>
 </tr><tr class="source-covered">
-  <td>74</td>
+  <td>54</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	if (SceneManager-&gt;GetTopScene() != GetTransInScene())</pre></td>
-</tr><tr class="source-neutral">
-  <td>75</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	{</pre></td>
-</tr><tr class="source-neutral">
-  <td>76</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		CancelAndRollbackTransIn();</pre></td>
-</tr><tr class="source-neutral">
-  <td>77</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		return;</pre></td>
-</tr><tr class="source-neutral">
-  <td>78</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	}</pre></td>
+  <td><pre>	SetSceneEventEnum(ESceneEvent::Finished);</pre></td>
 </tr><tr class="source-covered">
-  <td>79</td>
+  <td>55</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>	OnTransOutFinished.Broadcast(this);</pre></td>
 </tr><tr class="source-covered">
-  <td>80</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	if (WasCancelled() || !ResolveSceneManagerOrCancel())</pre></td>
-</tr><tr class="source-neutral">
-  <td>81</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	{</pre></td>
-</tr><tr class="source-neutral">
-  <td>82</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		return;</pre></td>
-</tr><tr class="source-neutral">
-  <td>83</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	}</pre></td>
-</tr><tr class="source-covered">
-  <td>84</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	if (SceneManager-&gt;GetTopScene() != GetTransInScene())</pre></td>
-</tr><tr class="source-neutral">
-  <td>85</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	{</pre></td>
-</tr><tr class="source-neutral">
-  <td>86</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		CancelAndRollbackTransIn();</pre></td>
-</tr><tr class="source-neutral">
-  <td>87</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		return;</pre></td>
-</tr><tr class="source-neutral">
-  <td>88</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	}</pre></td>
-</tr><tr class="source-covered">
-  <td>89</td>
+  <td>56</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>	OnTransOutFinishedNative.Broadcast(this);</pre></td>
-</tr><tr class="source-covered">
-  <td>90</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	if (WasCancelled() || !ResolveSceneManagerOrCancel())</pre></td>
 </tr><tr class="source-neutral">
-  <td>91</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	{</pre></td>
-</tr><tr class="source-neutral">
-  <td>92</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		return;</pre></td>
-</tr><tr class="source-neutral">
-  <td>93</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	}</pre></td>
-</tr><tr class="source-covered">
-  <td>94</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	if (SceneManager-&gt;GetTopScene() != GetTransInScene())</pre></td>
-</tr><tr class="source-neutral">
-  <td>95</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	{</pre></td>
-</tr><tr class="source-uncovered">
-  <td>96</td>
-  <td class="blame-cell no-blame">0</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		CancelAndRollbackTransIn();</pre></td>
-</tr><tr class="source-neutral">
-  <td>97</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	}</pre></td>
-</tr><tr class="source-neutral">
-  <td>98</td>
+  <td>57</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre></pre></td>
 </tr><tr class="source-covered">
-  <td>99</td>
+  <td>58</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>}</pre></td>
-</tr><tr class="source-neutral">
-  <td>100</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>void UHorizonChangeSceneEvent::TransInFinished()</pre></td>
-</tr><tr class="source-covered">
-  <td>101</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>{</pre></td>
-</tr><tr class="source-covered">
-  <td>102</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	AHorizonSceneManager* SceneManager = ResolveSceneManagerOrCancel();</pre></td>
-</tr><tr class="source-covered">
-  <td>103</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	if (!SceneManager)</pre></td>
-</tr><tr class="source-neutral">
-  <td>104</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	{</pre></td>
-</tr><tr class="source-neutral">
-  <td>105</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		return;</pre></td>
-</tr><tr class="source-neutral">
-  <td>106</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	}</pre></td>
-</tr><tr class="source-covered">
-  <td>107</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	if (SceneManager-&gt;GetTopScene() != GetTransInScene())</pre></td>
-</tr><tr class="source-neutral">
-  <td>108</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	{</pre></td>
 </tr><tr class="source-uncovered">
-  <td>109</td>
+  <td>59</td>
   <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		CancelAndRollbackTransIn();</pre></td>
-</tr><tr class="source-neutral">
-  <td>110</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		return;</pre></td>
-</tr><tr class="source-neutral">
-  <td>111</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	}</pre></td>
-</tr><tr class="source-neutral">
-  <td>112</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-covered">
-  <td>113</td>
-  <td class="blame-cell no-blame">1</td>
+  <td><pre>void UHorizonPopSceneEvent::TransInFinished(){</pre></td>
+</tr><tr class="source-uncovered">
+  <td>60</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    Super::TransInFinished();</pre></td>
-</tr><tr class="source-covered">
-  <td>114</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	if (WasCancelled())</pre></td>
 </tr><tr class="source-neutral">
-  <td>115</td>
+  <td>61</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	{</pre></td>
-</tr><tr class="source-neutral">
-  <td>116</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		return;</pre></td>
-</tr><tr class="source-neutral">
-  <td>117</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	}</pre></td>
-</tr><tr class="source-covered">
-  <td>118</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	OnTransInFinished.Broadcast(this);</pre></td>
-</tr><tr class="source-covered">
-  <td>119</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	OnTransInFinishedNative.Broadcast(this);</pre></td>
-</tr><tr class="source-covered">
-  <td>120</td>
-  <td class="blame-cell no-blame">1</td>
+  <td><pre></pre></td>
+</tr><tr class="source-uncovered">
+  <td>62</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>63</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>64</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
 </tr></tbody>
   </table>
 </section>
@@ -929,8 +649,8 @@ tbody tr:hover td {
 <section class="section">
   <h2>Source lookup</h2>
   <p>Status: <strong>embedded</strong></p>
-  <p>Resolved path hint: <code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Plugins\HorizonFrameworkPlugin\Source\HorizonFramework\Private\Event\HorizonChangeSceneEvent.cpp</code></p>
-  <details><summary>Tried paths</summary><ul><li><code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Mount\s\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Plugins\HorizonFrameworkPlugin\Source\HorizonFramework\Private\Event\HorizonChangeSceneEvent.cpp</code></li><li><code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Plugins\HorizonFrameworkPlugin\Source\HorizonFramework\Private\Event\HorizonChangeSceneEvent.cpp</code></li><li><code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Source\HorizonFramework\Private\Event\HorizonChangeSceneEvent.cpp</code></li></ul></details>
+  <p>Resolved path hint: <code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Plugins\HorizonFrameworkPlugin\Source\HorizonFramework\Private\Event\HorizonPopSceneEvent.cpp</code></p>
+  <details><summary>Tried paths</summary><ul><li><code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Mount\s\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Plugins\HorizonFrameworkPlugin\Source\HorizonFramework\Private\Event\HorizonPopSceneEvent.cpp</code></li><li><code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Plugins\HorizonFrameworkPlugin\Source\HorizonFramework\Private\Event\HorizonPopSceneEvent.cpp</code></li><li><code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Source\HorizonFramework\Private\Event\HorizonPopSceneEvent.cpp</code></li></ul></details>
 </section>
 <p class="footer"><a href="../index.html">Back to coverage index</a> · <a href="../modules/plugins-horizonframeworkplugin-source-horizonfra-9c28051e0357.html">Back to module</a></p>
 

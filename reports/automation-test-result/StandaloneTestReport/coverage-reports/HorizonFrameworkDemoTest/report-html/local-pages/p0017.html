@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HorizonFrameworkPrivate.h Coverage</title>
+  <title>HorizonSceneManagerLibrary.cpp Coverage</title>
   <style>
 :root {
   color-scheme: light dark;
@@ -301,19 +301,19 @@ tbody tr:hover td {
     <header class="hero">
       <div>
         <p class="eyebrow">Kano C++ Test Reports</p>
-        <h1>HorizonFrameworkPrivate.h</h1>
-        <p>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/HorizonFrameworkPrivate.h · Per-file coverage drilldown with source embedded at report generation time when resolvable.</p>
+        <h1>HorizonSceneManagerLibrary.cpp</h1>
+        <p>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/HorizonSceneManagerLibrary.cpp · Per-file coverage drilldown with source embedded at report generation time when resolvable.</p>
       </div>
-      <div class="chip-row"><span class="chip">Line: 100.00%</span></div>
+      <div class="chip-row"><span class="chip">Line: 0.00%</span></div>
     </header>
     
-<nav class="breadcrumbs"><a href="../index.html">Coverage</a><span class="sep">/</span><a href="../modules/plugins-horizonframeworkplugin-source-horizonfra-9c28051e0357.html">Plugins/HorizonFrameworkPlugin/Source/HorizonFramework</a><span class="sep">/</span><span>HorizonFrameworkPrivate.h</span></nav>
+<nav class="breadcrumbs"><a href="../index.html">Coverage</a><span class="sep">/</span><a href="../modules/plugins-horizonframeworkplugin-source-horizonfra-9c28051e0357.html">Plugins/HorizonFrameworkPlugin/Source/HorizonFramework</a><span class="sep">/</span><span>HorizonSceneManagerLibrary.cpp</span></nav>
 
 <section class="section">
   <h2>File overview</h2>
   <div class="card-grid">
     <div class="card"><span class="label">Module</span><div class="value compact">Plugins/HorizonFrameworkPlugin/Source/HorizonFramework</div></div>
-    <div class="card"><span class="label">Line coverage</span><div class="value metric-good">100.00%</div></div>
+    <div class="card"><span class="label">Line coverage</span><div class="value metric-bad">0.00%</div></div>
     
   </div>
 </section>
@@ -351,42 +351,42 @@ tbody tr:hover td {
   <td>6</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#pragma once</pre></td>
+  <td><pre>#include &quot;HorizonSceneManagerLibrary.h&quot;</pre></td>
 </tr><tr class="source-neutral">
   <td>7</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>#include &quot;HorizonFrameworkPrivate.h&quot;</pre></td>
 </tr><tr class="source-neutral">
   <td>8</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>// Core</pre></td>
+  <td><pre>#include &quot;Actor/HorizonSceneManager.h&quot;</pre></td>
 </tr><tr class="source-neutral">
   <td>9</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;HAL/FileManager.h&quot;</pre></td>
+  <td><pre>#include &quot;Actor/Scene/HorizonTutorialScene.h&quot;</pre></td>
 </tr><tr class="source-neutral">
   <td>10</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Internationalization/StringTableRegistry.h&quot;</pre></td>
+  <td><pre>#include &quot;HorizonSceneSystem.h&quot;</pre></td>
 </tr><tr class="source-neutral">
   <td>11</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Kismet/GameplayStatics.h&quot;</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>12</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Misc/CoreDelegates.h&quot;</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>13</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Misc/EngineVersionComparison.h&quot;</pre></td>
+  <td><pre>#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonSceneManagerLibrary)</pre></td>
 </tr><tr class="source-neutral">
   <td>14</td>
   <td class="blame-cell no-blame"></td>
@@ -401,237 +401,237 @@ tbody tr:hover td {
   <td>16</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>AHorizonSceneManager* UHorizonSceneManagerLibrary::GetSceneManagerOfClass(UObject* WorldContextObject,</pre></td>
 </tr><tr class="source-neutral">
   <td>17</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	TSubclassOf&lt;AHorizonSceneManager&gt; SceneManagerClass)</pre></td>
+</tr><tr class="source-uncovered">
   <td>18</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>{</pre></td>
 </tr><tr class="source-neutral">
   <td>19</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>// CoreUObject</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	AHorizonSceneManager* pResult = nullptr;</pre></td>
+</tr><tr class="source-uncovered">
   <td>20</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;UObject/ConstructorHelpers.h&quot;</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	UWorld* World = GEngine-&gt;GetWorldFromContextObject(WorldContextObject, EGetWorldErrorMode::LogAndReturnNull);</pre></td>
+</tr><tr class="source-uncovered">
   <td>21</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	if (SceneManagerClass &amp;&amp; World)</pre></td>
 </tr><tr class="source-neutral">
   <td>22</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	{</pre></td>
+</tr><tr class="source-uncovered">
   <td>23</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>// Engine</pre></td>
+  <td><pre>		for (TActorIterator&lt;AHorizonSceneManager&gt; it(World, SceneManagerClass); it; ++it)</pre></td>
 </tr><tr class="source-neutral">
   <td>24</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Camera/CameraComponent.h&quot;</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>		{</pre></td>
+</tr><tr class="source-uncovered">
   <td>25</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Engine/Engine.h&quot;</pre></td>
+  <td><pre>			AHorizonSceneManager* pSceneManager = *it;</pre></td>
 </tr><tr class="source-neutral">
   <td>26</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Engine/EngineTypes.h&quot;</pre></td>
+  <td><pre>#if UE_VERSION_OLDER_THAN(5, 0, 0)</pre></td>
 </tr><tr class="source-neutral">
   <td>27</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Engine/GameInstance.h&quot;</pre></td>
+  <td><pre>			if (!pSceneManager-&gt;IsPendingKill())</pre></td>
 </tr><tr class="source-neutral">
   <td>28</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;EngineUtils.h&quot;</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>#else</pre></td>
+</tr><tr class="source-uncovered">
   <td>29</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;GameFramework/Pawn.h&quot;</pre></td>
+  <td><pre>			if (IsValid(pSceneManager))</pre></td>
 </tr><tr class="source-neutral">
   <td>30</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Kismet/GameplayStatics.h&quot;</pre></td>
+  <td><pre>#endif</pre></td>
 </tr><tr class="source-neutral">
   <td>31</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Kismet/KismetMathLibrary.h&quot;</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>			{</pre></td>
+</tr><tr class="source-uncovered">
   <td>32</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Kismet/KismetStringLibrary.h&quot;</pre></td>
+  <td><pre>				pResult = pSceneManager;</pre></td>
 </tr><tr class="source-neutral">
   <td>33</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>				break;</pre></td>
 </tr><tr class="source-neutral">
   <td>34</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>// Launch</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>			}</pre></td>
+</tr><tr class="source-uncovered">
   <td>35</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Runtime/Launch/Resources/Version.h&quot;</pre></td>
+  <td><pre>		}</pre></td>
 </tr><tr class="source-neutral">
   <td>36</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	}</pre></td>
 </tr><tr class="source-neutral">
   <td>37</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#if WITH_EDITOR</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>38</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>// UnrealEd</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	return pResult;</pre></td>
+</tr><tr class="source-uncovered">
   <td>39</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Editor.h&quot;</pre></td>
+  <td><pre>}</pre></td>
 </tr><tr class="source-neutral">
   <td>40</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;EditorViewportClient.h&quot;</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>41</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#endif // WITH_EDITOR</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>42</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>AHorizonSceneManager* UHorizonSceneManagerLibrary::GetSceneManagerByTag(UObject* WorldContextObject, FName InTag)</pre></td>
+</tr><tr class="source-uncovered">
   <td>43</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>{</pre></td>
 </tr><tr class="source-neutral">
   <td>44</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>// Engine: UMG</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	AHorizonSceneManager* pResult = nullptr;</pre></td>
+</tr><tr class="source-uncovered">
   <td>45</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Animation/WidgetAnimation.h&quot;</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	UWorld* World = GEngine-&gt;GetWorldFromContextObject(WorldContextObject, EGetWorldErrorMode::LogAndReturnNull);</pre></td>
+</tr><tr class="source-uncovered">
   <td>46</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Blueprint/UserWidget.h&quot;</pre></td>
+  <td><pre>	if (World)</pre></td>
 </tr><tr class="source-neutral">
   <td>47</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Blueprint/WidgetBlueprintGeneratedClass.h&quot;</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	{</pre></td>
+</tr><tr class="source-uncovered">
   <td>48</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Components/WidgetComponent.h&quot;</pre></td>
+  <td><pre>		for (TActorIterator&lt;AHorizonSceneManager&gt; it(World); it; ++it)</pre></td>
 </tr><tr class="source-neutral">
   <td>49</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>		{</pre></td>
+</tr><tr class="source-uncovered">
   <td>50</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>			AHorizonSceneManager* pSceneManager = *it;</pre></td>
 </tr><tr class="source-neutral">
   <td>51</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>// MoviePlayer</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>52</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;MoviePlayer.h&quot;</pre></td>
+  <td><pre>#if UE_VERSION_OLDER_THAN(5, 0, 0)</pre></td>
 </tr><tr class="source-neutral">
   <td>53</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>			if (!pSceneManager-&gt;IsPendingKill() &amp;&amp; pSceneManager-&gt;ActorHasTag(InTag))</pre></td>
 </tr><tr class="source-neutral">
   <td>54</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>// Engine: MovieScene</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>#else</pre></td>
+</tr><tr class="source-uncovered">
   <td>55</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;MovieScene.h&quot;</pre></td>
+  <td><pre>			if (IsValid(pSceneManager) &amp;&amp; pSceneManager-&gt;ActorHasTag(InTag))</pre></td>
 </tr><tr class="source-neutral">
   <td>56</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>#endif</pre></td>
 </tr><tr class="source-neutral">
   <td>57</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>			{</pre></td>
+</tr><tr class="source-uncovered">
   <td>58</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>// EnginePluign.XRBase</pre></td>
+  <td><pre>				pResult = pSceneManager;</pre></td>
 </tr><tr class="source-neutral">
   <td>59</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;IXRTrackingSystem.h&quot;</pre></td>
+  <td><pre>				break;</pre></td>
 </tr><tr class="source-neutral">
   <td>60</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;HeadMountedDisplayFunctionLibrary.h&quot;</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>			}</pre></td>
+</tr><tr class="source-uncovered">
   <td>61</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;HeadMountedDisplay.h&quot;</pre></td>
+  <td><pre>		}</pre></td>
 </tr><tr class="source-neutral">
   <td>62</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	}</pre></td>
 </tr><tr class="source-neutral">
   <td>63</td>
   <td class="blame-cell no-blame"></td>
@@ -641,22 +641,22 @@ tbody tr:hover td {
   <td>64</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	return pResult;</pre></td>
+</tr><tr class="source-uncovered">
   <td>65</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>// Slate</pre></td>
+  <td><pre>}</pre></td>
 </tr><tr class="source-neutral">
   <td>66</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Widgets/Input/SVirtualJoystick.h&quot;</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>67</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Framework/Application/SlateApplication.h&quot;</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>68</td>
   <td class="blame-cell no-blame"></td>
@@ -666,279 +666,394 @@ tbody tr:hover td {
   <td>69</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>AHorizonSceneBase* UHorizonSceneManagerLibrary::GetSceneOfClass(UObject* WorldContextObject, TSubclassOf&lt;AHorizonSceneManager&gt; SceneManagerClass, TSubclassOf&lt;AHorizonSceneBase&gt; SceneClass)</pre></td>
+</tr><tr class="source-uncovered">
   <td>70</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>{</pre></td>
+</tr><tr class="source-uncovered">
   <td>71</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>// HorizonPlugin: Framework</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	AHorizonSceneBase* pResult = nullptr;</pre></td>
+</tr><tr class="source-uncovered">
   <td>72</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;HorizonFramework.h&quot;</pre></td>
+  <td><pre>	if (SceneClass)</pre></td>
 </tr><tr class="source-neutral">
   <td>73</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;HorizonFrameworkFunctionLibrary.h&quot;</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	{</pre></td>
+</tr><tr class="source-uncovered">
   <td>74</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;HorizonSceneManagerLibrary.h&quot;</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>		auto pSceneManager = GetSceneManagerOfClass(WorldContextObject, SceneManagerClass);</pre></td>
+</tr><tr class="source-uncovered">
   <td>75</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Actor/HorizonSceneManager.h&quot;</pre></td>
+  <td><pre>		if (pSceneManager)</pre></td>
 </tr><tr class="source-neutral">
   <td>76</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Util/HorizonGameInstance.h&quot;</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>		{</pre></td>
+</tr><tr class="source-uncovered">
   <td>77</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Actor/HorizonTutorialSystem.h&quot;</pre></td>
+  <td><pre>			for (auto it : pSceneManager-&gt;GetSceneStack())</pre></td>
 </tr><tr class="source-neutral">
   <td>78</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>			{</pre></td>
+</tr><tr class="source-uncovered">
   <td>79</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>// HorizonPlugin: Framework Scene</pre></td>
+  <td><pre>				if (it-&gt;GetClass() == SceneClass)</pre></td>
 </tr><tr class="source-neutral">
   <td>80</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Actor/Scene/HorizonScene.h&quot;</pre></td>
+  <td><pre>				{</pre></td>
 </tr><tr class="source-neutral">
   <td>81</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Actor/Scene/HorizonTutorialScene.h&quot;</pre></td>
+  <td><pre>					pResult = it;</pre></td>
 </tr><tr class="source-neutral">
   <td>82</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>					break;</pre></td>
 </tr><tr class="source-neutral">
   <td>83</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>// HorizonPlugin: Framework SceneEvent</pre></td>
+  <td><pre>				}</pre></td>
 </tr><tr class="source-neutral">
   <td>84</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Event/HorizonSceneEvent.h&quot;</pre></td>
+  <td><pre>			}</pre></td>
 </tr><tr class="source-neutral">
   <td>85</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Event/HorizonChangeSceneEvent.h&quot;</pre></td>
+  <td><pre>		}</pre></td>
 </tr><tr class="source-neutral">
   <td>86</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Event/HorizonPopSceneEvent.h&quot;</pre></td>
+  <td><pre>	}</pre></td>
 </tr><tr class="source-neutral">
   <td>87</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Event/HorizonPushSceneEvent.h&quot;</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre></pre></td>
+</tr><tr class="source-uncovered">
   <td>88</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	return pResult;</pre></td>
+</tr><tr class="source-uncovered">
   <td>89</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>}</pre></td>
 </tr><tr class="source-neutral">
   <td>90</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>//General Log</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>91</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>//CORE_API DECLARE_LOG_CATEGORY_EXTERN(LogTemp, Log, All);</pre></td>
+  <td><pre>AHorizonSceneBase* UHorizonSceneManagerLibrary::GetSceneByTag(UObject* WorldContextObject,</pre></td>
 </tr><tr class="source-neutral">
   <td>92</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>//HORIZONLIBRARY_API </pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	TSubclassOf&lt;AHorizonSceneManager&gt; SceneManagerClass, FName InTag)</pre></td>
+</tr><tr class="source-uncovered">
   <td>93</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>DECLARE_LOG_CATEGORY_EXTERN(LogHorizonFramework, Log, All);</pre></td>
+  <td><pre>{</pre></td>
 </tr><tr class="source-neutral">
   <td>94</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#define UE_HORIZONFRAMEWORK_FATAL(msg, ...) UE_LOG(LogHorizonFramework, Fatal, TEXT(msg), ##__VA_ARGS__)</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	AHorizonSceneBase* pResult = nullptr;</pre></td>
+</tr><tr class="source-uncovered">
   <td>95</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#define UE_HORIZONFRAMEWORK_ERROR(msg, ...) UE_LOG(LogHorizonFramework, Error, TEXT(msg), ##__VA_ARGS__)</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	auto pSceneManager = GetSceneManagerOfClass(WorldContextObject, SceneManagerClass);</pre></td>
+</tr><tr class="source-uncovered">
   <td>96</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#define UE_HORIZONFRAMEWORK_WARNING(msg, ...) UE_LOG(LogHorizonFramework, Warning, TEXT(msg), ##__VA_ARGS__)</pre></td>
+  <td><pre>	if (pSceneManager)</pre></td>
 </tr><tr class="source-neutral">
   <td>97</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#define UE_HORIZONFRAMEWORK_DISPLAY(msg, ...) UE_LOG(LogHorizonFramework, Display, TEXT(msg), ##__VA_ARGS__)</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	{</pre></td>
+</tr><tr class="source-uncovered">
   <td>98</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#define UE_HORIZONFRAMEWORK_LOG(msg, ...) UE_LOG(LogHorizonFramework, Log, TEXT(msg), ##__VA_ARGS__)</pre></td>
+  <td><pre>		for (auto it : pSceneManager-&gt;GetSceneStack())</pre></td>
 </tr><tr class="source-neutral">
   <td>99</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#define UE_HORIZONFRAMEWORK_VERBOSE(msg, ...) UE_LOG(LogHorizonFramework, Verbose, TEXT(msg), ##__VA_ARGS__)</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>		{</pre></td>
+</tr><tr class="source-uncovered">
   <td>100</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#define UE_HORIZONFRAMEWORK_VERY_VERBOSE(msg, ...) UE_LOG(LogHorizonFramework, VeryVerbose, TEXT(msg), ##__VA_ARGS__)</pre></td>
+  <td><pre>			if (it-&gt;ActorHasTag(InTag))</pre></td>
 </tr><tr class="source-neutral">
   <td>101</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>			{</pre></td>
 </tr><tr class="source-neutral">
   <td>102</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>				pResult = it;</pre></td>
 </tr><tr class="source-neutral">
   <td>103</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#define HORIZONFRAMEWORK_STRINGIZE_NX(A) #A</pre></td>
+  <td><pre>				break;</pre></td>
 </tr><tr class="source-neutral">
   <td>104</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#define HORIZONFRAMEWORK_STRINGIZE(A) HORIZONFRAMEWORK_STRINGIZE_NX(A)</pre></td>
+  <td><pre>			}</pre></td>
 </tr><tr class="source-neutral">
   <td>105</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>		}</pre></td>
 </tr><tr class="source-neutral">
   <td>106</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>DECLARE_STATS_GROUP(TEXT(&quot;HorizonFramework&quot;), STATGROUP_HorizonFramework, STATCAT_Advanced);</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	}</pre></td>
+</tr><tr class="source-uncovered">
   <td>107</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	return pResult;</pre></td>
+</tr><tr class="source-uncovered">
   <td>108</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#define DECLARE_HORIZONFRAMEWORK_SCOPE_CYCLE_COUNTER(CounterName,Stat) \</pre></td>
+  <td><pre>}</pre></td>
 </tr><tr class="source-neutral">
   <td>109</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	DECLARE_SCOPE_CYCLE_COUNTER(TEXT(CounterName), Stat, STATGROUP_HorizonFramework);</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>110</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>AHorizonSceneManager* UHorizonSceneManagerLibrary::GetDefaultSceneManager(UObject* WorldContextObject)</pre></td>
+</tr><tr class="source-uncovered">
   <td>111</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>{</pre></td>
 </tr><tr class="source-neutral">
   <td>112</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#define DECLARE_HORIZONFRAMEWORK_QUICK_SCOPE_CYCLE_COUNTER(ClassName,FunctionName) \</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	AHorizonSceneManager* pResult = nullptr;</pre></td>
+</tr><tr class="source-uncovered">
   <td>113</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	SCOPED_NAMED_EVENT_TEXT(HORIZONFRAMEWORK_STRINGIZE(ClassName::)HORIZONFRAMEWORK_STRINGIZE(FunctionName), FColor::Magenta); \</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	auto pWorld = WorldContextObject-&gt;GetWorld();</pre></td>
+</tr><tr class="source-uncovered">
   <td>114</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	DECLARE_HORIZONFRAMEWORK_SCOPE_CYCLE_COUNTER(HORIZONFRAMEWORK_STRINGIZE(ClassName::)HORIZONFRAMEWORK_STRINGIZE(FunctionName), \</pre></td>
+  <td><pre>	if (pWorld)</pre></td>
 </tr><tr class="source-neutral">
   <td>115</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	STAT##_##ClassName##_##FunctionName)</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	{</pre></td>
+</tr><tr class="source-uncovered">
   <td>116</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>		auto pSceneSystem = pWorld-&gt;GetSubsystem&lt;UHorizonSceneSystem&gt;();</pre></td>
+</tr><tr class="source-uncovered">
   <td>117</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>		if (pSceneSystem)</pre></td>
 </tr><tr class="source-neutral">
   <td>118</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>		{</pre></td>
+</tr><tr class="source-uncovered">
   <td>119</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>namespace GHorizonFrameworkName</pre></td>
+  <td><pre>			pResult = pSceneSystem-&gt;GetOrCreateDefaultSceneManager();</pre></td>
 </tr><tr class="source-neutral">
   <td>120</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>{</pre></td>
-</tr><tr class="source-covered">
+  <td><pre>		}</pre></td>
+</tr><tr class="source-neutral">
   <td>121</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	const FName HorizonFramework = TEXT(&quot;HorizonFramework&quot;);</pre></td>
+  <td><pre>	}</pre></td>
 </tr><tr class="source-neutral">
   <td>122</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>};</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre></pre></td>
+</tr><tr class="source-uncovered">
   <td>123</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	ensureMsgf(pResult, TEXT(&quot;oops! something error&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>124</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-uncovered">
+  <td>125</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	return pResult;</pre></td>
+</tr><tr class="source-uncovered">
+  <td>126</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>127</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre></pre></td>
 </tr><tr class="source-neutral">
-  <td>124</td>
+  <td>128</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>129</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>130</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>AHorizonSceneManager* UHorizonSceneManagerLibrary::GetSceneManagerWithName(UObject* WorldContextObject, FName SystemName)</pre></td>
+</tr><tr class="source-uncovered">
+  <td>131</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>132</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	AHorizonSceneManager* pResult = nullptr;</pre></td>
+</tr><tr class="source-uncovered">
+  <td>133</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	auto pWorld = WorldContextObject-&gt;GetWorld();</pre></td>
+</tr><tr class="source-uncovered">
+  <td>134</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	if (pWorld)</pre></td>
+</tr><tr class="source-neutral">
+  <td>135</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-uncovered">
+  <td>136</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		auto pSceneSystem = pWorld-&gt;GetSubsystem&lt;UHorizonSceneSystem&gt;();</pre></td>
+</tr><tr class="source-uncovered">
+  <td>137</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (pSceneSystem)</pre></td>
+</tr><tr class="source-neutral">
+  <td>138</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-uncovered">
+  <td>139</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			pResult = pSceneSystem-&gt;GetOrCreateSceneManagerWithName(SystemName);</pre></td>
+</tr><tr class="source-neutral">
+  <td>140</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		}</pre></td>
+</tr><tr class="source-neutral">
+  <td>141</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
+  <td>142</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-uncovered">
+  <td>143</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	ensureMsgf(pResult, TEXT(&quot;oops! something error&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>144</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-uncovered">
+  <td>145</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	return pResult;</pre></td>
+</tr><tr class="source-uncovered">
+  <td>146</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>147</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre></pre></td>
@@ -949,8 +1064,8 @@ tbody tr:hover td {
 <section class="section">
   <h2>Source lookup</h2>
   <p>Status: <strong>embedded</strong></p>
-  <p>Resolved path hint: <code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Plugins\HorizonFrameworkPlugin\Source\HorizonFramework\Private\HorizonFrameworkPrivate.h</code></p>
-  <details><summary>Tried paths</summary><ul><li><code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Mount\s\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Plugins\HorizonFrameworkPlugin\Source\HorizonFramework\Private\HorizonFrameworkPrivate.h</code></li><li><code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Plugins\HorizonFrameworkPlugin\Source\HorizonFramework\Private\HorizonFrameworkPrivate.h</code></li><li><code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Source\HorizonFramework\Private\HorizonFrameworkPrivate.h</code></li></ul></details>
+  <p>Resolved path hint: <code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Plugins\HorizonFrameworkPlugin\Source\HorizonFramework\Private\HorizonSceneManagerLibrary.cpp</code></p>
+  <details><summary>Tried paths</summary><ul><li><code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Mount\s\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Plugins\HorizonFrameworkPlugin\Source\HorizonFramework\Private\HorizonSceneManagerLibrary.cpp</code></li><li><code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Plugins\HorizonFrameworkPlugin\Source\HorizonFramework\Private\HorizonSceneManagerLibrary.cpp</code></li><li><code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Source\HorizonFramework\Private\HorizonSceneManagerLibrary.cpp</code></li></ul></details>
 </section>
 <p class="footer"><a href="../index.html">Back to coverage index</a> · <a href="../modules/plugins-horizonframeworkplugin-source-horizonfra-9c28051e0357.html">Back to module</a></p>
 

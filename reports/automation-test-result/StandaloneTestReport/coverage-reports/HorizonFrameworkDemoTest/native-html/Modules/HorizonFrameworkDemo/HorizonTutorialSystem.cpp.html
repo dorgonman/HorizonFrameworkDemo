@@ -1,0 +1,218 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonTutorialSystem.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+// Created by dorgon, All Rights Reserved. 
+// Date of intended publication: 2018/02/21
+// email: dorgonman@hotmail.com
+// blog: dorgon.horizon-studio.net
+
+#include "Actor/HorizonTutorialSystem.h"
+#include "HorizonFrameworkPrivate.h"
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonTutorialSystem)
+
+// Sets default values
+AHorizonTutorialSystem::AHorizonTutorialSystem()
+<span style = "background-color:#dfd">{</span>
+ 	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
+<span style = "background-color:#dfd">	PrimaryActorTick.bCanEverTick = false;
+	SceneManagerClass = AHorizonSceneManager::StaticClass();
+	SceneManagerChildActor = CreateDefaultSubobject&lt;UChildActorComponent&gt;(TEXT("SceneManager"));
+	SceneManagerChildActor-&gt;SetupAttachment(RootComponent);</span>
+
+	//SceneManagerChildActor-&gt;SetChildActorClass(AHorizonSceneManager::StaticClass());
+
+<span style = "background-color:#dfd">}</span>
+
+// Called when the game starts or when spawned
+void AHorizonTutorialSystem::BeginPlay()
+<span style = "background-color:#fdd">{
+	Super::BeginPlay();</span>
+
+<span style = "background-color:#fdd">	switch (TutorialExecMode)</span>
+	{
+	case EHorizonTutorialExecMode::FirstAppRun:
+	{
+<span style = "background-color:#fdd">		auto pGameInstance = Cast&lt;UHorizonGameInstance&gt;(GetGameInstance());</span>
+		
+		//ensureMsgf(pGameInstance, TEXT("EHorizonTutorialExecMode::FirstAppRun need your GameInstance to be inherited from UHorizonGameInstance, please set GameInstanceClass in Project Settings -&gt; Maps &amp; Modes"));
+		if (pGameInstance)
+		{
+<span style = "background-color:#fdd">			auto pSaveGame = pGameInstance-&gt;GetSaveGame();
+			if (pSaveGame)</span>
+			{
+<span style = "background-color:#fdd">				if (pSaveGame-&gt;bFirstAppRun)</span>
+				{
+<span style = "background-color:#fdd">					StartTutorial();</span>
+				}
+			}
+		}
+		else
+		{
+<span style = "background-color:#fdd">			FMessageLog HorizoFrameworkPluginLog(GHorizonFrameworkName::HorizonFramework);
+			auto message = FString::Printf(TEXT("EHorizonTutorialExecMode::FirstAppRun need your GameInstance to be inherited from UHorizonGameInstance, please set GameInstanceClass in Project Settings -&gt; Maps &amp; Modes"));
+			HorizoFrameworkPluginLog.Warning(FText::FromString(message));
+			HorizoFrameworkPluginLog.Notify(FText::FromString("Can't use EHorizonTutorialExecMode::FirstAppRun"));
+		}</span>
+	}
+	break;
+	case EHorizonTutorialExecMode::EveryAppRun:
+	{
+<span style = "background-color:#fdd">		StartTutorial();</span>
+	}
+	break;
+	case EHorizonTutorialExecMode::Manual:
+	{
+	}
+	break;
+	}
+<span style = "background-color:#fdd">}</span>
+
+// Called every frame
+void AHorizonTutorialSystem::Tick(float DeltaTime)
+<span style = "background-color:#fdd">{
+	Super::Tick(DeltaTime);</span>
+
+}
+
+
+void AHorizonTutorialSystem::PostInitializeComponents()
+<span style = "background-color:#fdd">{
+	Super::PostInitializeComponents();</span>
+
+<span style = "background-color:#fdd">	SceneManagerChildActor-&gt;SetChildActorClass(SceneManagerClass);</span>
+	
+<span style = "background-color:#fdd">}</span>
+
+AHorizonSceneManager* AHorizonTutorialSystem::GetSceneManager()
+<span style = "background-color:#fdd">{
+	return Cast&lt;AHorizonSceneManager&gt;(SceneManagerChildActor-&gt;GetChildActor());
+}</span>
+
+
+
+bool AHorizonTutorialSystem::StartTutorial()
+<span style = "background-color:#fdd">{
+	return StartTutorialByIndex(CurrentTutorialSceneClassIndex);</span>
+}
+
+
+
+bool AHorizonTutorialSystem::StartTutorialByIndex(int32 index)
+<span style = "background-color:#fdd">{
+    if (!TutorialSceneClassList.IsValidIndex(index) || !TutorialSceneClassList[index])</span>
+    {
+        return false;
+    }
+
+<span style = "background-color:#fdd">    AHorizonSceneManager* SceneManager = GetSceneManager();</span>
+    if (!IsValid(SceneManager) || SceneManager-&gt;IsActorBeingDestroyed()
+<span style = "background-color:#fdd">        || SceneManager-&gt;IsSceneEventRunning() || IsTutorialRunning())</span>
+    {
+        return false;
+    }
+
+<span style = "background-color:#fdd">    auto* SceneEvent = SceneManager-&gt;ChangeSceneByClass(TutorialSceneClassList[index], true);
+    if (!IsValid(SceneEvent) || SceneEvent-&gt;WasCancelled())</span>
+    {
+        return false;
+    }
+
+<span style = "background-color:#fdd">    auto* TutorialScene = Cast&lt;AHorizonTutorialScene&gt;(SceneEvent-&gt;GetTransInScene());
+    if (!IsValid(TutorialScene) || TutorialScene-&gt;IsActorBeingDestroyed())</span>
+    {
+        return false;
+    }
+
+<span style = "background-color:#fdd">    CurrentTutorialSceneClassIndex = index;
+    TutorialScene-&gt;SetTutorialSystem(this);
+    TutorialScene-&gt;OnTutorialTaskFinishedDelegateNative.AddUObject(</span>
+        this, &amp;AHorizonTutorialSystem::OnTutorialTaskFinished);
+<span style = "background-color:#fdd">    TutorialScene-&gt;OnExitTutorialSceneDelegateNative.AddUObject(</span>
+        this, &amp;AHorizonTutorialSystem::OnStartNextTutorialScene);
+<span style = "background-color:#fdd">    return true;
+}</span>
+
+
+bool AHorizonTutorialSystem::StopTutorial()
+<span style = "background-color:#fdd">{
+	bool bTutorialSceneRunning = IsTutorialRunning();
+	if (bTutorialSceneRunning)</span>
+	{
+<span style = "background-color:#fdd">		auto pSceneManager = GetSceneManager();</span>
+
+		// Clear all TutorialScene
+<span style = "background-color:#fdd">		pSceneManager-&gt;ClearSceneStack();</span>
+	}
+<span style = "background-color:#fdd">	return bTutorialSceneRunning;</span>
+
+<span style = "background-color:#fdd">}</span>
+
+void AHorizonTutorialSystem::RestartTutorial(int32 InCurrentTutorialSceneClassIndex)
+<span style = "background-color:#fdd">{</span>
+	CurrentTutorialSceneClassIndex = InCurrentTutorialSceneClassIndex;
+<span style = "background-color:#fdd">	StopTutorial();
+	StartTutorial();
+}</span>
+
+
+
+
+bool AHorizonTutorialSystem::IsTutorialRunning()
+<span style = "background-color:#fdd">{
+    AHorizonSceneManager* SceneManager = GetSceneManager();
+    return IsValid(SceneManager) &amp;&amp; !SceneManager-&gt;IsActorBeingDestroyed()</span>
+        &amp;&amp; UHorizonSceneManagerLibrary::IsSceneRunning&lt;AHorizonTutorialScene&gt;(SceneManager);
+<span style = "background-color:#fdd">}</span>
+
+
+void AHorizonTutorialSystem::OnTutorialTaskFinished()
+<span style = "background-color:#fdd">{
+	auto pSceneManager = GetSceneManager();
+	pSceneManager-&gt;PopScene();</span>
+
+<span style = "background-color:#fdd">	++CurrentTutorialSceneClassIndex;
+}</span>
+
+void AHorizonTutorialSystem::OnStartNextTutorialScene()
+<span style = "background-color:#fdd">{
+	if (TutorialSceneClassList.Num() &gt; CurrentTutorialSceneClassIndex)</span>
+	{
+<span style = "background-color:#fdd">		StartTutorialByIndex(CurrentTutorialSceneClassIndex);</span>
+	}
+	
+<span style = "background-color:#fdd">}</span>
+
+
+
+int32 AHorizonTutorialSystem::GetCurrentTutorialIndex()
+<span style = "background-color:#fdd">{
+	return CurrentTutorialSceneClassIndex;
+}</span>
+void AHorizonTutorialSystem::SetCurrentTutorialIndex(int32 index)
+<span style = "background-color:#fdd">{
+	CurrentTutorialSceneClassIndex = index;
+}</span></pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

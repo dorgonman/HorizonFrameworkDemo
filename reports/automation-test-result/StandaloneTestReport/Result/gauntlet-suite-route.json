@@ -1,8 +1,8 @@
 {
   "automationFilter": "Plugin.HorizonFramework",
   "contractId": "kano-gauntlet-suite-route-v1",
-  "reason": "HorizonFramework lifecycle and runtime contracts are required.",
+  "reason": "HorizonFramework runtime cases supported by the packaged Development target are required.",
   "state": "required",
-  "suiteKey": "full",
+  "suiteKey": "runtime",
   "timeoutSeconds": 3000
 }

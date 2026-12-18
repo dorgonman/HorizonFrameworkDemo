@@ -7,14 +7,11 @@
     <EndTestTime>0</EndTestTime>
     <ElapsedMinutes>0.00</ElapsedMinutes>
     <TestList>
-      <Test>Plugin.HorizonFramework.Editor.StringTableFactory.ImportAndReimport</Test>
       <Test>Plugin.HorizonFramework.GameInstance.Delegates.IdempotentRegistration</Test>
       <Test>Plugin.HorizonFramework.GameInstance.SaveGame.AutosaveRequiresMaterialization</Test>
       <Test>Plugin.HorizonFramework.GameInstance.SaveGame.FirstRunRollback</Test>
       <Test>Plugin.HorizonFramework.GameInstance.SaveGame.MaterializationDoesNotWrite</Test>
       <Test>Plugin.HorizonFramework.Materials.CallerAssignedSharedMID</Test>
-      <Test>Plugin.HorizonFramework.Materials.EditorInstanceCacheReconstructionSmoke</Test>
-      <Test>Plugin.HorizonFramework.Materials.EditorInstanceReregistration</Test>
       <Test>Plugin.HorizonFramework.Materials.IntentionalSourceReplacement</Test>
       <Test>Plugin.HorizonFramework.Materials.RuntimeRepeatedRegistration</Test>
       <Test>Plugin.HorizonFramework.Scene lifecycle.cancels cached change completion when the scene transition callback clears the stack</Test>
@@ -41,52 +38,14 @@
       <Test>Plugin.HorizonFramework.Subsystem, data, and save contracts.keeps a fresh save observable as first-run and UObject-owned</Test>
       <Test>Plugin.HorizonFramework.Subsystem, data, and save contracts.keeps world subsystem manager identities stable</Test>
       <Test>Plugin.HorizonFramework.Subsystem, data, and save contracts.preserves public request and save defaults</Test>
-      <Test>Plugin.HorizonFramework.Tutorial.Bounds.NegativeIndex</Test>
-      <Test>Plugin.HorizonFramework.Tutorial.Bounds.NumAndEmpty</Test>
-      <Test>Plugin.HorizonFramework.Tutorial.FirstRun.SaveContract</Test>
-      <Test>Plugin.HorizonFramework.Tutorial.Sequence.NextOnExit</Test>
-      <Test>Plugin.HorizonFramework.Tutorial.Start.MissingDependencies</Test>
-      <Test>Plugin.HorizonFramework.Tutorial.Start.PendingAndCommittedBusy</Test>
-      <Test>Plugin.HorizonFramework.Tutorial.Start.ReentrantRequest</Test>
-      <Test>Plugin.HorizonFramework.Tutorial.Start.SceneCreationFailure</Test>
-      <Test>Plugin.HorizonFramework.Tutorial.Start.ValidIdle</Test>
     </TestList>
-    <Test Status="passed">
-      <Name>Plugin.HorizonFramework.Editor.StringTableFactory.ImportAndReimport</Name>
-      <Path>ImportAndReimport</Path>
-      <FullName>Plugin.HorizonFramework.Editor.StringTableFactory.ImportAndReimport</FullName>
-      <Results>
-        <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.01752379909157753</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="text/string" name="Completion Status">
-          <Value>passed</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="numeric/int" name="Warnings">
-          <Value>0</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="numeric/int" name="Errors">
-          <Value>0</Value>
-        </NamedMeasurement>
-        <Measurement>
-          <Value />
-        </Measurement>
-      </Results>
-      <Labels />
-      <Status>passed</Status>
-      <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.01752379909157753</ExecutionTime>
-      <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
-    </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.GameInstance.Delegates.IdempotentRegistration</Name>
       <Path>IdempotentRegistration</Path>
       <FullName>Plugin.HorizonFramework.GameInstance.Delegates.IdempotentRegistration</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.010167799890041351</Value>
+          <Value>0.02985379844903946</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -104,10 +63,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.010167799890041351</ExecutionTime>
+      <ExecutionTime>0.02985379844903946</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.GameInstance.SaveGame.AutosaveRequiresMaterialization</Name>
@@ -115,7 +74,7 @@
       <FullName>Plugin.HorizonFramework.GameInstance.SaveGame.AutosaveRequiresMaterialization</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.009178899228572845</Value>
+          <Value>0.02564290165901184</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -133,10 +92,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.009178899228572845</ExecutionTime>
+      <ExecutionTime>0.02564290165901184</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.GameInstance.SaveGame.FirstRunRollback</Name>
@@ -144,7 +103,7 @@
       <FullName>Plugin.HorizonFramework.GameInstance.SaveGame.FirstRunRollback</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.006579600274562836</Value>
+          <Value>0.010028600692749023</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -162,10 +121,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.006579600274562836</ExecutionTime>
+      <ExecutionTime>0.010028600692749023</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.GameInstance.SaveGame.MaterializationDoesNotWrite</Name>
@@ -173,7 +132,7 @@
       <FullName>Plugin.HorizonFramework.GameInstance.SaveGame.MaterializationDoesNotWrite</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.005190499126911163</Value>
+          <Value>0.009507600218057632</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -191,10 +150,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.005190499126911163</ExecutionTime>
+      <ExecutionTime>0.009507600218057632</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.Materials.CallerAssignedSharedMID</Name>
@@ -202,7 +161,7 @@
       <FullName>Plugin.HorizonFramework.Materials.CallerAssignedSharedMID</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.07735230028629303</Value>
+          <Value>0.042180102318525314</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -220,68 +179,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.07735230028629303</ExecutionTime>
+      <ExecutionTime>0.042180102318525314</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
-    </Test>
-    <Test Status="passed">
-      <Name>Plugin.HorizonFramework.Materials.EditorInstanceCacheReconstructionSmoke</Name>
-      <Path>EditorInstanceCacheReconstructionSmoke</Path>
-      <FullName>Plugin.HorizonFramework.Materials.EditorInstanceCacheReconstructionSmoke</FullName>
-      <Results>
-        <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.02628139778971672</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="text/string" name="Completion Status">
-          <Value>passed</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="numeric/int" name="Warnings">
-          <Value>0</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="numeric/int" name="Errors">
-          <Value>0</Value>
-        </NamedMeasurement>
-        <Measurement>
-          <Value />
-        </Measurement>
-      </Results>
-      <Labels />
-      <Status>passed</Status>
-      <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.02628139778971672</ExecutionTime>
-      <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
-    </Test>
-    <Test Status="passed">
-      <Name>Plugin.HorizonFramework.Materials.EditorInstanceReregistration</Name>
-      <Path>EditorInstanceReregistration</Path>
-      <FullName>Plugin.HorizonFramework.Materials.EditorInstanceReregistration</FullName>
-      <Results>
-        <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.02351360023021698</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="text/string" name="Completion Status">
-          <Value>passed</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="numeric/int" name="Warnings">
-          <Value>0</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="numeric/int" name="Errors">
-          <Value>0</Value>
-        </NamedMeasurement>
-        <Measurement>
-          <Value />
-        </Measurement>
-      </Results>
-      <Labels />
-      <Status>passed</Status>
-      <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.02351360023021698</ExecutionTime>
-      <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.Materials.IntentionalSourceReplacement</Name>
@@ -289,7 +190,7 @@
       <FullName>Plugin.HorizonFramework.Materials.IntentionalSourceReplacement</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.029111802577972412</Value>
+          <Value>0.030110999941825867</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -307,10 +208,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.029111802577972412</ExecutionTime>
+      <ExecutionTime>0.030110999941825867</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.Materials.RuntimeRepeatedRegistration</Name>
@@ -318,7 +219,7 @@
       <FullName>Plugin.HorizonFramework.Materials.RuntimeRepeatedRegistration</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.04735169932246208</Value>
+          <Value>0.02225320041179657</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -336,10 +237,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.04735169932246208</ExecutionTime>
+      <ExecutionTime>0.02225320041179657</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.Scene lifecycle.cancels cached change completion when the scene transition callback clears the stack</Name>
@@ -347,7 +248,7 @@
       <FullName>Plugin.HorizonFramework.Scene lifecycle.cancels cached change completion when the scene transition callback clears the stack</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.05910959839820862</Value>
+          <Value>0.1512570083141327</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -365,10 +266,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.05910959839820862</ExecutionTime>
+      <ExecutionTime>0.1512570083141327</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.Scene lifecycle.clears the stack safely when an exit callback reenters clear</Name>
@@ -376,7 +277,7 @@
       <FullName>Plugin.HorizonFramework.Scene lifecycle.clears the stack safely when an exit callback reenters clear</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.028465498238801956</Value>
+          <Value>0.031143099069595337</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -394,10 +295,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.028465498238801956</ExecutionTime>
+      <ExecutionTime>0.031143099069595337</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.Scene lifecycle.commits push top before event completion and preserves FIFO removal</Name>
@@ -405,7 +306,7 @@
       <FullName>Plugin.HorizonFramework.Scene lifecycle.commits push top before event completion and preserves FIFO removal</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.02890240028500557</Value>
+          <Value>0.039962101727724075</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -423,10 +324,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.02890240028500557</ExecutionTime>
+      <ExecutionTime>0.039962101727724075</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.Scene lifecycle.does not commit a push after covered-scene teardown</Name>
@@ -434,7 +335,7 @@
       <FullName>Plugin.HorizonFramework.Scene lifecycle.does not commit a push after covered-scene teardown</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.03179129958152771</Value>
+          <Value>0.020624499768018723</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -452,10 +353,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.03179129958152771</ExecutionTime>
+      <ExecutionTime>0.020624499768018723</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.Scene lifecycle.does not enter a scene after reentrant manager teardown</Name>
@@ -463,7 +364,7 @@
       <FullName>Plugin.HorizonFramework.Scene lifecycle.does not enter a scene after reentrant manager teardown</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.030427899211645126</Value>
+          <Value>0.023935899138450623</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -481,10 +382,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.030427899211645126</ExecutionTime>
+      <ExecutionTime>0.023935899138450623</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.Scene lifecycle.finalizes clear-scene transitions exactly once with one atomic top change</Name>
@@ -492,7 +393,7 @@
       <FullName>Plugin.HorizonFramework.Scene lifecycle.finalizes clear-scene transitions exactly once with one atomic top change</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.03369529917836189</Value>
+          <Value>0.03390190005302429</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -510,10 +411,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.03369529917836189</ExecutionTime>
+      <ExecutionTime>0.03390190005302429</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.Scene lifecycle.notifies covered and revealed scenes on push and pop</Name>
@@ -521,7 +422,7 @@
       <FullName>Plugin.HorizonFramework.Scene lifecycle.notifies covered and revealed scenes on push and pop</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.035764001309871674</Value>
+          <Value>0.05835780128836632</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -539,10 +440,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.035764001309871674</ExecutionTime>
+      <ExecutionTime>0.05835780128836632</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.Scene lifecycle.rolls back a cached incoming scene when a covered-scene callback clears the stack</Name>
@@ -550,7 +451,7 @@
       <FullName>Plugin.HorizonFramework.Scene lifecycle.rolls back a cached incoming scene when a covered-scene callback clears the stack</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.035087499767541885</Value>
+          <Value>0.03326509892940521</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -568,10 +469,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.035087499767541885</ExecutionTime>
+      <ExecutionTime>0.03326509892940521</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.Scene ownership.adopts caller-spawned scenes and tears them down with the manager</Name>
@@ -579,7 +480,7 @@
       <FullName>Plugin.HorizonFramework.Scene ownership.adopts caller-spawned scenes and tears them down with the manager</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.03597959876060486</Value>
+          <Value>0.01921899989247322</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -597,10 +498,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.03597959876060486</ExecutionTime>
+      <ExecutionTime>0.01921899989247322</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.Scene ownership.applies widget request data to instances without mutating native CDOs</Name>
@@ -608,7 +509,7 @@
       <FullName>Plugin.HorizonFramework.Scene ownership.applies widget request data to instances without mutating native CDOs</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.03795040026307106</Value>
+          <Value>0.048752300441265106</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -626,10 +527,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.03795040026307106</ExecutionTime>
+      <ExecutionTime>0.048752300441265106</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.Scene ownership.cancels and drains an event whose scene is destroyed while waiting</Name>
@@ -637,7 +538,7 @@
       <FullName>Plugin.HorizonFramework.Scene ownership.cancels and drains an event whose scene is destroyed while waiting</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.03366450220346451</Value>
+          <Value>0.018171999603509903</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -655,10 +556,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.03366450220346451</ExecutionTime>
+      <ExecutionTime>0.018171999603509903</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.Scene ownership.cancels in-flight events when their manager is destroyed</Name>
@@ -666,7 +567,7 @@
       <FullName>Plugin.HorizonFramework.Scene ownership.cancels in-flight events when their manager is destroyed</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.03542980179190636</Value>
+          <Value>0.02331460267305374</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -684,10 +585,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.03542980179190636</ExecutionTime>
+      <ExecutionTime>0.02331460267305374</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.Scene ownership.clears cached scenes after they become inactive</Name>
@@ -695,7 +596,7 @@
       <FullName>Plugin.HorizonFramework.Scene ownership.clears cached scenes after they become inactive</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.02937699854373932</Value>
+          <Value>0.028172802180051804</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -713,10 +614,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.02937699854373932</ExecutionTime>
+      <ExecutionTime>0.028172802180051804</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.Scene ownership.keeps cached adoption exclusive to one manager and one instance</Name>
@@ -724,7 +625,7 @@
       <FullName>Plugin.HorizonFramework.Scene ownership.keeps cached adoption exclusive to one manager and one instance</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.03407420217990875</Value>
+          <Value>0.02523130178451538</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -742,10 +643,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.03407420217990875</ExecutionTime>
+      <ExecutionTime>0.02523130178451538</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.Scene ownership.preserves pending and active cached scenes during normal cache clears</Name>
@@ -753,7 +654,7 @@
       <FullName>Plugin.HorizonFramework.Scene ownership.preserves pending and active cached scenes during normal cache clears</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.035697001963853836</Value>
+          <Value>0.019443299621343613</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -771,10 +672,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.035697001963853836</ExecutionTime>
+      <ExecutionTime>0.019443299621343613</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.Scene ownership.rejects duplicate pending cached transitions</Name>
@@ -782,7 +683,7 @@
       <FullName>Plugin.HorizonFramework.Scene ownership.rejects duplicate pending cached transitions</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.035457298159599304</Value>
+          <Value>0.02139969915151596</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -800,10 +701,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.035457298159599304</ExecutionTime>
+      <ExecutionTime>0.02139969915151596</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.Scene ownership.rejects duplicate removal of the same pending scene</Name>
@@ -811,7 +712,7 @@
       <FullName>Plugin.HorizonFramework.Scene ownership.rejects duplicate removal of the same pending scene</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.03503600135445595</Value>
+          <Value>0.04399760067462921</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -829,10 +730,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.03503600135445595</ExecutionTime>
+      <ExecutionTime>0.04399760067462921</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.Scene ownership.reuses one manager-owned direct cached scene without re-entering</Name>
@@ -840,7 +741,7 @@
       <FullName>Plugin.HorizonFramework.Scene ownership.reuses one manager-owned direct cached scene without re-entering</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.03472369909286499</Value>
+          <Value>0.042257700115442276</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -858,10 +759,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.03472369909286499</ExecutionTime>
+      <ExecutionTime>0.042257700115442276</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.Scene ownership.reveals the previous scene when an active top is destroyed externally</Name>
@@ -869,7 +770,7 @@
       <FullName>Plugin.HorizonFramework.Scene ownership.reveals the previous scene when an active top is destroyed externally</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.03407450020313263</Value>
+          <Value>0.022880498319864273</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -887,10 +788,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.03407450020313263</ExecutionTime>
+      <ExecutionTime>0.022880498319864273</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.Scene ownership.uses manager ownership for events and spawned scenes</Name>
@@ -898,7 +799,7 @@
       <FullName>Plugin.HorizonFramework.Scene ownership.uses manager ownership for events and spawned scenes</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.03248840197920799</Value>
+          <Value>0.022741999477148056</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -916,10 +817,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.03248840197920799</ExecutionTime>
+      <ExecutionTime>0.022741999477148056</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.Subsystem, data, and save contracts.destroys subsystem-owned managers during deinitialization</Name>
@@ -927,7 +828,7 @@
       <FullName>Plugin.HorizonFramework.Subsystem, data, and save contracts.destroys subsystem-owned managers during deinitialization</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.041222598403692245</Value>
+          <Value>0.03229819983243942</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -945,10 +846,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.041222598403692245</ExecutionTime>
+      <ExecutionTime>0.03229819983243942</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.Subsystem, data, and save contracts.keeps a fresh save observable as first-run and UObject-owned</Name>
@@ -956,7 +857,7 @@
       <FullName>Plugin.HorizonFramework.Subsystem, data, and save contracts.keeps a fresh save observable as first-run and UObject-owned</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.028717700392007828</Value>
+          <Value>0.029582101851701736</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -974,10 +875,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.028717700392007828</ExecutionTime>
+      <ExecutionTime>0.029582101851701736</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.Subsystem, data, and save contracts.keeps world subsystem manager identities stable</Name>
@@ -985,7 +886,7 @@
       <FullName>Plugin.HorizonFramework.Subsystem, data, and save contracts.keeps world subsystem manager identities stable</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.035723499953746796</Value>
+          <Value>0.022033799439668655</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -1003,10 +904,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.035723499953746796</ExecutionTime>
+      <ExecutionTime>0.022033799439668655</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
     <Test Status="passed">
       <Name>Plugin.HorizonFramework.Subsystem, data, and save contracts.preserves public request and save defaults</Name>
@@ -1014,7 +915,7 @@
       <FullName>Plugin.HorizonFramework.Subsystem, data, and save contracts.preserves public request and save defaults</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.02721409872174263</Value>
+          <Value>0.022797301411628723</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -1032,271 +933,10 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.02721409872174263</ExecutionTime>
+      <ExecutionTime>0.022797301411628723</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
-    </Test>
-    <Test Status="passed">
-      <Name>Plugin.HorizonFramework.Tutorial.Bounds.NegativeIndex</Name>
-      <Path>NegativeIndex</Path>
-      <FullName>Plugin.HorizonFramework.Tutorial.Bounds.NegativeIndex</FullName>
-      <Results>
-        <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.028757598251104355</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="text/string" name="Completion Status">
-          <Value>passed</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="numeric/int" name="Warnings">
-          <Value>0</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="numeric/int" name="Errors">
-          <Value>0</Value>
-        </NamedMeasurement>
-        <Measurement>
-          <Value />
-        </Measurement>
-      </Results>
-      <Labels />
-      <Status>passed</Status>
-      <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.028757598251104355</ExecutionTime>
-      <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
-    </Test>
-    <Test Status="passed">
-      <Name>Plugin.HorizonFramework.Tutorial.Bounds.NumAndEmpty</Name>
-      <Path>NumAndEmpty</Path>
-      <FullName>Plugin.HorizonFramework.Tutorial.Bounds.NumAndEmpty</FullName>
-      <Results>
-        <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.02261659875512123</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="text/string" name="Completion Status">
-          <Value>passed</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="numeric/int" name="Warnings">
-          <Value>0</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="numeric/int" name="Errors">
-          <Value>0</Value>
-        </NamedMeasurement>
-        <Measurement>
-          <Value />
-        </Measurement>
-      </Results>
-      <Labels />
-      <Status>passed</Status>
-      <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.02261659875512123</ExecutionTime>
-      <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
-    </Test>
-    <Test Status="passed">
-      <Name>Plugin.HorizonFramework.Tutorial.FirstRun.SaveContract</Name>
-      <Path>SaveContract</Path>
-      <FullName>Plugin.HorizonFramework.Tutorial.FirstRun.SaveContract</FullName>
-      <Results>
-        <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.061473000794649124</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="text/string" name="Completion Status">
-          <Value>passed</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="numeric/int" name="Warnings">
-          <Value>0</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="numeric/int" name="Errors">
-          <Value>0</Value>
-        </NamedMeasurement>
-        <Measurement>
-          <Value />
-        </Measurement>
-      </Results>
-      <Labels />
-      <Status>passed</Status>
-      <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.061473000794649124</ExecutionTime>
-      <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
-    </Test>
-    <Test Status="passed">
-      <Name>Plugin.HorizonFramework.Tutorial.Sequence.NextOnExit</Name>
-      <Path>NextOnExit</Path>
-      <FullName>Plugin.HorizonFramework.Tutorial.Sequence.NextOnExit</FullName>
-      <Results>
-        <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.02986619994044304</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="text/string" name="Completion Status">
-          <Value>passed</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="numeric/int" name="Warnings">
-          <Value>0</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="numeric/int" name="Errors">
-          <Value>0</Value>
-        </NamedMeasurement>
-        <Measurement>
-          <Value />
-        </Measurement>
-      </Results>
-      <Labels />
-      <Status>passed</Status>
-      <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.02986619994044304</ExecutionTime>
-      <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
-    </Test>
-    <Test Status="passed">
-      <Name>Plugin.HorizonFramework.Tutorial.Start.MissingDependencies</Name>
-      <Path>MissingDependencies</Path>
-      <FullName>Plugin.HorizonFramework.Tutorial.Start.MissingDependencies</FullName>
-      <Results>
-        <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.01957239955663681</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="text/string" name="Completion Status">
-          <Value>passed</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="numeric/int" name="Warnings">
-          <Value>0</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="numeric/int" name="Errors">
-          <Value>0</Value>
-        </NamedMeasurement>
-        <Measurement>
-          <Value />
-        </Measurement>
-      </Results>
-      <Labels />
-      <Status>passed</Status>
-      <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.01957239955663681</ExecutionTime>
-      <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
-    </Test>
-    <Test Status="passed">
-      <Name>Plugin.HorizonFramework.Tutorial.Start.PendingAndCommittedBusy</Name>
-      <Path>PendingAndCommittedBusy</Path>
-      <FullName>Plugin.HorizonFramework.Tutorial.Start.PendingAndCommittedBusy</FullName>
-      <Results>
-        <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.02767309918999672</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="text/string" name="Completion Status">
-          <Value>passed</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="numeric/int" name="Warnings">
-          <Value>0</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="numeric/int" name="Errors">
-          <Value>0</Value>
-        </NamedMeasurement>
-        <Measurement>
-          <Value />
-        </Measurement>
-      </Results>
-      <Labels />
-      <Status>passed</Status>
-      <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.02767309918999672</ExecutionTime>
-      <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
-    </Test>
-    <Test Status="passed">
-      <Name>Plugin.HorizonFramework.Tutorial.Start.ReentrantRequest</Name>
-      <Path>ReentrantRequest</Path>
-      <FullName>Plugin.HorizonFramework.Tutorial.Start.ReentrantRequest</FullName>
-      <Results>
-        <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.028348200023174286</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="text/string" name="Completion Status">
-          <Value>passed</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="numeric/int" name="Warnings">
-          <Value>0</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="numeric/int" name="Errors">
-          <Value>0</Value>
-        </NamedMeasurement>
-        <Measurement>
-          <Value />
-        </Measurement>
-      </Results>
-      <Labels />
-      <Status>passed</Status>
-      <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.028348200023174286</ExecutionTime>
-      <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
-    </Test>
-    <Test Status="passed">
-      <Name>Plugin.HorizonFramework.Tutorial.Start.SceneCreationFailure</Name>
-      <Path>SceneCreationFailure</Path>
-      <FullName>Plugin.HorizonFramework.Tutorial.Start.SceneCreationFailure</FullName>
-      <Results>
-        <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.02153649926185608</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="text/string" name="Completion Status">
-          <Value>passed</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="numeric/int" name="Warnings">
-          <Value>0</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="numeric/int" name="Errors">
-          <Value>0</Value>
-        </NamedMeasurement>
-        <Measurement>
-          <Value>[Info] Expected failed-spawn ensure count: 1</Value>
-        </Measurement>
-      </Results>
-      <Labels />
-      <Status>passed</Status>
-      <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.02153649926185608</ExecutionTime>
-      <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
-    </Test>
-    <Test Status="passed">
-      <Name>Plugin.HorizonFramework.Tutorial.Start.ValidIdle</Name>
-      <Path>ValidIdle</Path>
-      <FullName>Plugin.HorizonFramework.Tutorial.Start.ValidIdle</FullName>
-      <Results>
-        <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.02619379758834839</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="text/string" name="Completion Status">
-          <Value>passed</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="numeric/int" name="Warnings">
-          <Value>0</Value>
-        </NamedMeasurement>
-        <NamedMeasurement type="numeric/int" name="Errors">
-          <Value>0</Value>
-        </NamedMeasurement>
-        <Measurement>
-          <Value />
-        </Measurement>
-      </Results>
-      <Labels />
-      <Status>passed</Status>
-      <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.02619379758834839</ExecutionTime>
-      <Command>Unreal Automation</Command>
-      <StartTime>2026-11-23T18:51:00Z</StartTime>
-      <EndTime>2026-11-23T18:51:00Z</EndTime>
+      <StartTime>2026-12-17T13:04:17Z</StartTime>
+      <EndTime>2026-12-17T13:04:17Z</EndTime>
     </Test>
   </Testing>
 </Site>

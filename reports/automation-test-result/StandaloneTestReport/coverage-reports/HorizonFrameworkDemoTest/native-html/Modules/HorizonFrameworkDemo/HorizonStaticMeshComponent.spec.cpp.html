@@ -1,0 +1,412 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonStaticMeshComponent.spec.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+#if WITH_DEV_AUTOMATION_TESTS
+
+#include "HorizonFrameworkPrivate.h"
+
+#include "Component/HorizonStaticMeshComponent.h"
+#include "ComponentInstanceDataCache.h"
+#include "ComponentReregisterContext.h"
+#include "Engine/StaticMesh.h"
+#include "GameFramework/Actor.h"
+#include "HAL/PlatformProperties.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Misc/AutomationTest.h"
+#include "Tests/AutomationCommon.h"
+#include "UObject/Package.h"
+
+namespace HorizonFramework::MaterialTest
+{
+constexpr float ScalarValue = 0.35f;
+const FLinearColor VectorValue(0.2f, 0.4f, 0.6f, 0.8f);
+<span style = "background-color:#dfd">const FName ScalarName(TEXT("OpacityFromTexture"));
+const FName VectorName(TEXT("TintColorAndOpacity"));</span>
+
+struct FFixture
+{
+    FTestWorldWrapper World;
+    AActor* Actor = nullptr;
+    UHorizonStaticMeshComponent* Component = nullptr;
+    UMaterialInterface* Source = nullptr;
+
+    bool Create(FAutomationTestBase&amp; Test, EWorldType::Type WorldType)
+<span style = "background-color:#dfd">    {
+        if (!Test.TestTrue(TEXT("Create transient world"), World.CreateTestWorld(WorldType)))</span>
+        {
+            World.ForwardErrorMessages(&amp;Test);
+            return false;
+        }
+<span style = "background-color:#dfd">        if (WorldType == EWorldType::Game &amp;&amp;</span>
+            !Test.TestTrue(TEXT("Begin runtime play"), World.BeginPlayInTestWorld()))
+        {
+            World.ForwardErrorMessages(&amp;Test);
+            return false;
+        }
+
+<span style = "background-color:#dfd">        Source = LoadObject&lt;UMaterialInterface&gt;(nullptr,</span>
+            TEXT("/Engine/EngineMaterials/Widget3DPassThrough.Widget3DPassThrough"));
+<span style = "background-color:#dfd">        if (!Test.TestNotNull(TEXT("Load parameter material"), Source))</span>
+        {
+            return false;
+        }
+
+<span style = "background-color:#dfd">        float Scalar = 0.0f;</span>
+        FLinearColor Vector;
+        if (!Test.TestTrue(TEXT("Fixture exposes scalar parameter"),
+<span style = "background-color:#dfd">                Source-&gt;GetScalarParameterValue(FMaterialParameterInfo(ScalarName), Scalar)) ||</span>
+            !Test.TestTrue(TEXT("Fixture exposes vector parameter"),
+                Source-&gt;GetVectorParameterValue(FMaterialParameterInfo(VectorName), Vector)))
+        {
+<span style = "background-color:#fdd">            return false;</span>
+        }
+
+        UStaticMesh* Mesh = nullptr;
+        if (FPlatformProperties::RequiresCookedData())
+        {
+            // Slot tests need no geometry. Duplicating the cube would serialize uncooked navigation data.
+<span style = "background-color:#dfd">            Mesh = NewObject&lt;UStaticMesh&gt;(GetTransientPackage());</span>
+        }
+        else
+        {
+            UStaticMesh* Cube = LoadObject&lt;UStaticMesh&gt;(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
+            if (!Test.TestNotNull(TEXT("Load stock mesh"), Cube))
+            {
+                return false;
+            }
+            Mesh = DuplicateObject&lt;UStaticMesh&gt;(Cube, GetTransientPackage());
+        }
+<span style = "background-color:#dfd">        while (Mesh-&gt;GetStaticMaterials().Num() &lt; 2)</span>
+        {
+<span style = "background-color:#dfd">            Mesh-&gt;GetStaticMaterials().Add(FStaticMaterial(Source));</span>
+        }
+
+<span style = "background-color:#dfd">        Actor = World.GetTestWorld()-&gt;SpawnActor&lt;AActor&gt;();
+        if (!Test.TestNotNull(TEXT("Spawn component owner"), Actor))</span>
+        {
+            return false;
+        }
+<span style = "background-color:#dfd">        Component = NewObject&lt;UHorizonStaticMeshComponent&gt;(Actor);
+        Actor-&gt;AddInstanceComponent(Component);
+        Actor-&gt;SetRootComponent(Component);
+        Component-&gt;SetStaticMesh(Mesh);
+        Component-&gt;SetMaterial(0, Source);
+        Component-&gt;SetMaterial(1, Source);
+        Component-&gt;RegisterComponent();
+        return Test.TestTrue(TEXT("Register component in test world"), Component-&gt;IsRegistered()) &amp;&amp;</span>
+            Test.TestEqual(TEXT("Two material slots are tracked"), Component-&gt;MaterialInstanceDynamicList.Num(), 2);
+<span style = "background-color:#dfd">    }</span>
+};
+
+UMaterialInstanceDynamic* GetMID(FAutomationTestBase&amp; Test, UHorizonStaticMeshComponent* Component, int32 Slot)
+<span style = "background-color:#dfd">{
+    UMaterialInstanceDynamic* MID = Cast&lt;UMaterialInstanceDynamic&gt;(Component-&gt;GetMaterial(Slot));</span>
+<span style = "background-color:#fdd">    Test.TestNotNull(TEXT("Slot contains a MID"), MID);</span>
+<span style = "background-color:#dfd">    if (Component-&gt;MaterialInstanceDynamicList.IsValidIndex(Slot))</span>
+    {
+<span style = "background-color:#dfd">        Test.TestTrue(TEXT("Tracked MID matches assigned slot"), Component-&gt;MaterialInstanceDynamicList[Slot] == MID);
+    }</span>
+    else
+    {
+<span style = "background-color:#fdd">        Test.AddError(TEXT("Material list is missing the slot"));</span>
+    }
+<span style = "background-color:#dfd">    if (MID)</span>
+    {
+<span style = "background-color:#dfd">        Test.TestNotNull(TEXT("MID has a source parent"), MID-&gt;Parent.Get());
+        Test.TestNull(TEXT("MID parent is not another MID"), Cast&lt;UMaterialInstanceDynamic&gt;(MID-&gt;Parent.Get()));</span>
+    }
+    return MID;
+<span style = "background-color:#dfd">}</span>
+
+void SetParameters(UMaterialInstanceDynamic* MID)
+<span style = "background-color:#dfd">{
+    MID-&gt;SetScalarParameterValue(ScalarName, ScalarValue);
+    MID-&gt;SetVectorParameterValue(VectorName, VectorValue);
+}</span>
+
+void CheckParameters(FAutomationTestBase&amp; Test, UMaterialInstanceDynamic* MID)
+<span style = "background-color:#dfd">{
+    Test.TestTrue(TEXT("Scalar override survives registration"),</span>
+        FMath::IsNearlyEqual(MID-&gt;K2_GetScalarParameterValue(ScalarName), ScalarValue));
+<span style = "background-color:#dfd">    Test.TestTrue(TEXT("Vector override survives registration"),</span>
+        MID-&gt;K2_GetVectorParameterValue(VectorName).Equals(VectorValue));
+<span style = "background-color:#dfd">}</span>
+}
+
+#if UE_VERSION_OLDER_THAN(5,5,0)
+constexpr EAutomationTestFlags HorizonMaterialTestContext =
+    EAutomationTestFlags::ProductFilter | EAutomationTestFlags::ApplicationContextMask;
+#else
+constexpr EAutomationTestFlags HorizonMaterialTestContext =
+    EAutomationTestFlags::ProductFilter | EAutomationTestFlags_ApplicationContextMask;
+#endif
+
+<span style = "background-color:#dfd">IMPLEMENT_SIMPLE_AUTOMATION_TEST(FHorizonMaterialRegistrationTest,
+    "Plugin.HorizonFramework.Materials.RuntimeRepeatedRegistration", HorizonMaterialTestContext)</span>
+
+bool FHorizonMaterialRegistrationTest::RunTest(const FString&amp; Parameters)
+<span style = "background-color:#dfd">{</span>
+    using namespace HorizonFramework::MaterialTest;
+<span style = "background-color:#dfd">    FFixture Fixture;
+    if (!Fixture.Create(*this, EWorldType::Game))</span>
+    {
+        return false;
+    }
+<span style = "background-color:#dfd">    UMaterialInstanceDynamic* First = GetMID(*this, Fixture.Component, 0);
+    UMaterialInstanceDynamic* Second = GetMID(*this, Fixture.Component, 1);
+    if (!First || !Second)</span>
+    {
+        return false;
+    }
+<span style = "background-color:#dfd">    TestTrue(TEXT("Generated slots have independent instances"), First != Second);
+    TestTrue(TEXT("Generated MID uses the requested source"), First-&gt;Parent == Fixture.Source);
+    SetParameters(First);
+    SetParameters(Second);</span>
+
+    for (int32 Cycle = 0; Cycle &lt; 8; ++Cycle)
+    {
+<span style = "background-color:#dfd">        Fixture.Component-&gt;UnregisterComponent();
+        TestFalse(TEXT("Runtime component unregisters"), Fixture.Component-&gt;IsRegistered());
+        Fixture.Component-&gt;RegisterComponent();
+        TestTrue(TEXT("Runtime component registers again"), Fixture.Component-&gt;IsRegistered());
+        TestTrue(TEXT("First MID identity stays stable"), GetMID(*this, Fixture.Component, 0) == First);
+        TestTrue(TEXT("Second MID identity stays stable"), GetMID(*this, Fixture.Component, 1) == Second);
+        CheckParameters(*this, First);
+        CheckParameters(*this, Second);</span>
+    }
+<span style = "background-color:#dfd">    TestTrue(TEXT("Runtime game world ticks"), Fixture.World.TickTestWorld());
+    Fixture.World.ForwardErrorMessages(this);
+    return true;
+}</span>
+
+<span style = "background-color:#dfd">IMPLEMENT_SIMPLE_AUTOMATION_TEST(FHorizonCallerMaterialRegistrationTest,
+    "Plugin.HorizonFramework.Materials.CallerAssignedSharedMID", HorizonMaterialTestContext)</span>
+
+bool FHorizonCallerMaterialRegistrationTest::RunTest(const FString&amp; Parameters)
+<span style = "background-color:#dfd">{</span>
+    using namespace HorizonFramework::MaterialTest;
+<span style = "background-color:#dfd">    FFixture Fixture;
+    if (!Fixture.Create(*this, EWorldType::Game))</span>
+    {
+        return false;
+    }
+<span style = "background-color:#dfd">    UMaterialInstanceDynamic* CallerMID = UMaterialInstanceDynamic::Create(Fixture.Source, Fixture.Actor);
+    if (!TestNotNull(TEXT("Create caller MID"), CallerMID))</span>
+    {
+        return false;
+    }
+<span style = "background-color:#dfd">    SetParameters(CallerMID);
+    Fixture.Component-&gt;SetMaterial(0, CallerMID);
+    Fixture.Component-&gt;SetMaterial(1, CallerMID);</span>
+
+    for (int32 Cycle = 0; Cycle &lt; 8; ++Cycle)
+    {
+        {
+<span style = "background-color:#dfd">            FComponentReregisterContext Context(Fixture.Component);
+        }
+        TestTrue(TEXT("Caller identity is retained in first slot"),</span>
+            GetMID(*this, Fixture.Component, 0) == CallerMID);
+<span style = "background-color:#dfd">        TestTrue(TEXT("Intentional caller sharing is retained in second slot"),</span>
+            GetMID(*this, Fixture.Component, 1) == CallerMID);
+<span style = "background-color:#dfd">        CheckParameters(*this, CallerMID);</span>
+    }
+<span style = "background-color:#dfd">    return true;
+}</span>
+
+<span style = "background-color:#dfd">IMPLEMENT_SIMPLE_AUTOMATION_TEST(FHorizonReplacementMaterialRegistrationTest,
+    "Plugin.HorizonFramework.Materials.IntentionalSourceReplacement", HorizonMaterialTestContext)</span>
+
+bool FHorizonReplacementMaterialRegistrationTest::RunTest(const FString&amp; Parameters)
+<span style = "background-color:#dfd">{</span>
+    using namespace HorizonFramework::MaterialTest;
+<span style = "background-color:#dfd">    FFixture Fixture;
+    if (!Fixture.Create(*this, EWorldType::Game))</span>
+    {
+        return false;
+    }
+<span style = "background-color:#dfd">    UMaterialInstanceDynamic* Original = GetMID(*this, Fixture.Component, 0);
+    UMaterialInstanceDynamic* Unchanged = GetMID(*this, Fixture.Component, 1);
+    UMaterialInterface* Replacement = LoadObject&lt;UMaterialInterface&gt;(nullptr,</span>
+        TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
+<span style = "background-color:#dfd">    if (!Original || !Unchanged || !TestNotNull(TEXT("Load replacement source"), Replacement))</span>
+    {
+        return false;
+    }
+<span style = "background-color:#dfd">    SetParameters(Unchanged);
+    Fixture.Component-&gt;SetMaterial(0, Replacement);</span>
+    {
+<span style = "background-color:#dfd">        FComponentReregisterContext Context(Fixture.Component);
+    }
+    UMaterialInstanceDynamic* Replaced = GetMID(*this, Fixture.Component, 0);
+    if (!Replaced)</span>
+    {
+        return false;
+    }
+<span style = "background-color:#dfd">    TestTrue(TEXT("Source replacement creates a new MID"), Replaced != Original);
+    TestTrue(TEXT("New MID uses replacement parent"), Replaced-&gt;Parent == Replacement);</span>
+    for (int32 Cycle = 0; Cycle &lt; 8; ++Cycle)
+    {
+        {
+<span style = "background-color:#dfd">            FComponentReregisterContext Context(Fixture.Component);
+        }
+        TestTrue(TEXT("Replacement refreshes only once"), GetMID(*this, Fixture.Component, 0) == Replaced);
+        TestTrue(TEXT("Other slot is preserved"), GetMID(*this, Fixture.Component, 1) == Unchanged);
+        CheckParameters(*this, Unchanged);</span>
+    }
+<span style = "background-color:#dfd">    return true;
+}</span>
+
+#if WITH_EDITOR
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FHorizonEditorMaterialRegistrationTest,
+    "Plugin.HorizonFramework.Materials.EditorInstanceReregistration",
+    EAutomationTestFlags::ProductFilter | EAutomationTestFlags::EditorContext)
+
+bool FHorizonEditorMaterialRegistrationTest::RunTest(const FString&amp; Parameters)
+{
+    using namespace HorizonFramework::MaterialTest;
+    FFixture Fixture;
+    if (!Fixture.Create(*this, EWorldType::Editor))
+    {
+        return false;
+    }
+    UMaterialInstanceDynamic* Initial = GetMID(*this, Fixture.Component, 0);
+    if (!Initial)
+    {
+        return false;
+    }
+    SetParameters(Initial);
+    // Exercise the editor construction-script entrypoint with a retained instance component.
+    // Component destruction and cache replay are covered separately below.
+    Fixture.Actor-&gt;RerunConstructionScripts();
+    UHorizonStaticMeshComponent* Reconstructed = Fixture.Actor-&gt;FindComponentByClass&lt;UHorizonStaticMeshComponent&gt;();
+    if (!TestNotNull(TEXT("Component survives editor reconstruction"), Reconstructed))
+    {
+        return false;
+    }
+    TestTrue(TEXT("Reconstructed component is registered"), Reconstructed-&gt;IsRegistered());
+    UMaterialInstanceDynamic* Retained = GetMID(*this, Reconstructed, 0);
+    if (!Retained)
+    {
+        return false;
+    }
+    CheckParameters(*this, Retained);
+    for (int32 Cycle = 0; Cycle &lt; 8; ++Cycle)
+    {
+        {
+            FComponentReregisterContext Context(Reconstructed);
+        }
+        TestTrue(TEXT("Editor reregistration retains MID"), GetMID(*this, Reconstructed, 0) == Retained);
+        CheckParameters(*this, Retained);
+    }
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FHorizonEditorMaterialCacheTest,
+    "Plugin.HorizonFramework.Materials.EditorInstanceCacheReconstructionSmoke",
+    EAutomationTestFlags::ProductFilter | EAutomationTestFlags::EditorContext)
+
+bool FHorizonEditorMaterialCacheTest::RunTest(const FString&amp; Parameters)
+{
+    using namespace HorizonFramework::MaterialTest;
+    FFixture Fixture;
+    if (!Fixture.Create(*this, EWorldType::Editor))
+    {
+        return false;
+    }
+    UHorizonStaticMeshComponent* OriginalComponent = Fixture.Component;
+    UMaterialInstanceDynamic* OriginalMID = GetMID(*this, OriginalComponent, 0);
+    UMaterialInstanceDynamic* CallerMID = UMaterialInstanceDynamic::Create(Fixture.Source, Fixture.Actor);
+    if (!OriginalMID || !TestNotNull(TEXT("Create reconstruction caller MID"), CallerMID))
+    {
+        return false;
+    }
+    SetParameters(OriginalMID);
+    SetParameters(CallerMID);
+    OriginalComponent-&gt;SetMaterial(1, CallerMID);
+    {
+        FComponentReregisterContext Context(OriginalComponent);
+    }
+
+    // Replay the engine's SCS component instance cache without a Blueprint asset or private metadata injection.
+    Fixture.Actor-&gt;RemoveInstanceComponent(OriginalComponent);
+    OriginalComponent-&gt;CreationMethod = EComponentCreationMethod::SimpleConstructionScript;
+    FComponentInstanceDataCache Cache(Fixture.Actor);
+    if (!TestTrue(TEXT("Cache captures construction component data"), Cache.HasInstanceData()))
+    {
+        return false;
+    }
+    UStaticMesh* Mesh = OriginalComponent-&gt;GetStaticMesh();
+    Fixture.Actor-&gt;SetRootComponent(nullptr);
+    OriginalComponent-&gt;DestroyComponent();
+    TestFalse(TEXT("Destroyed component is unregistered"), OriginalComponent-&gt;IsRegistered());
+
+    UHorizonStaticMeshComponent* Reconstructed = NewObject&lt;UHorizonStaticMeshComponent&gt;(Fixture.Actor);
+    Fixture.Actor-&gt;AddOwnedComponent(Reconstructed);
+    Reconstructed-&gt;CreationMethod = EComponentCreationMethod::SimpleConstructionScript;
+    Fixture.Actor-&gt;SetRootComponent(Reconstructed);
+    Reconstructed-&gt;SetStaticMesh(Mesh);
+    Reconstructed-&gt;SetMaterial(0, Fixture.Source);
+    Reconstructed-&gt;SetMaterial(1, Fixture.Source);
+    Reconstructed-&gt;RegisterComponent();
+    UMaterialInstanceDynamic* BeforeReplay = GetMID(*this, Reconstructed, 0);
+    if (!BeforeReplay)
+    {
+        return false;
+    }
+    BeforeReplay-&gt;SetScalarParameterValue(ScalarName, 0.0f);
+    BeforeReplay-&gt;SetVectorParameterValue(VectorName, FLinearColor::Black);
+
+    // NonConstructionScript applies saved properties and invokes PostApplyToComponent/reregistration.
+    // This is cache reconstruction coverage, not a full Blueprint construction-script execution test.
+    Cache.ApplyToActor(Fixture.Actor, ECacheApplyPhase::NonConstructionScript);
+    TestTrue(TEXT("A fresh component replaces the destroyed component"), Reconstructed != OriginalComponent);
+    TestTrue(TEXT("Reconstructed component is registered"), Reconstructed-&gt;IsRegistered());
+    UMaterialInstanceDynamic* Restored = GetMID(*this, Reconstructed, 0);
+    if (!Restored)
+    {
+        return false;
+    }
+    TestTrue(TEXT("Component-owned MID is copied during reconstruction"), Restored != OriginalMID);
+    TestTrue(TEXT("Cache replaces the fresh default MID"), Restored != BeforeReplay);
+    TestTrue(TEXT("Restored MID uses the original source"), Restored-&gt;Parent == Fixture.Source);
+    CheckParameters(*this, Restored);
+
+    for (int32 Cycle = 0; Cycle &lt; 8; ++Cycle)
+    {
+        {
+            FComponentReregisterContext Context(Reconstructed);
+        }
+        TestTrue(TEXT("Restored MID identity remains stable"), GetMID(*this, Reconstructed, 0) == Restored);
+        TestTrue(TEXT("Actor-owned caller MID survives reconstruction"),
+            GetMID(*this, Reconstructed, 1) == CallerMID);
+        CheckParameters(*this, Restored);
+        CheckParameters(*this, CallerMID);
+    }
+    return true;
+}
+#endif
+
+#endif</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

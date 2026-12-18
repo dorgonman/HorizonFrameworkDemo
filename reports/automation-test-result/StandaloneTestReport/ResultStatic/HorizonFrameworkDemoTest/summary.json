@@ -4,11 +4,11 @@
   "stats": [
     [
       "Total tests",
-      "43"
+      "31"
     ],
     [
       "Passed",
-      "43"
+      "31"
     ],
     [
       "Warnings",
@@ -24,7 +24,7 @@
     ],
     [
       "Duration (s)",
-      "1.348"
+      "1.004"
     ],
     [
       "Build matrix",
@@ -32,11 +32,11 @@
     ],
     [
       "Selected build root",
-      "E:\\EpicGames\\Installed\\UE_5.9/HorizonFrameworkDemo/Intermediate/BuildArtifacts/BuildPackage/Win64/main/5.9.0.311/Development/Standalone"
+      "E:\\EpicGames\\Installed\\UE_5.9/HorizonFrameworkDemo/Intermediate/BuildArtifacts/BuildPackage/Win64/main/5.9.1.331/Development/Standalone"
     ],
     [
       "Adapter target",
-      "E:\\EpicGames\\Installed\\UE_5.9\\HorizonFrameworkDemo\\Intermediate\\BuildArtifacts\\BuildPackage\\Win64\\main\\5.9.0.311\\Development\\Standalone"
+      "E:\\EpicGames\\Installed\\UE_5.9\\HorizonFrameworkDemo\\Intermediate\\BuildArtifacts\\BuildPackage\\Win64\\main\\5.9.1.331\\Development\\Standalone"
     ],
     [
       "Host machine",

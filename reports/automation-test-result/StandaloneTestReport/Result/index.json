@@ -4,8 +4,8 @@
 			"deviceName": "redacted-device",
 			"instance": "redacted-instance",
 			"instanceName": "redacted-instance",
-			"platform": "WindowsEditor",
-			"oSVersion": "WindowsEditor (redacted)",
+			"platform": "Windows",
+			"oSVersion": "Windows (redacted)",
 			"model": "redacted-model",
 			"gPU": "redacted-gpu",
 			"cPUModel": "redacted-cpu",
@@ -15,41 +15,26 @@
 			"appInstanceLog": ""
 		}
 	],
-	"reportCreatedOn": "2026.11.23-18.50.42",
-	"succeeded": 43,
+	"reportCreatedOn": "2026.12.17-13.04.02",
+	"succeeded": 31,
 	"succeededWithWarnings": 0,
 	"failed": 0,
 	"notRun": 0,
 	"inProcess": 0,
-	"totalDuration": 1.3483624458312988,
+	"totalDuration": 1.0043188333511353,
 	"comparisonExported": false,
 	"comparisonExportDirectory": "[redacted-path]",
 	"tests": [
-		{
-			"testDisplayName": "ImportAndReimport",
-			"fullTestPath": "Plugin.HorizonFramework.Editor.StringTableFactory.ImportAndReimport",
-			"tags": [],
-			"state": "Success",
-			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
-			],
-			"duration": 0.01752379909157753,
-			"dateTime": "2026.11.23-18.50.40",
-			"entries": [],
-			"warnings": 0,
-			"errors": 0,
-			"artifacts": []
-		},
 		{
 			"testDisplayName": "IdempotentRegistration",
 			"fullTestPath": "Plugin.HorizonFramework.GameInstance.Delegates.IdempotentRegistration",
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.010167799890041351,
-			"dateTime": "2026.11.23-18.50.40",
+			"duration": 0.02985379844903946,
+			"dateTime": "2026.12.17-13.04.01",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -61,10 +46,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.009178899228572845,
-			"dateTime": "2026.11.23-18.50.40",
+			"duration": 0.02564290165901184,
+			"dateTime": "2026.12.17-13.04.01",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -76,10 +61,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.006579600274562836,
-			"dateTime": "2026.11.23-18.50.40",
+			"duration": 0.010028600692749023,
+			"dateTime": "2026.12.17-13.04.01",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -91,10 +76,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.005190499126911163,
-			"dateTime": "2026.11.23-18.50.40",
+			"duration": 0.009507600218057632,
+			"dateTime": "2026.12.17-13.04.01",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -106,40 +91,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.07735230028629303,
-			"dateTime": "2026.11.23-18.50.40",
-			"entries": [],
-			"warnings": 0,
-			"errors": 0,
-			"artifacts": []
-		},
-		{
-			"testDisplayName": "EditorInstanceCacheReconstructionSmoke",
-			"fullTestPath": "Plugin.HorizonFramework.Materials.EditorInstanceCacheReconstructionSmoke",
-			"tags": [],
-			"state": "Success",
-			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
-			],
-			"duration": 0.02628139778971672,
-			"dateTime": "2026.11.23-18.50.41",
-			"entries": [],
-			"warnings": 0,
-			"errors": 0,
-			"artifacts": []
-		},
-		{
-			"testDisplayName": "EditorInstanceReregistration",
-			"fullTestPath": "Plugin.HorizonFramework.Materials.EditorInstanceReregistration",
-			"tags": [],
-			"state": "Success",
-			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
-			],
-			"duration": 0.02351360023021698,
-			"dateTime": "2026.11.23-18.50.41",
+			"duration": 0.042180102318525314,
+			"dateTime": "2026.12.17-13.04.01",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -151,10 +106,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.029111802577972412,
-			"dateTime": "2026.11.23-18.50.41",
+			"duration": 0.030110999941825867,
+			"dateTime": "2026.12.17-13.04.01",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -166,10 +121,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.04735169932246208,
-			"dateTime": "2026.11.23-18.50.41",
+			"duration": 0.02225320041179657,
+			"dateTime": "2026.12.17-13.04.01",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -181,10 +136,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.05910959839820862,
-			"dateTime": "2026.11.23-18.50.41",
+			"duration": 0.1512570083141327,
+			"dateTime": "2026.12.17-13.04.01",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -196,10 +151,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.028465498238801956,
-			"dateTime": "2026.11.23-18.50.41",
+			"duration": 0.031143099069595337,
+			"dateTime": "2026.12.17-13.04.01",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -211,10 +166,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.02890240028500557,
-			"dateTime": "2026.11.23-18.50.41",
+			"duration": 0.039962101727724075,
+			"dateTime": "2026.12.17-13.04.01",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -226,10 +181,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.03179129958152771,
-			"dateTime": "2026.11.23-18.50.41",
+			"duration": 0.020624499768018723,
+			"dateTime": "2026.12.17-13.04.01",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -241,10 +196,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.030427899211645126,
-			"dateTime": "2026.11.23-18.50.41",
+			"duration": 0.023935899138450623,
+			"dateTime": "2026.12.17-13.04.01",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -256,10 +211,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.03369529917836189,
-			"dateTime": "2026.11.23-18.50.41",
+			"duration": 0.03390190005302429,
+			"dateTime": "2026.12.17-13.04.01",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -271,10 +226,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.035764001309871674,
-			"dateTime": "2026.11.23-18.50.41",
+			"duration": 0.05835780128836632,
+			"dateTime": "2026.12.17-13.04.02",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -286,10 +241,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.035087499767541885,
-			"dateTime": "2026.11.23-18.50.41",
+			"duration": 0.03326509892940521,
+			"dateTime": "2026.12.17-13.04.02",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -301,10 +256,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.03597959876060486,
-			"dateTime": "2026.11.23-18.50.41",
+			"duration": 0.01921899989247322,
+			"dateTime": "2026.12.17-13.04.02",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -316,10 +271,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.03795040026307106,
-			"dateTime": "2026.11.23-18.50.41",
+			"duration": 0.048752300441265106,
+			"dateTime": "2026.12.17-13.04.02",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -331,10 +286,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.03366450220346451,
-			"dateTime": "2026.11.23-18.50.41",
+			"duration": 0.018171999603509903,
+			"dateTime": "2026.12.17-13.04.02",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -346,10 +301,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.03542980179190636,
-			"dateTime": "2026.11.23-18.50.41",
+			"duration": 0.02331460267305374,
+			"dateTime": "2026.12.17-13.04.02",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -361,10 +316,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.02937699854373932,
-			"dateTime": "2026.11.23-18.50.41",
+			"duration": 0.028172802180051804,
+			"dateTime": "2026.12.17-13.04.02",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -376,10 +331,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.03407420217990875,
-			"dateTime": "2026.11.23-18.50.41",
+			"duration": 0.02523130178451538,
+			"dateTime": "2026.12.17-13.04.02",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -391,10 +346,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.035697001963853836,
-			"dateTime": "2026.11.23-18.50.41",
+			"duration": 0.019443299621343613,
+			"dateTime": "2026.12.17-13.04.02",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -406,10 +361,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.035457298159599304,
-			"dateTime": "2026.11.23-18.50.41",
+			"duration": 0.02139969915151596,
+			"dateTime": "2026.12.17-13.04.02",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -421,10 +376,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.03503600135445595,
-			"dateTime": "2026.11.23-18.50.42",
+			"duration": 0.04399760067462921,
+			"dateTime": "2026.12.17-13.04.02",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -436,10 +391,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.03472369909286499,
-			"dateTime": "2026.11.23-18.50.42",
+			"duration": 0.042257700115442276,
+			"dateTime": "2026.12.17-13.04.02",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -451,10 +406,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.03407450020313263,
-			"dateTime": "2026.11.23-18.50.42",
+			"duration": 0.022880498319864273,
+			"dateTime": "2026.12.17-13.04.02",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -466,10 +421,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.03248840197920799,
-			"dateTime": "2026.11.23-18.50.42",
+			"duration": 0.022741999477148056,
+			"dateTime": "2026.12.17-13.04.02",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -481,10 +436,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.041222598403692245,
-			"dateTime": "2026.11.23-18.50.42",
+			"duration": 0.03229819983243942,
+			"dateTime": "2026.12.17-13.04.02",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -496,10 +451,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.028717700392007828,
-			"dateTime": "2026.11.23-18.50.42",
+			"duration": 0.029582101851701736,
+			"dateTime": "2026.12.17-13.04.02",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -511,10 +466,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.035723499953746796,
-			"dateTime": "2026.11.23-18.50.42",
+			"duration": 0.022033799439668655,
+			"dateTime": "2026.12.17-13.04.02",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -526,157 +481,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
+				"036DDBDF4F737427D82C29A642ADDE25"
 			],
-			"duration": 0.02721409872174263,
-			"dateTime": "2026.11.23-18.50.42",
-			"entries": [],
-			"warnings": 0,
-			"errors": 0,
-			"artifacts": []
-		},
-		{
-			"testDisplayName": "NegativeIndex",
-			"fullTestPath": "Plugin.HorizonFramework.Tutorial.Bounds.NegativeIndex",
-			"tags": [],
-			"state": "Success",
-			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
-			],
-			"duration": 0.028757598251104355,
-			"dateTime": "2026.11.23-18.50.42",
-			"entries": [],
-			"warnings": 0,
-			"errors": 0,
-			"artifacts": []
-		},
-		{
-			"testDisplayName": "NumAndEmpty",
-			"fullTestPath": "Plugin.HorizonFramework.Tutorial.Bounds.NumAndEmpty",
-			"tags": [],
-			"state": "Success",
-			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
-			],
-			"duration": 0.02261659875512123,
-			"dateTime": "2026.11.23-18.50.42",
-			"entries": [],
-			"warnings": 0,
-			"errors": 0,
-			"artifacts": []
-		},
-		{
-			"testDisplayName": "SaveContract",
-			"fullTestPath": "Plugin.HorizonFramework.Tutorial.FirstRun.SaveContract",
-			"tags": [],
-			"state": "Success",
-			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
-			],
-			"duration": 0.061473000794649124,
-			"dateTime": "2026.11.23-18.50.42",
-			"entries": [],
-			"warnings": 0,
-			"errors": 0,
-			"artifacts": []
-		},
-		{
-			"testDisplayName": "NextOnExit",
-			"fullTestPath": "Plugin.HorizonFramework.Tutorial.Sequence.NextOnExit",
-			"tags": [],
-			"state": "Success",
-			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
-			],
-			"duration": 0.02986619994044304,
-			"dateTime": "2026.11.23-18.50.42",
-			"entries": [],
-			"warnings": 0,
-			"errors": 0,
-			"artifacts": []
-		},
-		{
-			"testDisplayName": "MissingDependencies",
-			"fullTestPath": "Plugin.HorizonFramework.Tutorial.Start.MissingDependencies",
-			"tags": [],
-			"state": "Success",
-			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
-			],
-			"duration": 0.01957239955663681,
-			"dateTime": "2026.11.23-18.50.42",
-			"entries": [],
-			"warnings": 0,
-			"errors": 0,
-			"artifacts": []
-		},
-		{
-			"testDisplayName": "PendingAndCommittedBusy",
-			"fullTestPath": "Plugin.HorizonFramework.Tutorial.Start.PendingAndCommittedBusy",
-			"tags": [],
-			"state": "Success",
-			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
-			],
-			"duration": 0.02767309918999672,
-			"dateTime": "2026.11.23-18.50.42",
-			"entries": [],
-			"warnings": 0,
-			"errors": 0,
-			"artifacts": []
-		},
-		{
-			"testDisplayName": "ReentrantRequest",
-			"fullTestPath": "Plugin.HorizonFramework.Tutorial.Start.ReentrantRequest",
-			"tags": [],
-			"state": "Success",
-			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
-			],
-			"duration": 0.028348200023174286,
-			"dateTime": "2026.11.23-18.50.42",
-			"entries": [],
-			"warnings": 0,
-			"errors": 0,
-			"artifacts": []
-		},
-		{
-			"testDisplayName": "SceneCreationFailure",
-			"fullTestPath": "Plugin.HorizonFramework.Tutorial.Start.SceneCreationFailure",
-			"tags": [],
-			"state": "Success",
-			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
-			],
-			"duration": 0.02153649926185608,
-			"dateTime": "2026.11.23-18.50.42",
-			"entries": [
-				{
-					"event": {
-						"type": "Info",
-						"message": "Expected failed-spawn ensure count: 1",
-						"context": "",
-						"artifact": "00000000000000000000000000000000"
-					},
-					"filename": "",
-					"lineNumber": -1,
-					"timestamp": "2026.11.23-18.50.42"
-				}
-			],
-			"warnings": 0,
-			"errors": 0,
-			"artifacts": []
-		},
-		{
-			"testDisplayName": "ValidIdle",
-			"fullTestPath": "Plugin.HorizonFramework.Tutorial.Start.ValidIdle",
-			"tags": [],
-			"state": "Success",
-			"deviceInstance": [
-				"BA4AD2864D3949B128A7EEBC2CB13236"
-			],
-			"duration": 0.02619379758834839,
-			"dateTime": "2026.11.23-18.50.42",
+			"duration": 0.022797301411628723,
+			"dateTime": "2026.12.17-13.04.02",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,

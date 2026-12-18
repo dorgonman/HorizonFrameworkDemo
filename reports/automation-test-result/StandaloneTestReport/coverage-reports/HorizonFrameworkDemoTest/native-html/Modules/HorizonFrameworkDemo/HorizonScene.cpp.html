@@ -1,0 +1,233 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonScene.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+// Created by dorgon, All Rights Reserved. 
+// Date of intended publication: 2018/02/21
+// email: dorgonman@hotmail.com
+// blog: dorgon.horizon-studio.net
+
+#include "Actor/Scene/HorizonScene.h"
+#include "HorizonFrameworkPrivate.h"
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonScene)
+
+AHorizonScene::AHorizonScene()
+<span style = "background-color:#dfd">{
+	WidgetComponent = CreateDefaultSubobject&lt;UWidgetComponent&gt;(TEXT("WidgetComponent"));
+	WidgetComponent-&gt;SetupAttachment(RootComponent);</span>
+	//WidgetComponent-&gt;SetDrawAtDesiredSize(true);
+<span style = "background-color:#dfd">	WidgetComponent-&gt;SetRelativeScale3D(FVector(0.2f, 0.2f, 0.2f));
+	WidgetComponent-&gt;SetDrawSize(FVector2D(1920, 1080));</span>
+
+	//static ConstructorHelpers::FObjectFinder&lt;UMaterial&gt; FoundMaterial(TEXT("Material'/HorizonFrameworkPlugin/Materials/Widget3DPassThrough.Widget3DPassThrough'"));
+	//if (FoundMaterial.Succeeded())
+	//{
+	//	WidgetComponent-&gt;SetMaterial(0, FoundMaterial.Object);
+	//}
+
+
+<span style = "background-color:#dfd">}</span>
+
+
+void AHorizonScene::InitWidget()
+<span style = "background-color:#dfd">{
+	DECLARE_HORIZONFRAMEWORK_QUICK_SCOPE_CYCLE_COUNTER(AHorizonScene, InitWidget)
+	bool bVRReady = UHorizonFrameworkFunctionLibrary::IsVRModeReady();</span>
+	//UHeadMountedDisplayFunctionLibrary::IsHeadMountedDisplayEnabled()
+<span style = "background-color:#dfd">	if (bVRReady)</span>
+	{
+<span style = "background-color:#fdd">		Widget = WidgetComponent-&gt;GetUserWidgetObject();
+		if (WidgetClass &amp;&amp; nullptr == Widget &amp;&amp; GetWorld())</span>
+		{
+<span style = "background-color:#fdd">			Widget = CreateWidget&lt;UUserWidget&gt;(GetWorld(), WidgetClass);
+			WidgetComponent-&gt;SetWidget(Widget);</span>
+		}
+
+<span style = "background-color:#fdd">		WidgetComponent-&gt;SetHiddenInGame(false);</span>
+
+<span style = "background-color:#fdd">	}</span>
+	else
+	{
+<span style = "background-color:#dfd">		Super::InitWidget();
+		WidgetComponent-&gt;SetHiddenInGame(true);</span>
+	}
+
+<span style = "background-color:#dfd">}</span>
+
+void AHorizonScene::TickWidgetComponent()
+<span style = "background-color:#fdd">{
+	DECLARE_HORIZONFRAMEWORK_QUICK_SCOPE_CYCLE_COUNTER(AHorizonScene, TickWidgetComponent)</span>
+	FRotator deviceRotator;
+	FVector devicePosition;
+<span style = "background-color:#fdd">	UHeadMountedDisplayFunctionLibrary::GetOrientationAndPosition(deviceRotator, devicePosition);</span>
+
+
+	FVector cameraLocation = FVector::ZeroVector;
+<span style = "background-color:#fdd">	FRotator cameraRotation = FRotator::ZeroRotator;
+	UGameInstance* pGI = GetGameInstance();
+	if (pGI)</span>
+	{
+<span style = "background-color:#fdd">		auto pPlayerController = pGI-&gt;GetFirstLocalPlayerController(GetWorld());
+		if (pPlayerController)</span>
+		{
+<span style = "background-color:#fdd">			APawn* pawn = pPlayerController-&gt;GetPawn();</span>
+			if (pawn)
+<span style = "background-color:#fdd">			{
+				TInlineComponentArray&lt;UCameraComponent*, 1&gt; Cameras;
+				pawn-&gt;GetComponents&lt;UCameraComponent&gt;(Cameras);</span>
+				if (LockWidgetComponentToHmdCameraIndex &lt; Cameras.Num() 
+<span style = "background-color:#fdd">					&amp;&amp; LockWidgetComponentToHmdCameraIndex &gt;= 0)</span>
+				{
+<span style = "background-color:#fdd">					cameraLocation = Cameras[LockWidgetComponentToHmdCameraIndex]-&gt;GetComponentLocation();
+					cameraRotation = Cameras[LockWidgetComponentToHmdCameraIndex]-&gt;GetComponentRotation();
+				}</span>
+				else
+				{
+<span style = "background-color:#fdd">					cameraLocation = pawn-&gt;GetActorLocation();
+					cameraRotation = pawn-&gt;GetActorRotation();</span>
+
+<span style = "background-color:#fdd">					ensureMsgf(false,</span>
+						TEXT("AHorizonScene::TickWidgetComponent, can't find CameraComponent in Pawn(%s), LockWidgetComponentToHmdCameraIndex: %d"),
+						*pawn-&gt;GetName(),
+						LockWidgetComponentToHmdCameraIndex);
+				}
+<span style = "background-color:#fdd">			}</span>
+		}
+	}
+
+	//UE_HORIZONFRAMEWORK_LOG("cameraRotation: %f, %f, %f", cameraRotation.Roll, cameraRotation.Pitch, cameraRotation.Yaw);
+<span style = "background-color:#fdd">	if (WidgetComponent)</span>
+	{
+
+		auto TraceStart = devicePosition;
+
+<span style = "background-color:#fdd">		auto TraceEnd = TraceStart + ((cameraRotation).Vector() * 100);
+		auto dir = TraceEnd - TraceStart;
+		dir.Normalize();</span>
+		auto lockWidgetComponentToHmdDistance = LockWidgetComponentToHmdDistance;
+<span style = "background-color:#fdd">		auto widgetComponentDist = dir * lockWidgetComponentToHmdDistance;</span>
+
+<span style = "background-color:#fdd">		if (FMath::Abs(widgetComponentDist.X) &lt; LockWidgetComponentToHmdLocationDistanceClamp.X)</span>
+		{
+<span style = "background-color:#fdd">			if (widgetComponentDist.X &lt; 0)</span>
+			{
+
+<span style = "background-color:#fdd">				widgetComponentDist.X = -LockWidgetComponentToHmdLocationDistanceClamp.X;
+			}</span>
+			else
+			{
+				widgetComponentDist.X = LockWidgetComponentToHmdLocationDistanceClamp.X;
+			}
+		}
+
+<span style = "background-color:#fdd">		if (FMath::Abs(widgetComponentDist.Y) &lt; LockWidgetComponentToHmdLocationDistanceClamp.Y)</span>
+		{
+<span style = "background-color:#fdd">			if (widgetComponentDist.Y &lt; 0)</span>
+			{
+
+<span style = "background-color:#fdd">				widgetComponentDist.Y = -LockWidgetComponentToHmdLocationDistanceClamp.Y;</span>
+			}
+			else
+			{
+				widgetComponentDist.Y = LockWidgetComponentToHmdLocationDistanceClamp.Y;
+			}
+		}
+
+<span style = "background-color:#fdd">		if (FMath::Abs(widgetComponentDist.Z) &lt; LockWidgetComponentToHmdLocationDistanceClamp.Z)</span>
+		{
+<span style = "background-color:#fdd">			if (widgetComponentDist.Z &lt; 0)</span>
+			{
+
+<span style = "background-color:#fdd">				widgetComponentDist.Z = -LockWidgetComponentToHmdLocationDistanceClamp.Z;</span>
+			}
+			else
+			{
+				widgetComponentDist.Z = LockWidgetComponentToHmdLocationDistanceClamp.Z;
+			}
+		}
+<span style = "background-color:#fdd">		widgetComponentDist = widgetComponentDist - (dir * FVector(zOrder));
+		auto result = cameraLocation + devicePosition + widgetComponentDist + FVector(0.0f, 0.0f, LockWidgetComponentToHmdLocationHeight);</span>
+	
+<span style = "background-color:#fdd">		WidgetComponent-&gt;SetWorldLocation(result);</span>
+	}
+<span style = "background-color:#fdd">}</span>
+
+void AHorizonScene::Tick(float InDeltaTime)
+<span style = "background-color:#dfd">{
+	DECLARE_HORIZONFRAMEWORK_QUICK_SCOPE_CYCLE_COUNTER(AHorizonScene, Tick)
+	Super::Tick(InDeltaTime);</span>
+
+
+<span style = "background-color:#dfd">	bool bIsVRReady = UHorizonFrameworkFunctionLibrary::IsVRModeReady();
+	if (bIsVRReady)</span>
+	{
+<span style = "background-color:#fdd">		if (bLockWidgetComponentToHmd)</span>
+		{
+
+<span style = "background-color:#fdd">			TickWidgetComponent();</span>
+
+		}
+
+<span style = "background-color:#fdd">		if (bRotationWidgetComponentToPlayer)</span>
+		{
+<span style = "background-color:#fdd">			UHorizonFrameworkFunctionLibrary::SetComponentRotationToPlayer(</span>
+				GetGameInstance()-&gt;GetFirstLocalPlayerController(GetWorld()),
+				WidgetComponent);
+		}
+	}
+<span style = "background-color:#dfd">}</span>
+
+
+void AHorizonScene::RegisterAllComponents()
+<span style = "background-color:#dfd">{</span>
+	// Remove WidgetClass if not in VR Mode
+<span style = "background-color:#dfd">	auto pWorld = GetWorld();
+	if (pWorld &amp;&amp;</span>
+		(pWorld-&gt;WorldType == EWorldType::Game ||
+		 pWorld-&gt;WorldType == EWorldType::PIE))
+	{
+<span style = "background-color:#dfd">		bool bVRReady = UHorizonFrameworkFunctionLibrary::IsVRModeReady();
+		if (!bVRReady)</span>
+		{
+<span style = "background-color:#dfd">			WidgetComponent-&gt;SetWidgetClass(nullptr);</span>
+		}
+	}
+<span style = "background-color:#dfd">	Super::RegisterAllComponents();
+}</span>
+
+#if WITH_EDITOR
+
+void AHorizonScene::PostEditChangeProperty(FPropertyChangedEvent&amp; InPropertyChangedEvent) {
+	Super::PostEditChangeProperty(InPropertyChangedEvent);
+	FName propertyName = (InPropertyChangedEvent.Property != nullptr) ? InPropertyChangedEvent.Property-&gt;GetFName() : NAME_None;
+
+
+	if ((propertyName == GET_MEMBER_NAME_CHECKED(AHorizonSceneBase, WidgetClass)))
+	{
+		WidgetComponent-&gt;SetWidgetClass(WidgetClass);
+	}
+}
+#endif //#if WITH_EDITOR</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

@@ -1,0 +1,244 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonFrameworkFunctionLibrary.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+// Created by dorgon, All Rights Reserved. 
+// Date of intended publication: 2018/02/21
+// email: dorgonman@hotmail.com
+// blog: dorgon.horizon-studio.net
+
+#include "HorizonFrameworkFunctionLibrary.h"
+#include "HorizonFrameworkPrivate.h"
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonFrameworkFunctionLibrary)
+
+
+UWidgetAnimation* UHorizonFrameworkFunctionLibrary::GetUserWidgetAnimation(UUserWidget* pUserWidget,
+	const FName&amp; animeName)
+<span style = "background-color:#dfd">{</span>
+	UWidgetBlueprintGeneratedClass* pBGClass = nullptr;
+<span style = "background-color:#dfd">	if (pUserWidget)</span>
+	{
+<span style = "background-color:#dfd">		pBGClass = Cast&lt;UWidgetBlueprintGeneratedClass&gt;(pUserWidget-&gt;GetClass());</span>
+	}
+<span style = "background-color:#dfd">	return GetUserWidgetAnimation(pBGClass, animeName);
+}</span>
+
+UWidgetAnimation* UHorizonFrameworkFunctionLibrary::GetUserWidgetAnimation(
+	UWidgetBlueprintGeneratedClass* pBGClass,
+	const FName&amp; animeName)
+<span style = "background-color:#fdd">{
+	if (pBGClass) {
+		for (UWidgetAnimation* Animation : pBGClass-&gt;Animations)</span>
+		{
+<span style = "background-color:#fdd">			if (Animation-&gt;MovieScene)</span>
+			{
+<span style = "background-color:#fdd">				if (animeName.IsEqual(Animation-&gt;MovieScene-&gt;GetFName())) {
+					return Animation;</span>
+				}
+			}
+		}
+	}
+<span style = "background-color:#fdd">	return nullptr;</span>
+
+<span style = "background-color:#fdd">}</span>
+
+
+bool UHorizonFrameworkFunctionLibrary::IsVRModeReady()
+<span style = "background-color:#dfd">{</span>
+
+	bool bIsGoogleVRContext = false;
+<span style = "background-color:#dfd">	if (GEngine-&gt;XRSystem.IsValid())</span>
+	{
+#if PLATFORM_ANDROID
+		bIsGoogleVRContext = true;
+#else
+<span style = "background-color:#fdd">		auto HMDDeviceName = UHeadMountedDisplayFunctionLibrary::GetHMDDeviceName();
+		if ("FGoogleVRHMD" == HMDDeviceName)</span>
+		{
+			bIsGoogleVRContext = true;
+		}
+#endif
+	}
+	
+
+<span style = "background-color:#dfd">	return GEngine-&gt;XRSystem.IsValid() &amp;&amp;</span>
+		GEngine-&gt;XRSystem-&gt;GetHMDDevice() &amp;&amp; GEngine-&gt;XRSystem-&gt;GetHMDDevice()-&gt;IsHMDEnabled() &amp;&amp;
+		GEngine-&gt;StereoRenderingDevice.IsValid() &amp;&amp;
+		GEngine-&gt;StereoRenderingDevice-&gt;IsStereoEnabled() &amp;&amp; !bIsGoogleVRContext;
+	
+<span style = "background-color:#dfd">}</span>
+
+
+
+void UHorizonFrameworkFunctionLibrary::MessageWarning(const FText&amp; InMsg, const FText&amp; InNotifyMsg)
+<span style = "background-color:#fdd">{
+	static FMessageLog HorizonPluginLog(GHorizonFrameworkName::HorizonFramework);
+	if (!InMsg.IsEmpty())</span>
+	{
+<span style = "background-color:#fdd">		HorizonPluginLog.Info(InMsg);</span>
+	}
+<span style = "background-color:#fdd">	if (!InNotifyMsg.IsEmpty())</span>
+	{
+<span style = "background-color:#fdd">		HorizonPluginLog.Warning(InNotifyMsg);</span>
+	}
+
+<span style = "background-color:#fdd">}</span>
+
+
+
+void UHorizonFrameworkFunctionLibrary::SetComponentRotationToPlayer(
+	APlayerController* PlayerController,
+	USceneComponent* SceneComponent, const FRotator&amp; Offset)
+<span style = "background-color:#fdd">{</span>
+	bool bHasViewPoint = false;
+<span style = "background-color:#fdd">	if (SceneComponent)</span>
+	{
+		FVector out_Location;
+		FRotator out_Rotation;
+
+
+<span style = "background-color:#fdd">		if (PlayerController)</span>
+		{
+<span style = "background-color:#fdd">			PlayerController-&gt;GetPlayerViewPoint(out_Location, out_Rotation);</span>
+			bHasViewPoint = true;
+		}
+		else
+		{
+			// for EditorPreview
+#if WITH_EDITOR
+			auto allViewportClients = GEditor-&gt;GetAllViewportClients();
+			for(auto&amp; client : allViewportClients)
+			{ 
+				if(client-&gt;GetWorld()-&gt;WorldType == EWorldType::EditorPreview)
+				{ 
+					out_Location = client-&gt;GetViewLocation();
+					bHasViewPoint = true;
+				}
+			}
+#endif
+		}
+
+
+		if(bHasViewPoint)
+		{ 
+<span style = "background-color:#fdd">			auto lookAtRotation = UKismetMathLibrary::FindLookAtRotation(SceneComponent-&gt;GetComponentLocation(), out_Location);
+			FRotator result = SceneComponent-&gt;GetComponentRotation();</span>
+			result.Yaw = lookAtRotation.Yaw;
+
+<span style = "background-color:#fdd">			result += Offset;
+			SceneComponent-&gt;SetWorldRotation(result);</span>
+		}
+	}
+<span style = "background-color:#fdd">}</span>
+
+
+FName UHorizonFrameworkFunctionLibrary::Conv_MapDataToLongPackageName(const FHorizonMapData&amp; InMapData)
+<span style = "background-color:#fdd">{
+	return *InMapData.Map.GetLongPackageName();
+}</span>
+
+FString UHorizonFrameworkFunctionLibrary::Conv_MapDataToLongPackage(const FHorizonMapData&amp; InMapData)
+<span style = "background-color:#fdd">{
+	return InMapData.Map.GetLongPackageName();
+}</span>
+
+
+
+void UHorizonFrameworkFunctionLibrary::SeamlessTravelToMap(UObject* WorldContextObject, const FHorizonMapData&amp; InMapData, bool bAbsolute /*= false*/)
+<span style = "background-color:#fdd">{
+	UHorizonFrameworkFunctionLibrary::SeamlessTravel(WorldContextObject, Conv_MapDataToLongPackage(InMapData), bAbsolute);
+}</span>
+
+void UHorizonFrameworkFunctionLibrary::SeamlessTravel(UObject* WorldContextObject, const FString&amp; SeamlessTravelURL, bool bAbsolute)
+<span style = "background-color:#fdd">{
+	auto pWorld = GEngine-&gt;GetWorldFromContextObject(WorldContextObject, EGetWorldErrorMode::LogAndReturnNull);
+	if (pWorld)</span>
+	{
+<span style = "background-color:#fdd">		pWorld-&gt;SeamlessTravel(SeamlessTravelURL, bAbsolute);</span>
+	}
+<span style = "background-color:#fdd">}</span>
+
+
+
+void UHorizonFrameworkFunctionLibrary::ClientTravel(UObject* WorldContextObject, APlayerController* InPC,
+	const FString&amp; URL, bool bAbsolute /*= false*/, bool bSeamless /*= false*/)
+<span style = "background-color:#fdd">{</span>
+
+<span style = "background-color:#fdd">	if (!URL.IsEmpty())</span>
+	{
+<span style = "background-color:#fdd">		if (!IsValid(InPC))</span>
+		{
+<span style = "background-color:#fdd">			InPC = UGameplayStatics::GetPlayerController(WorldContextObject, 0);</span>
+		}
+<span style = "background-color:#fdd">		if (IsValid(InPC))</span>
+		{
+<span style = "background-color:#fdd">			InPC-&gt;ClientTravel(URL, bAbsolute ? ETravelType::TRAVEL_Absolute : ETravelType::TRAVEL_Relative, bSeamless);</span>
+		}
+		else
+		{
+<span style = "background-color:#fdd">			ensureMsgf(false, TEXT("oops! InPC is not valid"));</span>
+		}
+	}
+	else
+	{
+<span style = "background-color:#fdd">		ensureMsgf(false, TEXT("URL is Empty"));</span>
+	}
+<span style = "background-color:#fdd">}</span>
+
+
+void UHorizonFrameworkFunctionLibrary::ClientTravelToMap(UObject* WorldContextObject, APlayerController* InPC, 
+	const FHorizonMapData&amp; InMapData, bool bAbsolute /*= false*/, bool bSeamless /*= false*/)
+<span style = "background-color:#fdd">{
+	UHorizonFrameworkFunctionLibrary::ClientTravel(WorldContextObject, InPC, Conv_MapDataToLongPackage(InMapData), bAbsolute, bSeamless);
+}</span>
+
+bool UHorizonFrameworkFunctionLibrary::IsLoadingScreenFinished()
+<span style = "background-color:#fdd">{
+	return GetMoviePlayer()-&gt;IsLoadingFinished();
+}</span>
+
+bool UHorizonFrameworkFunctionLibrary::ShouldDisplayTouchInterface()
+<span style = "background-color:#fdd">{
+	return SVirtualJoystick::ShouldDisplayTouchInterface();</span>
+}
+
+
+
+int32 UHorizonFrameworkFunctionLibrary::GetPlayerIndex(const UObject* WorldContextObject, APlayerController* InPlayerController)
+<span style = "background-color:#fdd">{</span>
+	int32 playerIndex = -1;
+<span style = "background-color:#fdd">	if (InPlayerController)</span>
+	{
+<span style = "background-color:#fdd">		auto pLocalPlayer = InPlayerController-&gt;GetLocalPlayer();
+		if (pLocalPlayer)</span>
+		{
+<span style = "background-color:#fdd">			int32 controlId = pLocalPlayer-&gt;GetControllerId();
+			playerIndex = FSlateApplication::Get().GetUserIndexForController(controlId);</span>
+		}
+	}
+<span style = "background-color:#fdd">	return playerIndex;
+}</span>
+</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

@@ -1,13 +1,13 @@
 gauntletBuildResolutionVersion=1
-timestamp=2026-11-24 02:49:24
+timestamp=2026-12-17 21:03:38
 hostMachine=PC-TiffanyHo
 requestedBuildArg=-build=local
 normalizedBuildArg=-build=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildUpstreamInput\GauntletBuildRoot
 normalizedBuildPath=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildUpstreamInput\GauntletBuildRoot
-selectedStandaloneBuildRoot=E:\EpicGames\Installed\UE_5.9/HorizonFrameworkDemo/Intermediate/BuildArtifacts/BuildPackage/Win64/main/5.9.0.311/Development/Standalone
+selectedStandaloneBuildRoot=E:\EpicGames\Installed\UE_5.9/HorizonFrameworkDemo/Intermediate/BuildArtifacts/BuildPackage/Win64/main/5.9.1.331/Development/Standalone
 adapterRoot=E:\EpicGames\Installed\UE_5.9/HorizonFrameworkDemo/Intermediate/BuildUpstreamInput/GauntletBuildRoot
 adapterLink=E:\EpicGames\Installed\UE_5.9/HorizonFrameworkDemo/Intermediate/BuildUpstreamInput/GauntletBuildRoot/Windows
-adapterResolvedTarget=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildArtifacts\BuildPackage\Win64\main\5.9.0.311\Development\Standalone
+adapterResolvedTarget=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildArtifacts\BuildPackage\Win64\main\5.9.1.331\Development\Standalone
 targetPlatform=Win64
 configuration=Development
 buildKind=Standalone
@@ -17,7 +17,7 @@ editorPlatform=<disabled>
 clientPlatform=Win64
 serverPlatform=<disabled>
 artifactName=HorizonFrameworkDemoTest_Win64_Development_standalone-client0
-reportRoot=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildArtifacts\BuildPackage\Win64\main\5.9.0.311\Development\StandaloneTestReport
+reportRoot=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildArtifacts\BuildPackage\Win64\main\5.9.1.331\Development\StandaloneTestReport
 testResultReportDirectory=E:\EpicGames\Installed\UE_5.9\HorizonFrameworkDemo\Intermediate\BuildGauntletTestReports\HorizonFrameworkDemoTest_Win64_Development_standalone-client0\AutomationReport
 qaRawLogDirectory=/e/EpicGames/Installed/UE_5.9/HorizonFrameworkDemo/Intermediate/BuildGauntletTemp/HorizonFrameworkDemoTest_Win64_Development_standalone-client0/Logs
 notes=Device assignment/install target is resolved by Gauntlet runtime per platform and device pool.

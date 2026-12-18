@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HorizonSceneManager.h Coverage</title>
+  <title>HorizonTutorialSystem.h Coverage</title>
   <style>
 :root {
   color-scheme: light dark;
@@ -301,19 +301,19 @@ tbody tr:hover td {
     <header class="hero">
       <div>
         <p class="eyebrow">Kano C++ Test Reports</p>
-        <h1>HorizonSceneManager.h</h1>
-        <p>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Public/Actor/HorizonSceneManager.h · Per-file coverage drilldown with source embedded at report generation time when resolvable.</p>
+        <h1>HorizonTutorialSystem.h</h1>
+        <p>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Public/Actor/HorizonTutorialSystem.h · Per-file coverage drilldown with source embedded at report generation time when resolvable.</p>
       </div>
-      <div class="chip-row"><span class="chip">Line: 79.17%</span></div>
+      <div class="chip-row"><span class="chip">Line: 100.00%</span></div>
     </header>
     
-<nav class="breadcrumbs"><a href="../index.html">Coverage</a><span class="sep">/</span><a href="../modules/plugins-horizonframeworkplugin-source-horizonfra-9c28051e0357.html">Plugins/HorizonFrameworkPlugin/Source/HorizonFramework</a><span class="sep">/</span><span>HorizonSceneManager.h</span></nav>
+<nav class="breadcrumbs"><a href="../index.html">Coverage</a><span class="sep">/</span><a href="../modules/plugins-horizonframeworkplugin-source-horizonfra-9c28051e0357.html">Plugins/HorizonFrameworkPlugin/Source/HorizonFramework</a><span class="sep">/</span><span>HorizonTutorialSystem.h</span></nav>
 
 <section class="section">
   <h2>File overview</h2>
   <div class="card-grid">
     <div class="card"><span class="label">Module</span><div class="value compact">Plugins/HorizonFrameworkPlugin/Source/HorizonFramework</div></div>
-    <div class="card"><span class="label">Line coverage</span><div class="value metric-warn">79.17%</div></div>
+    <div class="card"><span class="label">Line coverage</span><div class="value metric-good">100.00%</div></div>
     
   </div>
 </section>
@@ -371,7 +371,7 @@ tbody tr:hover td {
   <td>10</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>#include &quot;HorizonTutorialSystem.generated.h&quot;</pre></td>
 </tr><tr class="source-neutral">
   <td>11</td>
   <td class="blame-cell no-blame"></td>
@@ -381,142 +381,142 @@ tbody tr:hover td {
   <td>12</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>// HorizonFramework</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>13</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Actor/Scene/HorizonSceneBase.h&quot;</pre></td>
+  <td><pre>UENUM(BlueprintType)</pre></td>
 </tr><tr class="source-neutral">
   <td>14</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;HorizonFrameworkType.h&quot;</pre></td>
+  <td><pre>namespace EHorizonTutorialExecMode</pre></td>
 </tr><tr class="source-neutral">
   <td>15</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;HorizonSceneManager.generated.h&quot;</pre></td>
+  <td><pre>{</pre></td>
 </tr><tr class="source-neutral">
   <td>16</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	enum Type</pre></td>
 </tr><tr class="source-neutral">
   <td>17</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	{</pre></td>
 </tr><tr class="source-neutral">
   <td>18</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>// UMG</pre></td>
+  <td><pre>		FirstAppRun,  // check bFirstRun flag in HorizonSaveGame to see if we want to start tutorial, kill self after exec</pre></td>
 </tr><tr class="source-neutral">
   <td>19</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>class UUserWidget;</pre></td>
+  <td><pre>		EveryAppRun, // kill self after exec</pre></td>
 </tr><tr class="source-neutral">
   <td>20</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>		Manual   // don&#x27;t do anything, need to call AHorizonTutorialScene::StartTutorial manually</pre></td>
 </tr><tr class="source-neutral">
   <td>21</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>// HorizonFramework</pre></td>
+  <td><pre>	};</pre></td>
 </tr><tr class="source-neutral">
   <td>22</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>class UHorizonSceneEvent;</pre></td>
+  <td><pre>}</pre></td>
 </tr><tr class="source-neutral">
   <td>23</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>class UHorizonChangeSceneEvent;</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>24</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>class UHorizonPushSceneEvent;</pre></td>
+  <td><pre>class AHorizonSceneManager;</pre></td>
 </tr><tr class="source-neutral">
   <td>25</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>class UHorizonPopSceneEvent;</pre></td>
+  <td><pre>class AHorizonTutorialScene;</pre></td>
 </tr><tr class="source-neutral">
   <td>26</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>class UHorizonRemoveSceneEvent;</pre></td>
+  <td><pre>UCLASS(BlueprintType, Blueprintable)</pre></td>
 </tr><tr class="source-neutral">
   <td>27</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>//class AHorizonSceneBase;</pre></td>
+  <td><pre>class HORIZONFRAMEWORK_API AHorizonTutorialSystem : public AInfo</pre></td>
 </tr><tr class="source-neutral">
   <td>28</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>UCLASS(BlueprintType, Blueprintable, AutoExpandCategories = &quot;HorizonPlugin|Framework|SceneManager&quot;)</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>{</pre></td>
+</tr><tr class="source-covered">
   <td>29</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>class HORIZONFRAMEWORK_API AHorizonSceneManager : public AInfo</pre></td>
+  <td><pre>	GENERATED_BODY()</pre></td>
 </tr><tr class="source-neutral">
   <td>30</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>{</pre></td>
-</tr><tr class="source-uncovered">
+  <td><pre>public:</pre></td>
+</tr><tr class="source-neutral">
   <td>31</td>
-  <td class="blame-cell no-blame">0</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	GENERATED_BODY()</pre></td>
-</tr><tr class="source-neutral">
-  <td>32</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnHorizonTopSceneChanged, AHorizonSceneBase*, InPrevScene, AHorizonSceneBase*, InCurrentScene);</pre></td>
-</tr><tr class="source-neutral">
-  <td>33</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	DECLARE_MULTICAST_DELEGATE_TwoParams(FOnHorizonTopSceneChangedNative, AHorizonSceneBase*, AHorizonSceneBase*);</pre></td>
-</tr><tr class="source-neutral">
-  <td>34</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>35</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnHorizonAddScene, AHorizonSceneBase*, InScene);</pre></td>
-</tr><tr class="source-neutral">
-  <td>36</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	DECLARE_MULTICAST_DELEGATE_OneParam(FOnHorizonAddSceneNative, AHorizonSceneBase*);</pre></td>
-</tr><tr class="source-neutral">
-  <td>37</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>public:	</pre></td>
-</tr><tr class="source-neutral">
-  <td>38</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>	// Sets default values for this actor&#x27;s properties</pre></td>
 </tr><tr class="source-neutral">
+  <td>32</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	AHorizonTutorialSystem();</pre></td>
+</tr><tr class="source-neutral">
+  <td>33</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>34</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	UPROPERTY(EditDefaultsOnly, Category = &quot;HorizonPlugin|Framework|TutorialSystem&quot;)</pre></td>
+</tr><tr class="source-neutral">
+  <td>35</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TSubclassOf&lt;AHorizonSceneManager&gt; SceneManagerClass;</pre></td>
+</tr><tr class="source-neutral">
+  <td>36</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>37</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = &quot;HorizonPlugin|Framework|TutorialSystem&quot;)</pre></td>
+</tr><tr class="source-covered">
+  <td>38</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TEnumAsByte&lt;EHorizonTutorialExecMode::Type&gt; TutorialExecMode = EHorizonTutorialExecMode::FirstAppRun;</pre></td>
+</tr><tr class="source-neutral">
   <td>39</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	AHorizonSceneManager();</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>40</td>
   <td class="blame-cell no-blame"></td>
@@ -526,87 +526,87 @@ tbody tr:hover td {
   <td>41</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>protected:</pre></td>
+  <td><pre>	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = &quot;HorizonPlugin|Framework|TutorialSystem&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>42</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	// Called when the game starts or when spawned</pre></td>
+  <td><pre>	TArray&lt;TSubclassOf&lt;AHorizonTutorialScene&gt;&gt; TutorialSceneClassList;</pre></td>
 </tr><tr class="source-neutral">
   <td>43</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void BeginPlay() override;</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>44</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>45</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>public:	</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>46</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	// Called every frame</pre></td>
+  <td><pre>private:</pre></td>
 </tr><tr class="source-neutral">
   <td>47</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void Tick(float DeltaTime) override;</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	UPROPERTY()</pre></td>
+</tr><tr class="source-covered">
   <td>48</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	UChildActorComponent* SceneManagerChildActor = nullptr;</pre></td>
 </tr><tr class="source-neutral">
   <td>49</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>public:</pre></td>
+  <td><pre>	UPROPERTY(EditAnywhere, BlueprintGetter = GetCurrentTutorialIndex, </pre></td>
 </tr><tr class="source-neutral">
   <td>50</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>		BlueprintSetter = SetCurrentTutorialIndex, Category = &quot;HorizonPlugin|Framework|TutorialSystem&quot;)</pre></td>
+</tr><tr class="source-covered">
   <td>51</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;)</pre></td>
+  <td><pre>		int32 CurrentTutorialSceneClassIndex = 0;</pre></td>
 </tr><tr class="source-neutral">
   <td>52</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UHorizonChangeSceneEvent* ChangeSceneByClass(TSubclassOf&lt;AHorizonSceneBase&gt; SceneClass, </pre></td>
+  <td><pre>public:</pre></td>
 </tr><tr class="source-neutral">
   <td>53</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		bool bClearSceneStack = true, bool bGreyOutWhenSceneTransition = false, int32 InControllerID = 0);</pre></td>
+  <td><pre>	UFUNCTION(BlueprintGetter)</pre></td>
 </tr><tr class="source-neutral">
   <td>54</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	virtual int32 GetCurrentTutorialIndex();</pre></td>
 </tr><tr class="source-neutral">
   <td>55</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>    UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;)</pre></td>
+  <td><pre>	UFUNCTION(BlueprintSetter)</pre></td>
 </tr><tr class="source-neutral">
   <td>56</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>    UHorizonChangeSceneEvent* ChangeSceneBySoftClass(TSoftClassPtr&lt;AHorizonSceneBase&gt; InSceneClass,</pre></td>
+  <td><pre>	virtual void SetCurrentTutorialIndex(int32 index);</pre></td>
 </tr><tr class="source-neutral">
   <td>57</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>        bool bClearSceneStack = true, bool bGreyOutWhenSceneTransition = false, int32 InControllerID = 0);</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>58</td>
   <td class="blame-cell no-blame"></td>
@@ -616,67 +616,67 @@ tbody tr:hover td {
   <td>59</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>    UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;)</pre></td>
+  <td><pre>protected:</pre></td>
 </tr><tr class="source-neutral">
   <td>60</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>    UHorizonChangeSceneEvent* ChangeSceneByWidgetClass(TSoftClassPtr&lt;UUserWidget&gt; InWidgetClass);</pre></td>
+  <td><pre>	// Called when the game starts or when spawned</pre></td>
 </tr><tr class="source-neutral">
   <td>61</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	virtual void BeginPlay() override;</pre></td>
 </tr><tr class="source-neutral">
   <td>62</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>    UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;)</pre></td>
+  <td><pre>public:</pre></td>
 </tr><tr class="source-neutral">
   <td>63</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>    UHorizonChangeSceneEvent* ChangeSceneByWidgetClassParam(const FHorizonChangeSceneEventByWidgetClassParam&amp; InParam);</pre></td>
+  <td><pre>	// Called every frame</pre></td>
 </tr><tr class="source-neutral">
   <td>64</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	virtual void Tick(float DeltaTime) override;</pre></td>
 </tr><tr class="source-neutral">
   <td>65</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UHorizonChangeSceneEvent* ChangeScene(AHorizonSceneBase* pScene, </pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>66</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		bool bClearSceneStack = true, bool bGreyOutWhenSceneTransition = false, int32 InControllerID = 0);</pre></td>
+  <td><pre>	virtual void PostInitializeComponents() override;</pre></td>
 </tr><tr class="source-neutral">
   <td>67</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	void ChangeSceneFinished(AHorizonSceneBase* pScene, bool bClearSceneStack);</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>68</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>public:</pre></td>
 </tr><tr class="source-neutral">
   <td>69</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;)</pre></td>
+  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Framework|TutorialSystem&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>70</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UHorizonPushSceneEvent* PushSceneByClass(TSubclassOf&lt;AHorizonSceneBase&gt; SceneClass,</pre></td>
+  <td><pre>	virtual AHorizonSceneManager* GetSceneManager();</pre></td>
 </tr><tr class="source-neutral">
   <td>71</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		bool bGreyOutWhenSceneTransition = false, int32 InControllerID = 0);</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>72</td>
   <td class="blame-cell no-blame"></td>
@@ -686,42 +686,42 @@ tbody tr:hover td {
   <td>73</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>    UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;)</pre></td>
+  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Framework|TutorialSystem&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>74</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UHorizonPushSceneEvent* PushSceneBySoftClass(TSoftClassPtr&lt;AHorizonSceneBase&gt; InSceneClass,</pre></td>
+  <td><pre>	virtual void RestartTutorial(int32 InCurrentTutorialSceneClassIndex = 0);</pre></td>
 </tr><tr class="source-neutral">
   <td>75</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		bool bGreyOutWhenSceneTransition = false, int32 InControllerID = 0);</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>76</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre> </pre></td>
+  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Framework|TutorialSystem&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>77</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>    UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;)</pre></td>
+  <td><pre>	virtual bool StartTutorial();</pre></td>
 </tr><tr class="source-neutral">
   <td>78</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>    UHorizonPushSceneEvent* PushSceneByWidgetClass(TSoftClassPtr&lt;UUserWidget&gt; InWidgetClass);</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>79</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;)</pre></td>
+  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Framework|TutorialSystem&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>80</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>    UHorizonPushSceneEvent* PushSceneByWidgetClassParam(const FHorizonPushSceneEventByWidgetClassParam&amp; InParam);</pre></td>
+  <td><pre>	virtual bool StartTutorialByIndex(int32 index);</pre></td>
 </tr><tr class="source-neutral">
   <td>81</td>
   <td class="blame-cell no-blame"></td>
@@ -731,744 +731,59 @@ tbody tr:hover td {
   <td>82</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Framework|TutorialSystem&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>83</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;)</pre></td>
+  <td><pre>	virtual bool StopTutorial();</pre></td>
 </tr><tr class="source-neutral">
   <td>84</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UHorizonPushSceneEvent* PushSceneByClass_SingleInstance(TSubclassOf&lt;AHorizonSceneBase&gt; SceneClass,</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>85</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>			bool bGreyOutWhenSceneTransition = false, int32 InControllerID = 0);</pre></td>
+  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Framework|TutorialSystem&quot;)</pre></td>
 </tr><tr class="source-neutral">
   <td>86</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	virtual bool IsTutorialRunning();</pre></td>
 </tr><tr class="source-neutral">
   <td>87</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UHorizonPushSceneEvent* PushScene(AHorizonSceneBase* pScene, </pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>88</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		bool bGreyOutWhenSceneTransition = false, int32 InControllerID = 0);</pre></td>
+  <td><pre>	virtual void OnTutorialTaskFinished();</pre></td>
 </tr><tr class="source-neutral">
   <td>89</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	void OnPushScene(AHorizonSceneBase* pScene);</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>90</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	virtual void OnStartNextTutorialScene();</pre></td>
 </tr><tr class="source-neutral">
   <td>91</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;)</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>92</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UHorizonPopSceneEvent* PopScene();</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>93</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	void OnPopScene();</pre></td>
-</tr><tr class="source-neutral">
-  <td>94</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>95</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>96</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;)</pre></td>
-</tr><tr class="source-covered">
-  <td>97</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	AHorizonSceneBase* GetTopScene() { return SceneStack.Num() &gt; 0 ? SceneStack.Top() : nullptr; }</pre></td>
-</tr><tr class="source-neutral">
-  <td>98</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>99</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;)</pre></td>
-</tr><tr class="source-uncovered">
-  <td>100</td>
-  <td class="blame-cell no-blame">0</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	TArray&lt;AHorizonSceneBase*&gt;&amp; GetSceneStack() { return SceneStack; }</pre></td>
-</tr><tr class="source-neutral">
-  <td>101</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>102</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>103</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;)</pre></td>
-</tr><tr class="source-uncovered">
-  <td>104</td>
-  <td class="blame-cell no-blame">0</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	TArray&lt;UHorizonSceneEvent*&gt;&amp; GetSceneEventList() { return SceneEventList; }</pre></td>
-</tr><tr class="source-neutral">
-  <td>105</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>106</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;)</pre></td>
-</tr><tr class="source-uncovered">
-  <td>107</td>
-  <td class="blame-cell no-blame">0</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	FORCEINLINE int32 GetNumSceneEvent() const { return SceneEventList.Num(); };</pre></td>
-</tr><tr class="source-neutral">
-  <td>108</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>109</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;)</pre></td>
-</tr><tr class="source-neutral">
-  <td>110</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void ClearSceneStack();</pre></td>
-</tr><tr class="source-neutral">
-  <td>111</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>112</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>113</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;)</pre></td>
-</tr><tr class="source-neutral">
-  <td>114</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void SetVisibilityForAllWidget(ESlateVisibility InVisiblity);</pre></td>
-</tr><tr class="source-neutral">
-  <td>115</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>116</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>117</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;)</pre></td>
-</tr><tr class="source-neutral">
-  <td>118</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	virtual UHorizonRemoveSceneEvent* RemoveScene(AHorizonSceneBase* InScene);</pre></td>
-</tr><tr class="source-neutral">
-  <td>119</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;)</pre></td>
-</tr><tr class="source-neutral">
-  <td>120</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	virtual UHorizonRemoveSceneEvent* RemoveSceneByWidget(UUserWidget* InWidget);</pre></td>
-</tr><tr class="source-neutral">
-  <td>121</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>122</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void OnRemoveScene(AHorizonSceneBase* InScene);</pre></td>
-</tr><tr class="source-neutral">
-  <td>123</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>124</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;)</pre></td>
-</tr><tr class="source-neutral">
-  <td>125</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	virtual AHorizonSceneBase* GetSceneByWidget(UUserWidget* InWidget);</pre></td>
-</tr><tr class="source-neutral">
-  <td>126</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>127</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>128</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;)</pre></td>
-</tr><tr class="source-neutral">
-  <td>129</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	virtual AHorizonSceneBase* CreateScene(TSubclassOf&lt;AHorizonSceneBase&gt; InSceneClass, int32 InControllerID = 0);</pre></td>
-</tr><tr class="source-neutral">
-  <td>130</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>131</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	UE_DEPRECATED(4.25, &quot;Use HasScene() instead&quot;)</pre></td>
-</tr><tr class="source-neutral">
-  <td>132</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;, meta = (DeprecatedFunction, DeprecationMessage = &quot;Use HasScene() instead&quot;))</pre></td>
-</tr><tr class="source-neutral">
-  <td>133</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	virtual bool IsEmpty();</pre></td>
-</tr><tr class="source-neutral">
-  <td>134</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;)</pre></td>
-</tr><tr class="source-neutral">
-  <td>135</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	virtual bool HasScene();</pre></td>
-</tr><tr class="source-neutral">
-  <td>136</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>137</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintPure, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;)</pre></td>
-</tr><tr class="source-neutral">
-  <td>138</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	virtual bool IsSceneEventRunning();</pre></td>
-</tr><tr class="source-neutral">
-  <td>139</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>140</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION(BlueprintCallable, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;)</pre></td>
-</tr><tr class="source-neutral">
-  <td>141</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void ClearCache();</pre></td>
-</tr><tr class="source-neutral">
-  <td>142</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>143</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>144</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>private:</pre></td>
-</tr><tr class="source-neutral">
-  <td>145</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	AHorizonSceneBase* CreateSceneForWidgetParam(</pre></td>
-</tr><tr class="source-neutral">
-  <td>146</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		const FHorizonSceneEventByWidgetClassParam&amp; InParam,</pre></td>
-</tr><tr class="source-neutral">
-  <td>147</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		TSubclassOf&lt;UUserWidget&gt; InWidgetClass);</pre></td>
-</tr><tr class="source-neutral">
-  <td>148</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	AHorizonSceneBase* CreateSceneInternal(</pre></td>
-</tr><tr class="source-neutral">
-  <td>149</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		TSubclassOf&lt;AHorizonSceneBase&gt; InSceneClass,</pre></td>
-</tr><tr class="source-neutral">
-  <td>150</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		bool bUseClassCache = true);</pre></td>
-</tr><tr class="source-neutral">
-  <td>151</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	bool IsScenePending(AHorizonSceneBase* InScene) const;</pre></td>
-</tr><tr class="source-neutral">
-  <td>152</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	bool IsSceneActiveOrPending(AHorizonSceneBase* InScene) const;</pre></td>
-</tr><tr class="source-neutral">
-  <td>153</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	bool AdoptScene(AHorizonSceneBase* InScene, bool bRegisterClassCache = true);</pre></td>
-</tr><tr class="source-neutral">
-  <td>154</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	void ForgetManagedScene(AHorizonSceneBase* InScene);</pre></td>
-</tr><tr class="source-neutral">
-  <td>155</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	void RollbackCancelledTransIn(AHorizonSceneBase* InScene);</pre></td>
-</tr><tr class="source-neutral">
-  <td>156</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	void DestroyAllManagedScenes();</pre></td>
-</tr><tr class="source-neutral">
-  <td>157</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>158</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION()</pre></td>
-</tr><tr class="source-neutral">
-  <td>159</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	void OnManagedSceneDestroyed(AActor* DestroyedActor);</pre></td>
-</tr><tr class="source-neutral">
-  <td>160</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>161</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	friend class UHorizonSceneEvent;</pre></td>
-</tr><tr class="source-neutral">
-  <td>162</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>private:</pre></td>
-</tr><tr class="source-neutral">
-  <td>163</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	template &lt;typename T&gt;</pre></td>
-</tr><tr class="source-covered">
-  <td>164</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	T* AddSceneEvent(AHorizonSceneBase* pScene, bool bGreyOutWhenSceneTransition, int32 InControllerID) {</pre></td>
-</tr><tr class="source-covered">
-  <td>165</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		if (bTearingDown)</pre></td>
-</tr><tr class="source-neutral">
-  <td>166</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		{</pre></td>
-</tr><tr class="source-neutral">
-  <td>167</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>			return nullptr;</pre></td>
-</tr><tr class="source-neutral">
-  <td>168</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		}</pre></td>
-</tr><tr class="source-covered">
-  <td>169</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		if (pScene &amp;&amp; !AdoptScene(pScene))</pre></td>
-</tr><tr class="source-neutral">
-  <td>170</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		{</pre></td>
-</tr><tr class="source-covered">
-  <td>171</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>			return nullptr;</pre></td>
-</tr><tr class="source-neutral">
-  <td>172</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		}</pre></td>
-</tr><tr class="source-neutral">
-  <td>173</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		//static_assert(std::is_convertible&lt;T*, UHorizonSceneEvent* &gt;::value,</pre></td>
-</tr><tr class="source-neutral">
-  <td>174</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		//	&quot;T can&#x27;t push to SceneEventList&quot;);</pre></td>
-</tr><tr class="source-covered">
-  <td>175</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		auto pSceneEvent = NewObject&lt;T&gt;(this);</pre></td>
-</tr><tr class="source-covered">
-  <td>176</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		pSceneEvent-&gt;Init(this, pScene);</pre></td>
-</tr><tr class="source-covered">
-  <td>177</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		SceneEventList.Add(pSceneEvent);</pre></td>
-</tr><tr class="source-covered">
-  <td>178</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		SetActorTickEnabled(true);</pre></td>
-</tr><tr class="source-covered">
-  <td>179</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		if (pScene)</pre></td>
-</tr><tr class="source-neutral">
-  <td>180</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		{</pre></td>
-</tr><tr class="source-covered">
-  <td>181</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>			pScene-&gt;Init(this);</pre></td>
-</tr><tr class="source-covered">
-  <td>182</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>			pScene-&gt;ControllerID = InControllerID;</pre></td>
-</tr><tr class="source-covered">
-  <td>183</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>			pScene-&gt;bGreyOutWhenDisableWidget = bGreyOutWhenSceneTransition;</pre></td>
-</tr><tr class="source-covered">
-  <td>184</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>			OnAddScene.Broadcast(pScene);</pre></td>
-</tr><tr class="source-neutral">
-  <td>185</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>			if (bTearingDown || IsActorBeingDestroyed()</pre></td>
-</tr><tr class="source-covered">
-  <td>186</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>				|| !IsValid(pScene) || pScene-&gt;IsActorBeingDestroyed())</pre></td>
-</tr><tr class="source-neutral">
-  <td>187</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>			{</pre></td>
-</tr><tr class="source-neutral">
-  <td>188</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>				return pSceneEvent;</pre></td>
-</tr><tr class="source-neutral">
-  <td>189</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>			}</pre></td>
-</tr><tr class="source-covered">
-  <td>190</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>			OnAddSceneNative.Broadcast(pScene);</pre></td>
-</tr><tr class="source-neutral">
-  <td>191</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		}</pre></td>
-</tr><tr class="source-neutral">
-  <td>192</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-covered">
-  <td>193</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		return pSceneEvent;</pre></td>
-</tr><tr class="source-covered">
-  <td>194</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	};</pre></td>
-</tr><tr class="source-neutral">
-  <td>195</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>196</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>197</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>public:</pre></td>
-</tr><tr class="source-neutral">
-  <td>198</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>199</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	// First scene of this SceneSystem: Will call ChangeSceneByClass in BeginPlay for this scene</pre></td>
-</tr><tr class="source-neutral">
-  <td>200</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;)  //, meta = (AllowedClasses = &quot;HorizonSceneBase&quot;)</pre></td>
-</tr><tr class="source-neutral">
-  <td>201</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	TSubclassOf&lt;AHorizonSceneBase&gt; EntrySceneClass;</pre></td>
-</tr><tr class="source-neutral">
-  <td>202</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>203</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;)</pre></td>
-</tr><tr class="source-covered">
-  <td>204</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	bool bPushEntrySceneForDedicatedServer = false;</pre></td>
-</tr><tr class="source-neutral">
-  <td>205</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>206</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	UPROPERTY(BlueprintAssignable, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;)</pre></td>
-</tr><tr class="source-neutral">
-  <td>207</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	FOnHorizonTopSceneChanged OnTopSceneChanged;</pre></td>
-</tr><tr class="source-neutral">
-  <td>208</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	FOnHorizonTopSceneChangedNative OnTopSceneChangedNative;</pre></td>
-</tr><tr class="source-neutral">
-  <td>209</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>210</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	UPROPERTY(BlueprintAssignable, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;)</pre></td>
-</tr><tr class="source-neutral">
-  <td>211</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	FOnHorizonAddScene OnAddScene;</pre></td>
-</tr><tr class="source-neutral">
-  <td>212</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	FOnHorizonAddSceneNative OnAddSceneNative;</pre></td>
-</tr><tr class="source-neutral">
-  <td>213</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>private:</pre></td>
-</tr><tr class="source-neutral">
-  <td>214</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	UPROPERTY(VisibleAnywhere, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;)</pre></td>
-</tr><tr class="source-neutral">
-  <td>215</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	TArray&lt;UHorizonSceneEvent*&gt; SceneEventList;</pre></td>
-</tr><tr class="source-neutral">
-  <td>216</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	UPROPERTY(VisibleAnywhere, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;)</pre></td>
-</tr><tr class="source-neutral">
-  <td>217</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	TArray&lt;AHorizonSceneBase*&gt; SceneStack;</pre></td>
-</tr><tr class="source-neutral">
-  <td>218</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>219</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	UPROPERTY(VisibleAnywhere, Category = &quot;HorizonPlugin|Framework|SceneManager&quot;)</pre></td>
-</tr><tr class="source-neutral">
-  <td>220</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	TMap&lt;TSubclassOf&lt;AHorizonSceneBase&gt;, AHorizonSceneBase*&gt; SceneCachedMap;</pre></td>
-</tr><tr class="source-neutral">
-  <td>221</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>222</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	UPROPERTY(Transient)</pre></td>
-</tr><tr class="source-neutral">
-  <td>223</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	TArray&lt;TObjectPtr&lt;AHorizonSceneBase&gt;&gt; ManagedScenes;</pre></td>
-</tr><tr class="source-neutral">
-  <td>224</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>225</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	UPROPERTY(Transient)</pre></td>
-</tr><tr class="source-neutral">
-  <td>226</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	TArray&lt;TObjectPtr&lt;AHorizonSceneBase&gt;&gt; DirectScenes;</pre></td>
-</tr><tr class="source-neutral">
-  <td>227</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-uncovered">
-  <td>228</td>
-  <td class="blame-cell no-blame">0</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	bool bTearingDown = false;</pre></td>
-</tr><tr class="source-neutral">
-  <td>229</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	</pre></td>
-</tr><tr class="source-neutral">
-  <td>230</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>};</pre></td>
@@ -1479,8 +794,8 @@ tbody tr:hover td {
 <section class="section">
   <h2>Source lookup</h2>
   <p>Status: <strong>embedded</strong></p>
-  <p>Resolved path hint: <code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Plugins\HorizonFrameworkPlugin\Source\HorizonFramework\Public\Actor\HorizonSceneManager.h</code></p>
-  <details><summary>Tried paths</summary><ul><li><code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Mount\s\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Plugins\HorizonFrameworkPlugin\Source\HorizonFramework\Public\Actor\HorizonSceneManager.h</code></li><li><code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Plugins\HorizonFrameworkPlugin\Source\HorizonFramework\Public\Actor\HorizonSceneManager.h</code></li><li><code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Source\HorizonFramework\Public\Actor\HorizonSceneManager.h</code></li></ul></details>
+  <p>Resolved path hint: <code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Plugins\HorizonFrameworkPlugin\Source\HorizonFramework\Public\Actor\HorizonTutorialSystem.h</code></p>
+  <details><summary>Tried paths</summary><ul><li><code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Mount\s\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Plugins\HorizonFrameworkPlugin\Source\HorizonFramework\Public\Actor\HorizonTutorialSystem.h</code></li><li><code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Plugins\HorizonFrameworkPlugin\Source\HorizonFramework\Public\Actor\HorizonTutorialSystem.h</code></li><li><code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Source\HorizonFramework\Public\Actor\HorizonTutorialSystem.h</code></li></ul></details>
 </section>
 <p class="footer"><a href="../index.html">Back to coverage index</a> · <a href="../modules/plugins-horizonframeworkplugin-source-horizonfra-9c28051e0357.html">Back to module</a></p>
 

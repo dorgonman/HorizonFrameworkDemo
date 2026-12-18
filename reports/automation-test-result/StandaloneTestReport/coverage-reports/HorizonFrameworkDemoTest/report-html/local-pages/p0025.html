@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HorizonFrameworkTestTypes.h Coverage</title>
+  <title>HorizonGameInstance.spec.cpp Coverage</title>
   <style>
 :root {
   color-scheme: light dark;
@@ -301,19 +301,19 @@ tbody tr:hover td {
     <header class="hero">
       <div>
         <p class="eyebrow">Kano C++ Test Reports</p>
-        <h1>HorizonFrameworkTestTypes.h</h1>
-        <p>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Test/HorizonFrameworkTestTypes.h · Per-file coverage drilldown with source embedded at report generation time when resolvable.</p>
+        <h1>HorizonGameInstance.spec.cpp</h1>
+        <p>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Test/HorizonGameInstance.spec.cpp · Per-file coverage drilldown with source embedded at report generation time when resolvable.</p>
       </div>
-      <div class="chip-row"><span class="chip">Line: 50.00%</span></div>
+      <div class="chip-row"><span class="chip">Line: 98.55%</span></div>
     </header>
     
-<nav class="breadcrumbs"><a href="../index.html">Coverage</a><span class="sep">/</span><a href="../modules/plugins-horizonframeworkplugin-source-horizonfra-9c28051e0357.html">Plugins/HorizonFrameworkPlugin/Source/HorizonFramework</a><span class="sep">/</span><span>HorizonFrameworkTestTypes.h</span></nav>
+<nav class="breadcrumbs"><a href="../index.html">Coverage</a><span class="sep">/</span><a href="../modules/plugins-horizonframeworkplugin-source-horizonfra-9c28051e0357.html">Plugins/HorizonFrameworkPlugin/Source/HorizonFramework</a><span class="sep">/</span><span>HorizonGameInstance.spec.cpp</span></nav>
 
 <section class="section">
   <h2>File overview</h2>
   <div class="card-grid">
     <div class="card"><span class="label">Module</span><div class="value compact">Plugins/HorizonFrameworkPlugin/Source/HorizonFramework</div></div>
-    <div class="card"><span class="label">Line coverage</span><div class="value metric-bad">50.00%</div></div>
+    <div class="card"><span class="label">Line coverage</span><div class="value metric-good">98.55%</div></div>
     
   </div>
 </section>
@@ -326,7 +326,7 @@ tbody tr:hover td {
   <td>1</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#pragma once</pre></td>
+  <td><pre>#if WITH_DEV_AUTOMATION_TESTS</pre></td>
 </tr><tr class="source-neutral">
   <td>2</td>
   <td class="blame-cell no-blame"></td>
@@ -336,17 +336,17 @@ tbody tr:hover td {
   <td>3</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Actor/Scene/HorizonSceneBase.h&quot;</pre></td>
+  <td><pre>#include &quot;HorizonFrameworkPrivate.h&quot;</pre></td>
 </tr><tr class="source-neutral">
   <td>4</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Util/HorizonGameInstance.h&quot;</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>5</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Util/HorizonSaveGame.h&quot;</pre></td>
+  <td><pre>#include &quot;Test/HorizonGameInstanceTestTypes.h&quot;</pre></td>
 </tr><tr class="source-neutral">
   <td>6</td>
   <td class="blame-cell no-blame"></td>
@@ -356,197 +356,622 @@ tbody tr:hover td {
   <td>7</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;HorizonFrameworkTestTypes.generated.h&quot;</pre></td>
+  <td><pre>// Core</pre></td>
 </tr><tr class="source-neutral">
   <td>8</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>#include &quot;Misc/AutomationTest.h&quot;</pre></td>
 </tr><tr class="source-neutral">
   <td>9</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>UCLASS(Transient, NotPlaceable)</pre></td>
+  <td><pre>#include &quot;UObject/StrongObjectPtr.h&quot;</pre></td>
 </tr><tr class="source-neutral">
   <td>10</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>class AHorizonFrameworkTestScene : public AHorizonSceneBase</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>11</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>{</pre></td>
-</tr><tr class="source-covered">
+  <td><pre>#if UE_VERSION_OLDER_THAN(5,5,0)</pre></td>
+</tr><tr class="source-neutral">
   <td>12</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	GENERATED_BODY()</pre></td>
+  <td><pre>constexpr EAutomationTestFlags HorizonGameInstanceTestContext =</pre></td>
 </tr><tr class="source-neutral">
   <td>13</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	EAutomationTestFlags::ProductFilter | EAutomationTestFlags::ApplicationContextMask;</pre></td>
 </tr><tr class="source-neutral">
   <td>14</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>public:</pre></td>
+  <td><pre>#else</pre></td>
 </tr><tr class="source-neutral">
   <td>15</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void InitWidget() override;</pre></td>
+  <td><pre>constexpr EAutomationTestFlags HorizonGameInstanceTestContext =</pre></td>
 </tr><tr class="source-neutral">
   <td>16</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void DestroyWidget() override;</pre></td>
+  <td><pre>	EAutomationTestFlags::ProductFilter | EAutomationTestFlags_ApplicationContextMask;</pre></td>
 </tr><tr class="source-neutral">
   <td>17</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void OnEnter() override;</pre></td>
+  <td><pre>#endif</pre></td>
 </tr><tr class="source-neutral">
   <td>18</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	virtual void OnExit() override;</pre></td>
-</tr><tr class="source-neutral">
-  <td>19</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
   <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>19</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>IMPLEMENT_SIMPLE_AUTOMATION_TEST(</pre></td>
 </tr><tr class="source-neutral">
   <td>20</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UFUNCTION()</pre></td>
+  <td><pre>	FHorizonGameInstanceMaterializationTest,</pre></td>
 </tr><tr class="source-neutral">
   <td>21</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	void ExecuteTransInFinishedAction();</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	&quot;Plugin.HorizonFramework.GameInstance.SaveGame.MaterializationDoesNotWrite&quot;,</pre></td>
+</tr><tr class="source-covered">
   <td>22</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	HorizonGameInstanceTestContext)</pre></td>
+</tr><tr class="source-neutral">
+  <td>23</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre></pre></td>
-</tr><tr class="source-uncovered">
-  <td>23</td>
-  <td class="blame-cell no-blame">0</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	int32 EnterCount = 0;</pre></td>
 </tr><tr class="source-neutral">
   <td>24</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	int32 ExitCount = 0;</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>bool FHorizonGameInstanceMaterializationTest::RunTest(const FString&amp; Parameters)</pre></td>
+</tr><tr class="source-covered">
   <td>25</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	TFunction&lt;void()&gt; TransInFinishedAction;</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>{</pre></td>
+</tr><tr class="source-covered">
   <td>26</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	TFunction&lt;void()&gt; ExitAction;</pre></td>
+  <td><pre>	TStrongObjectPtr&lt;UHorizonGameInstanceTestDouble&gt; GameInstance(</pre></td>
 </tr><tr class="source-neutral">
   <td>27</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>};</pre></td>
+  <td><pre>		NewObject&lt;UHorizonGameInstanceTestDouble&gt;());</pre></td>
 </tr><tr class="source-neutral">
   <td>28</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre></pre></td>
-</tr><tr class="source-neutral">
+</tr><tr class="source-covered">
   <td>29</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>UCLASS(Transient, NotPlaceable)</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	UHorizonSaveGame* SaveGame = GameInstance-&gt;GetSaveGame();</pre></td>
+</tr><tr class="source-covered">
   <td>30</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>class AHorizonFrameworkCachedTestScene : public AHorizonFrameworkTestScene</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	TestNotNull(TEXT(&quot;A fresh save game is materialized&quot;), SaveGame);</pre></td>
+</tr><tr class="source-covered">
   <td>31</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>{</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	TestEqual(TEXT(&quot;A save object is created once&quot;), GameInstance-&gt;CreateCallCount, 1);</pre></td>
+</tr><tr class="source-covered">
   <td>32</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	GENERATED_BODY()</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	TestEqual(TEXT(&quot;The configured slot is checked once&quot;), GameInstance-&gt;LoadCallCount, 1);</pre></td>
+</tr><tr class="source-covered">
   <td>33</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	TestEqual(TEXT(&quot;Materialization does not write&quot;), GameInstance-&gt;WriteCallCount, 0);</pre></td>
+</tr><tr class="source-covered">
   <td>34</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>public:</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	TestTrue(TEXT(&quot;Fresh save preserves first-run state&quot;), SaveGame &amp;&amp; SaveGame-&gt;bFirstAppRun);</pre></td>
+</tr><tr class="source-uncovered">
   <td>35</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	AHorizonFrameworkCachedTestScene();</pre></td>
+  <td><pre>	TestFalse(TEXT(&quot;The UPROPERTY-owned save is not rooted&quot;), SaveGame &amp;&amp; SaveGame-&gt;IsRooted());</pre></td>
 </tr><tr class="source-neutral">
   <td>36</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>};</pre></td>
-</tr><tr class="source-neutral">
-  <td>37</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
   <td><pre></pre></td>
-</tr><tr class="source-neutral">
-  <td>38</td>
-  <td class="blame-cell no-blame"></td>
+</tr><tr class="source-covered">
+  <td>37</td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>UCLASS(Transient)</pre></td>
+  <td><pre>	return true;</pre></td>
+</tr><tr class="source-covered">
+  <td>38</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
 </tr><tr class="source-neutral">
   <td>39</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>class UHorizonFrameworkTestSaveGame : public UHorizonSaveGame</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
   <td>40</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>{</pre></td>
+  <td><pre>IMPLEMENT_SIMPLE_AUTOMATION_TEST(</pre></td>
 </tr><tr class="source-neutral">
   <td>41</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	GENERATED_BODY()</pre></td>
+  <td><pre>	FHorizonGameInstanceSaveRollbackTest,</pre></td>
 </tr><tr class="source-neutral">
   <td>42</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	&quot;Plugin.HorizonFramework.GameInstance.SaveGame.FirstRunRollback&quot;,</pre></td>
+</tr><tr class="source-covered">
   <td>43</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>public:</pre></td>
+  <td><pre>	HorizonGameInstanceTestContext)</pre></td>
 </tr><tr class="source-neutral">
   <td>44</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UHorizonFrameworkTestSaveGame();</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>45</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>};</pre></td>
+  <td><pre>bool FHorizonGameInstanceSaveRollbackTest::RunTest(const FString&amp; Parameters)</pre></td>
+</tr><tr class="source-covered">
+  <td>46</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-covered">
+  <td>47</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TStrongObjectPtr&lt;UHorizonGameInstanceTestDouble&gt; GameInstance(</pre></td>
+</tr><tr class="source-neutral">
+  <td>48</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		NewObject&lt;UHorizonGameInstanceTestDouble&gt;());</pre></td>
+</tr><tr class="source-covered">
+  <td>49</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	UHorizonSaveGame* SaveGame = GameInstance-&gt;GetSaveGame();</pre></td>
+</tr><tr class="source-neutral">
+  <td>50</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>51</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	GameInstance-&gt;bWriteSucceeds = false;</pre></td>
+</tr><tr class="source-covered">
+  <td>52</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	GameInstance-&gt;SaveGame();</pre></td>
+</tr><tr class="source-covered">
+  <td>53</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TestEqual(TEXT(&quot;Failed save attempts one write&quot;), GameInstance-&gt;WriteCallCount, 1);</pre></td>
+</tr><tr class="source-covered">
+  <td>54</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TestTrue(TEXT(&quot;Failed save restores first-run state&quot;), SaveGame &amp;&amp; SaveGame-&gt;bFirstAppRun);</pre></td>
+</tr><tr class="source-neutral">
+  <td>55</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>56</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	GameInstance-&gt;bWriteSucceeds = true;</pre></td>
+</tr><tr class="source-covered">
+  <td>57</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	GameInstance-&gt;SaveGame();</pre></td>
+</tr><tr class="source-covered">
+  <td>58</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TestEqual(TEXT(&quot;Successful retry performs a second write&quot;), GameInstance-&gt;WriteCallCount, 2);</pre></td>
+</tr><tr class="source-covered">
+  <td>59</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TestFalse(TEXT(&quot;Successful save commits first-run state&quot;), SaveGame &amp;&amp; SaveGame-&gt;bFirstAppRun);</pre></td>
+</tr><tr class="source-neutral">
+  <td>60</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>61</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	return true;</pre></td>
+</tr><tr class="source-covered">
+  <td>62</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>63</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>64</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>IMPLEMENT_SIMPLE_AUTOMATION_TEST(</pre></td>
+</tr><tr class="source-neutral">
+  <td>65</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	FHorizonGameInstanceAutosaveMaterializationTest,</pre></td>
+</tr><tr class="source-neutral">
+  <td>66</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	&quot;Plugin.HorizonFramework.GameInstance.SaveGame.AutosaveRequiresMaterialization&quot;,</pre></td>
+</tr><tr class="source-covered">
+  <td>67</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	HorizonGameInstanceTestContext)</pre></td>
+</tr><tr class="source-neutral">
+  <td>68</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>69</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>bool FHorizonGameInstanceAutosaveMaterializationTest::RunTest(const FString&amp; Parameters)</pre></td>
+</tr><tr class="source-covered">
+  <td>70</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-covered">
+  <td>71</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TStrongObjectPtr&lt;UHorizonGameInstanceTestDouble&gt; GameInstance(</pre></td>
+</tr><tr class="source-neutral">
+  <td>72</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		NewObject&lt;UHorizonGameInstanceTestDouble&gt;());</pre></td>
+</tr><tr class="source-covered">
+  <td>73</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	GameInstance-&gt;bAutoSave = true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>74</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>75</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	GameInstance-&gt;InvokeApplicationWillEnterBackground();</pre></td>
+</tr><tr class="source-covered">
+  <td>76</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TestEqual(TEXT(&quot;Background autosave does not create save state&quot;), GameInstance-&gt;CreateCallCount, 0);</pre></td>
+</tr><tr class="source-covered">
+  <td>77</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TestEqual(TEXT(&quot;Background autosave does not write before materialization&quot;), GameInstance-&gt;WriteCallCount, 0);</pre></td>
+</tr><tr class="source-neutral">
+  <td>78</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>79</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	UHorizonSaveGame* SaveGame = GameInstance-&gt;GetSaveGame();</pre></td>
+</tr><tr class="source-covered">
+  <td>80</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	GameInstance-&gt;InvokeApplicationWillEnterBackground();</pre></td>
+</tr><tr class="source-covered">
+  <td>81</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TestEqual(TEXT(&quot;Background autosave writes materialized state&quot;), GameInstance-&gt;WriteCallCount, 1);</pre></td>
+</tr><tr class="source-covered">
+  <td>82</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TestFalse(TEXT(&quot;Successful autosave commits first-run state&quot;), SaveGame &amp;&amp; SaveGame-&gt;bFirstAppRun);</pre></td>
+</tr><tr class="source-neutral">
+  <td>83</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>84</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	return true;</pre></td>
+</tr><tr class="source-covered">
+  <td>85</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>86</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>87</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>IMPLEMENT_SIMPLE_AUTOMATION_TEST(</pre></td>
+</tr><tr class="source-neutral">
+  <td>88</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	FHorizonGameInstanceDelegateLifecycleTest,</pre></td>
+</tr><tr class="source-neutral">
+  <td>89</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	&quot;Plugin.HorizonFramework.GameInstance.Delegates.IdempotentRegistration&quot;,</pre></td>
+</tr><tr class="source-covered">
+  <td>90</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	HorizonGameInstanceTestContext)</pre></td>
+</tr><tr class="source-neutral">
+  <td>91</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>92</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>bool FHorizonGameInstanceDelegateLifecycleTest::RunTest(const FString&amp; Parameters)</pre></td>
+</tr><tr class="source-covered">
+  <td>93</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-covered">
+  <td>94</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TStrongObjectPtr&lt;UHorizonGameInstanceTestDouble&gt; GameInstance(</pre></td>
+</tr><tr class="source-neutral">
+  <td>95</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		NewObject&lt;UHorizonGameInstanceTestDouble&gt;());</pre></td>
+</tr><tr class="source-neutral">
+  <td>96</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>97</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	GameInstance-&gt;RegisterDelegates();</pre></td>
+</tr><tr class="source-covered">
+  <td>98</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TestTrue(TEXT(&quot;Loading delegates are registered&quot;), GameInstance-&gt;AreLoadingDelegatesRegistered());</pre></td>
+</tr><tr class="source-covered">
+  <td>99</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TestTrue(TEXT(&quot;Background delegate is registered&quot;), GameInstance-&gt;IsBackgroundDelegateRegistered());</pre></td>
+</tr><tr class="source-neutral">
+  <td>100</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>101</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	GameInstance-&gt;RegisterDelegates();</pre></td>
+</tr><tr class="source-covered">
+  <td>102</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TestTrue(TEXT(&quot;Repeated loading registration remains valid&quot;), GameInstance-&gt;AreLoadingDelegatesRegistered());</pre></td>
+</tr><tr class="source-covered">
+  <td>103</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TestTrue(TEXT(&quot;Repeated background registration remains valid&quot;), GameInstance-&gt;IsBackgroundDelegateRegistered());</pre></td>
+</tr><tr class="source-neutral">
+  <td>104</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>105</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	GameInstance-&gt;UnregisterDelegates();</pre></td>
+</tr><tr class="source-covered">
+  <td>106</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TestFalse(TEXT(&quot;Loading delegates are removed by exact handles&quot;), GameInstance-&gt;AreLoadingDelegatesRegistered());</pre></td>
+</tr><tr class="source-covered">
+  <td>107</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TestFalse(TEXT(&quot;Background delegate is removed by its exact handle&quot;), GameInstance-&gt;IsBackgroundDelegateRegistered());</pre></td>
+</tr><tr class="source-neutral">
+  <td>108</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>109</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	GameInstance-&gt;UnregisterDelegates();</pre></td>
+</tr><tr class="source-covered">
+  <td>110</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TestFalse(TEXT(&quot;Repeated teardown remains idempotent&quot;), GameInstance-&gt;AreLoadingDelegatesRegistered());</pre></td>
+</tr><tr class="source-covered">
+  <td>111</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TestFalse(TEXT(&quot;Repeated background teardown remains idempotent&quot;), GameInstance-&gt;IsBackgroundDelegateRegistered());</pre></td>
+</tr><tr class="source-neutral">
+  <td>112</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>113</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	GameInstance-&gt;RegisterDelegates();</pre></td>
+</tr><tr class="source-covered">
+  <td>114</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	GameInstance-&gt;Shutdown();</pre></td>
+</tr><tr class="source-covered">
+  <td>115</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TestFalse(TEXT(&quot;Shutdown removes loading delegates&quot;), GameInstance-&gt;AreLoadingDelegatesRegistered());</pre></td>
+</tr><tr class="source-covered">
+  <td>116</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TestFalse(TEXT(&quot;Shutdown removes the background delegate&quot;), GameInstance-&gt;IsBackgroundDelegateRegistered());</pre></td>
+</tr><tr class="source-neutral">
+  <td>117</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>118</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TStrongObjectPtr&lt;UHorizonGameInstanceTestDouble&gt; BeginDestroyInstance(</pre></td>
+</tr><tr class="source-neutral">
+  <td>119</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		NewObject&lt;UHorizonGameInstanceTestDouble&gt;());</pre></td>
+</tr><tr class="source-covered">
+  <td>120</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	BeginDestroyInstance-&gt;RegisterDelegates();</pre></td>
+</tr><tr class="source-covered">
+  <td>121</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	BeginDestroyInstance-&gt;ConditionalBeginDestroy();</pre></td>
+</tr><tr class="source-covered">
+  <td>122</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TestFalse(TEXT(&quot;BeginDestroy removes loading delegates&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>123</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		BeginDestroyInstance-&gt;AreLoadingDelegatesRegistered());</pre></td>
+</tr><tr class="source-covered">
+  <td>124</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TestFalse(TEXT(&quot;BeginDestroy removes the background delegate&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>125</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		BeginDestroyInstance-&gt;IsBackgroundDelegateRegistered());</pre></td>
+</tr><tr class="source-neutral">
+  <td>126</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>127</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	return true;</pre></td>
+</tr><tr class="source-covered">
+  <td>128</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>129</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>130</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#endif</pre></td>
 </tr></tbody>
   </table>
 </section>
@@ -554,8 +979,8 @@ tbody tr:hover td {
 <section class="section">
   <h2>Source lookup</h2>
   <p>Status: <strong>embedded</strong></p>
-  <p>Resolved path hint: <code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Plugins\HorizonFrameworkPlugin\Source\HorizonFramework\Private\Test\HorizonFrameworkTestTypes.h</code></p>
-  <details><summary>Tried paths</summary><ul><li><code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Mount\s\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Plugins\HorizonFrameworkPlugin\Source\HorizonFramework\Private\Test\HorizonFrameworkTestTypes.h</code></li><li><code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Plugins\HorizonFrameworkPlugin\Source\HorizonFramework\Private\Test\HorizonFrameworkTestTypes.h</code></li><li><code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Source\HorizonFramework\Private\Test\HorizonFrameworkTestTypes.h</code></li></ul></details>
+  <p>Resolved path hint: <code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Plugins\HorizonFrameworkPlugin\Source\HorizonFramework\Private\Test\HorizonGameInstance.spec.cpp</code></p>
+  <details><summary>Tried paths</summary><ul><li><code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Mount\s\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Plugins\HorizonFrameworkPlugin\Source\HorizonFramework\Private\Test\HorizonGameInstance.spec.cpp</code></li><li><code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Plugins\HorizonFrameworkPlugin\Source\HorizonFramework\Private\Test\HorizonGameInstance.spec.cpp</code></li><li><code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Source\HorizonFramework\Private\Test\HorizonGameInstance.spec.cpp</code></li></ul></details>
 </section>
 <p class="footer"><a href="../index.html">Back to coverage index</a> · <a href="../modules/plugins-horizonframeworkplugin-source-horizonfra-9c28051e0357.html">Back to module</a></p>
 

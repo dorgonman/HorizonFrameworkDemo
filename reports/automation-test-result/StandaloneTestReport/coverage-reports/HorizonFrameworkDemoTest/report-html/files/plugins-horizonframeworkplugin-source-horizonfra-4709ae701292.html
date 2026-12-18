@@ -304,7 +304,7 @@ tbody tr:hover td {
         <h1>HorizonGameInstance.cpp</h1>
         <p>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Util/HorizonGameInstance.cpp · Per-file coverage drilldown with source embedded at report generation time when resolvable.</p>
       </div>
-      <div class="chip-row"><span class="chip">Line: 53.45%</span></div>
+      <div class="chip-row"><span class="chip">Line: 74.11%</span></div>
     </header>
     
 <nav class="breadcrumbs"><a href="../index.html">Coverage</a><span class="sep">/</span><a href="../modules/plugins-horizonframeworkplugin-source-horizonfra-9c28051e0357.html">Plugins/HorizonFrameworkPlugin/Source/HorizonFramework</a><span class="sep">/</span><span>HorizonGameInstance.cpp</span></nav>
@@ -313,7 +313,7 @@ tbody tr:hover td {
   <h2>File overview</h2>
   <div class="card-grid">
     <div class="card"><span class="label">Module</span><div class="value compact">Plugins/HorizonFrameworkPlugin/Source/HorizonFramework</div></div>
-    <div class="card"><span class="label">Line coverage</span><div class="value metric-bad">53.45%</div></div>
+    <div class="card"><span class="label">Line coverage</span><div class="value metric-warn">74.11%</div></div>
     
   </div>
 </section>
@@ -397,14 +397,14 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>void UHorizonGameInstance::Init()</pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-covered">
   <td>16</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>{</pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-covered">
   <td>17</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>	Super::Init();</pre></td>
 </tr><tr class="source-neutral">
@@ -417,14 +417,14 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>	//check if in windows and HMD name is GOOGLE then disable HMD</pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-covered">
   <td>20</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>	auto HMDDeviceName = UHeadMountedDisplayFunctionLibrary::GetHMDDeviceName();</pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-covered">
   <td>21</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>	if (&quot;FGoogleVRHMD&quot; == HMDDeviceName)</pre></td>
 </tr><tr class="source-neutral">
@@ -457,9 +457,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre></pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-neutral">
   <td>28</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>	if (!IsRunningDedicatedServer())</pre></td>
 </tr><tr class="source-neutral">
@@ -467,14 +467,14 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>	{</pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-covered">
   <td>30</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>		LoadingScreenAttributes.MoviePaths = MoviePaths;</pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-covered">
   <td>31</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>		LoadingScreenAttributes.bAutoCompleteWhenLoadingCompletes = bAutoCompleteWhenLoadingCompletes;</pre></td>
 </tr><tr class="source-neutral">
@@ -492,9 +492,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre></pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-covered">
   <td>35</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>		RegisterLoadingScreenDelegates();</pre></td>
 </tr><tr class="source-neutral">
@@ -507,9 +507,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre></pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-covered">
   <td>38</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>}</pre></td>
 </tr><tr class="source-neutral">
@@ -527,14 +527,14 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>void UHorizonGameInstance::OnStart()</pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-covered">
   <td>42</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>{</pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-covered">
   <td>43</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>	Super::OnStart();</pre></td>
 </tr><tr class="source-neutral">
@@ -547,14 +547,14 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>	//LoadingScreenAttributes.MoviePaths = MoviePaths;</pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-covered">
   <td>46</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>	RegisterApplicationLifecycleDelegate();</pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-covered">
   <td>47</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>}</pre></td>
 </tr><tr class="source-neutral">
@@ -597,9 +597,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>void UHorizonGameInstance::OnPrepareLoadingScreen_Implementation()</pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-covered">
   <td>56</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>{</pre></td>
 </tr><tr class="source-neutral">
@@ -607,9 +607,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre></pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-covered">
   <td>58</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>}</pre></td>
 </tr><tr class="source-neutral">
@@ -622,9 +622,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>void UHorizonGameInstance::OnBeginLoadingScreen_Implementation(const FString&amp; InMapName)</pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-covered">
   <td>61</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>{</pre></td>
 </tr><tr class="source-neutral">
@@ -632,9 +632,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>	</pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-neutral">
   <td>63</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>	if (!IsRunningDedicatedServer())</pre></td>
 </tr><tr class="source-neutral">
@@ -642,14 +642,14 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>	{</pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-covered">
   <td>65</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>		auto pWorld = GetWorld();</pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-covered">
   <td>66</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>		if (pWorld &amp;&amp; pWorld-&gt;WorldType != EWorldType::PIE)</pre></td>
 </tr><tr class="source-neutral">
@@ -657,19 +657,19 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>		{</pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-covered">
   <td>68</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>			const UGameMapsSettings* GameMapsSettings = GetDefault&lt;UGameMapsSettings&gt;();</pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-covered">
   <td>69</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>			const FString&amp; defaultMap = GameMapsSettings-&gt;GetGameDefaultMap();</pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-covered">
   <td>70</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>			if (defaultMap != InMapName)</pre></td>
 </tr><tr class="source-neutral">
@@ -752,9 +752,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>			}</pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-covered">
   <td>87</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>		}</pre></td>
 </tr><tr class="source-neutral">
@@ -767,9 +767,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre></pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-covered">
   <td>90</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>}</pre></td>
 </tr><tr class="source-neutral">
@@ -782,9 +782,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>void UHorizonGameInstance::OnEndLoadingScreen_Implementation(UWorld* InLoadedWorld)</pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-covered">
   <td>93</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>{</pre></td>
 </tr><tr class="source-neutral">
@@ -792,9 +792,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre></pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-covered">
   <td>95</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>}</pre></td>
 </tr><tr class="source-neutral">
@@ -1032,9 +1032,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>	}</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>143</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>	if (MySaveGame)</pre></td>
 </tr><tr class="source-neutral">
@@ -1042,14 +1042,14 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>	{</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-neutral">
   <td>145</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>		const bool bPreviousFirstAppRun = MySaveGame-&gt;bFirstAppRun;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-neutral">
   <td>146</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>		MySaveGame-&gt;bFirstAppRun = false;</pre></td>
 </tr><tr class="source-covered">

@@ -1,0 +1,297 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonSceneEvent.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+// Created by dorgon, All Rights Reserved. 
+// Date of intended publication: 2018/02/21
+// email: dorgonman@hotmail.com
+// blog: dorgon.horizon-studio.net
+
+
+#include "Event/HorizonSceneEvent.h"
+#include "HorizonFrameworkPrivate.h"
+#include "Actor/Scene/HorizonSceneBase.h"
+#include "Actor/HorizonSceneManager.h"
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonSceneEvent)
+
+<span style = "background-color:#dfd">void UHorizonSceneEvent::SetSceneEventEnum(ESceneEvent eventEnum) { </span>
+	//ensureMsgf(eventEnum &gt; SceneEventEnum, TEXT("oops! event enum should go back to previous step"));
+<span style = "background-color:#dfd">	SceneEventEnum = eventEnum;
+};</span>
+
+<span style = "background-color:#dfd">bool UHorizonSceneEvent::IsFinished() {
+	return ESceneEvent::Finished == SceneEventEnum || ESceneEvent::Cancelled == SceneEventEnum;
+};</span>
+
+bool UHorizonSceneEvent::WasCancelled() const
+<span style = "background-color:#fdd">{
+	return ESceneEvent::Cancelled == SceneEventEnum;
+}</span>
+
+bool UHorizonSceneEvent::ValidatePendingScenes()
+<span style = "background-color:#fdd">{</span>
+	AHorizonSceneBase* PendingScene = nullptr;
+<span style = "background-color:#fdd">	if (ESceneEvent::WaitTransInNext == SceneEventEnum)</span>
+	{
+<span style = "background-color:#fdd">		PendingScene = TransInScene;
+	}
+	else if (ESceneEvent::WaitTransOutCurrent == SceneEventEnum)</span>
+	{
+<span style = "background-color:#fdd">		PendingScene = TransOutScene;</span>
+	}
+	else
+	{
+		return true;
+	}
+
+	if (!IsValid(PendingScene)
+		|| PendingScene-&gt;IsActorBeingDestroyed()
+<span style = "background-color:#fdd">		|| !PendingScene-&gt;IsSceneRunning())</span>
+	{
+<span style = "background-color:#fdd">		Cancel();
+		return false;</span>
+	}
+
+	return true;
+<span style = "background-color:#fdd">}</span>
+
+void UHorizonSceneEvent::Cancel()
+<span style = "background-color:#dfd">{
+	if (!IsFinished())</span>
+	{
+<span style = "background-color:#dfd">		DetachSceneDelegates();
+		SetSceneEventEnum(ESceneEvent::Cancelled);</span>
+	}
+<span style = "background-color:#dfd">}</span>
+
+void UHorizonSceneEvent::CancelAndRollbackTransIn()
+<span style = "background-color:#dfd">{
+	AHorizonSceneManager* SceneManager = SceneSystemWeakPtr.Get();</span>
+	AHorizonSceneBase* Scene = TransInScene;
+<span style = "background-color:#dfd">	Cancel();
+	if (IsValid(SceneManager) &amp;&amp; !SceneManager-&gt;IsActorBeingDestroyed())</span>
+	{
+<span style = "background-color:#dfd">		SceneManager-&gt;RollbackCancelledTransIn(Scene);</span>
+	}
+<span style = "background-color:#dfd">}</span>
+
+
+AHorizonSceneBase* UHorizonSceneEvent::GetTransInScene()
+<span style = "background-color:#fdd">{	
+	return TransInScene;
+}</span>
+
+
+UUserWidget* UHorizonSceneEvent::GetTransInSceneWidget()
+<span style = "background-color:#fdd">{</span>
+	UUserWidget* pResult = nullptr;
+<span style = "background-color:#fdd">	if (TransInScene)</span>
+	{
+<span style = "background-color:#fdd">		pResult = TransInScene-&gt;GetUserWidgetObject();
+		if(nullptr == pResult)</span>
+		{
+<span style = "background-color:#fdd">			TransInScene-&gt;InitWidget();
+			pResult = TransInScene-&gt;GetUserWidgetObject();</span>
+		}
+	}
+<span style = "background-color:#fdd">	return pResult;
+}</span>
+
+AHorizonSceneBase* UHorizonSceneEvent::GetTransOutScene() 
+<span style = "background-color:#fdd">{ 
+	return TransOutScene; 
+}</span>
+
+
+UUserWidget* UHorizonSceneEvent::GetTransOutSceneWidget()
+<span style = "background-color:#fdd">{</span>
+	UUserWidget* pResult = nullptr;
+<span style = "background-color:#fdd">	if (TransOutScene)</span>
+	{
+		pResult = TransOutScene-&gt;GetUserWidgetObject();
+	}
+<span style = "background-color:#fdd">	return pResult;
+}</span>
+
+void UHorizonSceneEvent::Init(AHorizonSceneManager* pSceneSystem, AHorizonSceneBase* pTransInScene)
+<span style = "background-color:#dfd">{
+    TransInScene = pTransInScene;
+	SetSceneEventEnum(ESceneEvent::Init);</span>
+	//TransOutScene = pTransOutScene;
+<span style = "background-color:#dfd">	SceneSystemWeakPtr = pSceneSystem;
+	verifyf(SceneSystemWeakPtr.IsValid(), TEXT("oops! something error"));</span>
+
+	
+<span style = "background-color:#dfd">}</span>
+
+
+
+void UHorizonSceneEvent::Processing()
+<span style = "background-color:#fdd">{</span>
+
+<span style = "background-color:#fdd">    if (GetSceneEventEnum() == ESceneEvent::Init)</span>
+	{
+<span style = "background-color:#fdd">        SetSceneEventEnum(ESceneEvent::TransOutCurrent);</span>
+    } 
+<span style = "background-color:#fdd">}</span>
+
+
+
+
+void UHorizonSceneEvent::TransInFinished() 
+<span style = "background-color:#dfd">{</span>
+
+<span style = "background-color:#dfd">	auto eSceneEventEnum = GetSceneEventEnum();
+	if (eSceneEventEnum == ESceneEvent::WaitTransInNext) </span>
+	{
+<span style = "background-color:#dfd">		DetachSceneDelegates();
+		if (!ResolveSceneManagerOrCancel())</span>
+		{
+			return;
+		}
+<span style = "background-color:#dfd">		SetSceneEventEnum(ESceneEvent::Finished);</span>
+	}
+	else 
+	{
+<span style = "background-color:#fdd">		ensureMsgf(false, TEXT("oops! something error, SceneEvent::OnTransInFinished() %d"), (int32)eSceneEventEnum);</span>
+	}
+
+<span style = "background-color:#dfd">}</span>
+
+
+
+void UHorizonSceneEvent::ProcessTransOut()
+<span style = "background-color:#dfd">{
+	AHorizonSceneManager* SceneManager = ResolveSceneManagerOrCancel();
+	if (!SceneManager)</span>
+	{
+		return;
+	}
+
+<span style = "background-color:#dfd">	SetSceneEventEnum(ESceneEvent::WaitTransOutCurrent);
+	if (nullptr == TransOutScene)</span>
+	{
+<span style = "background-color:#dfd">		TransOutScene = SceneManager-&gt;GetTopScene(); //GetTransOutScene();</span>
+	}
+<span style = "background-color:#dfd">	if (TransOutScene)</span>
+	{
+<span style = "background-color:#dfd">		if (!IsValid(TransOutScene) || TransOutScene-&gt;IsActorBeingDestroyed())</span>
+		{
+			Cancel();
+			return;
+		}
+<span style = "background-color:#dfd">		TransOutDelegateHandle = TransOutScene-&gt;OnTransOutFinishedNative.AddUObject(this, &amp;ThisClass::TransOutFinished);
+		TransOutScene-&gt;Exit();
+		if (!IsValid(TransOutScene) || TransOutScene-&gt;IsActorBeingDestroyed())</span>
+		{
+			Cancel();
+		}
+	}
+	else
+	{
+<span style = "background-color:#fdd">		TransOutFinished();</span>
+	}
+<span style = "background-color:#fdd">}</span>
+
+
+void UHorizonSceneEvent::ProcessTransIn()
+<span style = "background-color:#dfd">{
+	if (!ResolveSceneManagerOrCancel())</span>
+	{
+		return;
+	}
+
+<span style = "background-color:#dfd">	SetSceneEventEnum(ESceneEvent::WaitTransInNext);
+	auto transInScene = GetTransInScene();
+	if (transInScene)</span>
+	{
+<span style = "background-color:#dfd">		if (!IsValid(transInScene) || transInScene-&gt;IsActorBeingDestroyed())</span>
+		{
+			Cancel();
+			return;
+		}
+<span style = "background-color:#dfd">		TransInDelegateHandle = transInScene-&gt;OnTransInFinishedNative.AddUObject(this, &amp;ThisClass::TransInFinished);
+		transInScene-&gt;Enter();
+		if (!IsValid(transInScene) || transInScene-&gt;IsActorBeingDestroyed())</span>
+		{
+<span style = "background-color:#fdd">			Cancel();</span>
+		}
+	}
+	else
+	{
+<span style = "background-color:#fdd">		TransInFinished();</span>
+	}
+<span style = "background-color:#dfd">}</span>
+
+void UHorizonSceneEvent::TransOutFinished()
+<span style = "background-color:#dfd">{</span>
+
+<span style = "background-color:#dfd">    auto eSceneEventEnum = GetSceneEventEnum();
+    if (eSceneEventEnum == ESceneEvent::WaitTransOutCurrent)</span>
+	{
+<span style = "background-color:#dfd">		DetachSceneDelegates();
+		if (!ResolveSceneManagerOrCancel())</span>
+		{
+			return;
+		}
+<span style = "background-color:#dfd">        this-&gt;SetSceneEventEnum(ESceneEvent::TransInNext);</span>
+    }
+    else
+	{
+<span style = "background-color:#fdd">        ensureMsgf(false, TEXT("oops! something error, SceneEvent::OnTransOutFinished() %d"), (int32)eSceneEventEnum);</span>
+    }
+
+<span style = "background-color:#dfd">}</span>
+
+AHorizonSceneManager* UHorizonSceneEvent::ResolveSceneManagerOrCancel()
+<span style = "background-color:#dfd">{
+	AHorizonSceneManager* SceneManager = SceneSystemWeakPtr.Get();
+	if (!IsValid(SceneManager) || SceneManager-&gt;IsActorBeingDestroyed())</span>
+	{
+<span style = "background-color:#fdd">		Cancel();</span>
+		return nullptr;
+	}
+
+<span style = "background-color:#dfd">	return SceneManager;
+}</span>
+
+void UHorizonSceneEvent::DetachSceneDelegates()
+<span style = "background-color:#dfd">{
+	if (TransInScene &amp;&amp; TransInDelegateHandle.IsValid())</span>
+	{
+<span style = "background-color:#dfd">		TransInScene-&gt;OnTransInFinishedNative.Remove(TransInDelegateHandle);</span>
+	}
+<span style = "background-color:#dfd">	TransInDelegateHandle.Reset();</span>
+
+<span style = "background-color:#dfd">	if (TransOutScene &amp;&amp; TransOutDelegateHandle.IsValid())</span>
+	{
+<span style = "background-color:#dfd">		TransOutScene-&gt;OnTransOutFinishedNative.Remove(TransOutDelegateHandle);</span>
+	}
+	TransOutDelegateHandle.Reset();
+<span style = "background-color:#dfd">}</span>
+
+
+</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

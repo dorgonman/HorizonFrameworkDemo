@@ -1,0 +1,507 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonTutorialSystem.spec.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+#if WITH_DEV_AUTOMATION_TESTS
+
+#include "HorizonFrameworkPrivate.h"
+
+#include "Actor/HorizonSceneManager.h"
+#include "Event/HorizonSceneEvent.h"
+#include "Test/HorizonGameInstanceTestTypes.h"
+#include "Test/HorizonTutorialTestTypes.h"
+
+#include "Engine/NetworkDelegates.h"
+#include "EngineUtils.h"
+#include "GameFramework/GameModeBase.h"
+#include "GameFramework/WorldSettings.h"
+#include "Kismet/GameplayStatics.h"
+#include "Misc/AssertionMacros.h"
+#include "Misc/AutomationTest.h"
+#include "Templates/Function.h"
+#include "Tests/AutomationCommon.h"
+#include "UObject/StrongObjectPtr.h"
+
+namespace HorizonFramework::TutorialTest
+{
+class FScopedNetworkBindings
+{
+public:
+    ~FScopedNetworkBindings()
+<span style = "background-color:#fdd">    {
+        FNetDelegates::OnReceivedNetworkEncryptionToken = Token;
+        FNetDelegates::OnReceivedNetworkEncryptionAck = Ack;
+        FNetDelegates::OnReceivedNetworkEncryptionFailure = Failure;
+    }</span>
+
+private:
+    decltype(FNetDelegates::OnReceivedNetworkEncryptionToken) Token =
+        FNetDelegates::OnReceivedNetworkEncryptionToken;
+    decltype(FNetDelegates::OnReceivedNetworkEncryptionAck) Ack = FNetDelegates::OnReceivedNetworkEncryptionAck;
+    decltype(FNetDelegates::OnReceivedNetworkEncryptionFailure) Failure =
+        FNetDelegates::OnReceivedNetworkEncryptionFailure;
+};
+
+class FScopedChangeSceneEnsure
+{
+public:
+    FScopedChangeSceneEnsure()
+        : PreviousHandler(GetEnsureHandler())
+    {
+        SetEnsureHandler([this](const FEnsureHandlerArgs&amp; Args)
+<span style = "background-color:#fdd">        {</span>
+            if (Args.Expression &amp;&amp; Args.Message &amp;&amp; FCStringAnsi::Strcmp(Args.Expression, "false") == 0
+<span style = "background-color:#fdd">                &amp;&amp; FCString::Strcmp(Args.Message, TEXT("oops! can't ChangeScene")) == 0)</span>
+            {
+<span style = "background-color:#fdd">                ++HandledCount;
+                return true;</span>
+            }
+<span style = "background-color:#fdd">            return PreviousHandler ? PreviousHandler(Args) : false;
+        });</span>
+    }
+
+    ~FScopedChangeSceneEnsure()
+    {
+        SetEnsureHandler(MoveTemp(PreviousHandler));
+    }
+
+    FScopedChangeSceneEnsure(const FScopedChangeSceneEnsure&amp;) = delete;
+    FScopedChangeSceneEnsure&amp; operator=(const FScopedChangeSceneEnsure&amp;) = delete;
+
+    int32 GetHandledCount() const { return HandledCount; }
+
+private:
+    TFunction&lt;bool(const FEnsureHandlerArgs&amp;)&gt; PreviousHandler;
+    int32 HandledCount = 0;
+};
+
+struct FFixture
+{
+    explicit FFixture(FAutomationTestBase&amp; InTest)
+<span style = "background-color:#fdd">        : Test(InTest)
+    {
+    }</span>
+
+    ~FFixture()
+<span style = "background-color:#fdd">    {
+        if (UWorld* World = TestWorld.GetTestWorld())</span>
+        {
+<span style = "background-color:#fdd">            for (TActorIterator&lt;AHorizonTutorialTestSystem&gt; It(World); It; ++It)</span>
+            {
+<span style = "background-color:#fdd">                It-&gt;TutorialSceneClassList.Reset();
+            }
+            if (Manager)</span>
+            {
+<span style = "background-color:#fdd">                Manager-&gt;OnAddSceneNative.Remove(AddSceneHandle);</span>
+            }
+<span style = "background-color:#fdd">            World-&gt;SetGameInstance(OriginalGameInstance);
+            TestWorld.DestroyTestWorld(false);</span>
+        }
+<span style = "background-color:#fdd">    }</span>
+
+    bool Initialize()
+<span style = "background-color:#fdd">    {
+        if (!Test.TestTrue(TEXT("Create transient tutorial world"), TestWorld.CreateTestWorld(EWorldType::Game)))</span>
+        {
+            return false;
+        }
+<span style = "background-color:#fdd">        UWorld* World = TestWorld.GetTestWorld();</span>
+        OriginalGameInstance = World-&gt;GetGameInstance();
+<span style = "background-color:#fdd">        if (!Test.TestNotNull(TEXT("Transient tutorial world has settings"), World-&gt;GetWorldSettings()))</span>
+        {
+            return false;
+        }
+<span style = "background-color:#fdd">        World-&gt;GetWorldSettings()-&gt;DefaultGameMode = AGameModeBase::StaticClass();
+        if (!Test.TestTrue(TEXT("Begin transient tutorial world"), TestWorld.BeginPlayInTestWorld()))</span>
+        {
+            return false;
+        }
+<span style = "background-color:#fdd">        Manager = World-&gt;SpawnActor&lt;AHorizonSceneManager&gt;();
+        if (!Test.TestNotNull(TEXT("Spawn tutorial scene manager"), Manager))</span>
+        {
+<span style = "background-color:#fdd">            return false;</span>
+        }
+<span style = "background-color:#fdd">        AddSceneHandle = Manager-&gt;OnAddSceneNative.AddLambda(</span>
+            [this](AHorizonSceneBase*) { ++AddedSceneCount; });
+<span style = "background-color:#fdd">        return true;
+    }</span>
+
+    AHorizonTutorialTestSystem* SpawnSystem(
+        EHorizonTutorialExecMode::Type Mode = EHorizonTutorialExecMode::Manual)
+<span style = "background-color:#fdd">    {
+        UWorld* World = TestWorld.GetTestWorld();
+        auto* System = World-&gt;SpawnActorDeferred&lt;AHorizonTutorialTestSystem&gt;(</span>
+            AHorizonTutorialTestSystem::StaticClass(), FTransform::Identity);
+<span style = "background-color:#fdd">        if (!Test.TestNotNull(TEXT("Spawn deferred tutorial system"), System))</span>
+        {
+<span style = "background-color:#fdd">            return nullptr;</span>
+        }
+<span style = "background-color:#fdd">        System-&gt;SetTestSceneManager(Manager);</span>
+        System-&gt;TutorialExecMode = Mode;
+<span style = "background-color:#fdd">        System-&gt;TutorialSceneClassList.Add(AHorizonTutorialTestScene::StaticClass());
+        UGameplayStatics::FinishSpawningActor(System, FTransform::Identity);
+        return System;
+    }</span>
+
+    int32 CountScenes() const
+<span style = "background-color:#fdd">    {
+        int32 Count = 0;
+        for (TActorIterator&lt;AHorizonTutorialTestScene&gt; It(TestWorld.GetTestWorld()); It; ++It)</span>
+        {
+<span style = "background-color:#fdd">            ++Count;
+        }</span>
+        return Count;
+<span style = "background-color:#fdd">    }</span>
+
+    void Pump()
+<span style = "background-color:#fdd">    {
+        for (int32 Step = 0; Step &lt; 12; ++Step)</span>
+        {
+<span style = "background-color:#fdd">            Manager-&gt;Tick(0.0f);
+            for (TActorIterator&lt;AHorizonTutorialTestScene&gt; It(TestWorld.GetTestWorld()); It; ++It)</span>
+            {
+<span style = "background-color:#fdd">                It-&gt;Tick(0.0f);
+            }</span>
+        }
+<span style = "background-color:#fdd">    }</span>
+
+    FAutomationTestBase&amp; Test;
+    FScopedNetworkBindings RestoreNetworkBindings;
+    FTestWorldWrapper TestWorld;
+<span style = "background-color:#fdd">    AHorizonSceneManager* Manager = nullptr;
+    UGameInstance* OriginalGameInstance = nullptr;</span>
+    FDelegateHandle AddSceneHandle;
+<span style = "background-color:#fdd">    int32 AddedSceneCount = 0;</span>
+};
+
+struct FRequestSnapshot
+{
+    FRequestSnapshot(FFixture&amp; Fixture, AHorizonTutorialTestSystem&amp; System)
+<span style = "background-color:#fdd">        : Index(System.GetCurrentTutorialIndex())
+        , Events(Fixture.Manager-&gt;GetSceneEventList())
+        , Stack(Fixture.Manager-&gt;GetSceneStack())
+        , AddedSceneCount(Fixture.AddedSceneCount)
+        , SceneCount(Fixture.CountScenes())
+    {
+    }</span>
+
+    void ExpectUnchanged(FFixture&amp; Fixture, AHorizonTutorialTestSystem&amp; System) const
+<span style = "background-color:#fdd">    {
+        Fixture.Test.TestEqual(TEXT("Rejected request preserves selected index"),</span>
+            System.GetCurrentTutorialIndex(), Index);
+<span style = "background-color:#fdd">        Fixture.Test.TestTrue(TEXT("Rejected request preserves event identity and order"),</span>
+            Fixture.Manager-&gt;GetSceneEventList() == Events);
+<span style = "background-color:#fdd">        Fixture.Test.TestTrue(TEXT("Rejected request preserves scene stack identity"),</span>
+            Fixture.Manager-&gt;GetSceneStack() == Stack);
+<span style = "background-color:#fdd">        Fixture.Test.TestEqual(TEXT("Rejected request emits no scene addition"),</span>
+            Fixture.AddedSceneCount, AddedSceneCount);
+<span style = "background-color:#fdd">        Fixture.Test.TestEqual(TEXT("Rejected request creates no scene actor"),</span>
+            Fixture.CountScenes(), SceneCount);
+<span style = "background-color:#fdd">    }</span>
+
+    int32 Index;
+    TArray&lt;UHorizonSceneEvent*&gt; Events;
+    TArray&lt;AHorizonSceneBase*&gt; Stack;
+    int32 AddedSceneCount;
+    int32 SceneCount;
+};
+
+bool CheckFirstRunLaunch(
+    FAutomationTestBase&amp; Test, UHorizonGameInstanceTestDouble&amp; GameInstance, bool bShouldStart)
+<span style = "background-color:#fdd">{
+    FFixture Fixture(Test);
+    if (!Fixture.Initialize())</span>
+    {
+        return false;
+    }
+<span style = "background-color:#fdd">    Fixture.TestWorld.GetTestWorld()-&gt;SetGameInstance(&amp;GameInstance);</span>
+    const int32 WritesBeforeLaunch = GameInstance.WriteCallCount;
+<span style = "background-color:#fdd">    auto* System = Fixture.SpawnSystem(EHorizonTutorialExecMode::FirstAppRun);
+    if (!System)</span>
+    {
+        return false;
+    }
+<span style = "background-color:#fdd">    Test.TestEqual(TEXT("First-run flag determines exactly one startup attempt"),</span>
+        System-&gt;StartAttemptCount, bShouldStart ? 1 : 0);
+<span style = "background-color:#fdd">    Test.TestEqual(TEXT("First-run startup queues exactly one accepted scene"),</span>
+        Fixture.Manager-&gt;GetSceneEventList().Num(), bShouldStart ? 1 : 0);
+<span style = "background-color:#fdd">    Test.TestEqual(TEXT("First-run startup creates only its accepted scene"),</span>
+        Fixture.CountScenes(), bShouldStart ? 1 : 0);
+<span style = "background-color:#fdd">    if (bShouldStart)</span>
+    {
+<span style = "background-color:#fdd">        Test.TestTrue(TEXT("Eligible first-run startup reports acceptance"), System-&gt;bLastStartResult);</span>
+    }
+<span style = "background-color:#fdd">    Test.TestEqual(TEXT("First-run startup does not persist or consume the save"),</span>
+        GameInstance.WriteCallCount, WritesBeforeLaunch);
+<span style = "background-color:#fdd">    return true;
+}</span>
+}
+
+constexpr EAutomationTestFlags HorizonTutorialTestContext =
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter;
+
+using namespace HorizonFramework::TutorialTest;
+
+<span style = "background-color:#dfd">IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+    FHorizonTutorialValidIdleTest, "Plugin.HorizonFramework.Tutorial.Start.ValidIdle", HorizonTutorialTestContext)</span>
+
+bool FHorizonTutorialValidIdleTest::RunTest(const FString&amp; Parameters)
+<span style = "background-color:#fdd">{
+    FFixture Fixture(*this);
+    if (!Fixture.Initialize()) return false;
+    auto* System = Fixture.SpawnSystem();
+    if (!System) return false;
+    System-&gt;SetCurrentTutorialIndex(73);</span>
+
+<span style = "background-color:#fdd">    TestTrue(TEXT("Valid idle request reports acceptance"), System-&gt;StartTutorialByIndex(0));
+    TestEqual(TEXT("Accepted request selects its index"), System-&gt;GetCurrentTutorialIndex(), 0);
+    TestEqual(TEXT("Exactly one event is queued"), Fixture.Manager-&gt;GetSceneEventList().Num(), 1);
+    TestEqual(TEXT("Exactly one scene is created"), Fixture.CountScenes(), 1);
+    TestEqual(TEXT("Exactly one scene addition is broadcast"), Fixture.AddedSceneCount, 1);
+    auto* Scene = Fixture.Manager-&gt;GetSceneEventList().Num() == 1</span>
+        ? Cast&lt;AHorizonTutorialTestScene&gt;(Fixture.Manager-&gt;GetSceneEventList()[0]-&gt;GetTransInScene()) : nullptr;
+<span style = "background-color:#fdd">    if (!TestNotNull(TEXT("Accepted event owns a tutorial scene"), Scene)) return false;
+    TestTrue(TEXT("Accepted scene points to its tutorial system"), Scene-&gt;GetTutorialSystem() == System);
+    TestEqual(TEXT("Acceptance precedes asynchronous scene entry"), Scene-&gt;EnterCount, 0);
+    Fixture.Pump();
+    TestEqual(TEXT("Accepted tutorial enters exactly once"), Scene-&gt;EnterCount, 1);
+    TestTrue(TEXT("Accepted scene is the committed top"), Fixture.Manager-&gt;GetTopScene() == Scene);
+    TestTrue(TEXT("Committed tutorial is running"), System-&gt;IsTutorialRunning());
+    TestEqual(TEXT("Completed start event leaves an idle queue"), Fixture.Manager-&gt;GetSceneEventList().Num(), 0);
+    return true;
+}</span>
+
+<span style = "background-color:#dfd">IMPLEMENT_SIMPLE_AUTOMATION_TEST(</span>
+    FHorizonTutorialNegativeIndexTest, "Plugin.HorizonFramework.Tutorial.Bounds.NegativeIndex",
+<span style = "background-color:#dfd">    HorizonTutorialTestContext)</span>
+
+bool FHorizonTutorialNegativeIndexTest::RunTest(const FString&amp; Parameters)
+<span style = "background-color:#fdd">{
+    FFixture Fixture(*this);
+    if (!Fixture.Initialize()) return false;
+    auto* System = Fixture.SpawnSystem();
+    if (!System) return false;
+    System-&gt;SetCurrentTutorialIndex(73);
+    const FRequestSnapshot Before(Fixture, *System);
+    TestFalse(TEXT("Negative index is rejected"), System-&gt;StartTutorialByIndex(-1));
+    Before.ExpectUnchanged(Fixture, *System);
+    return true;
+}</span>
+
+<span style = "background-color:#dfd">IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+    FHorizonTutorialNumAndEmptyTest, "Plugin.HorizonFramework.Tutorial.Bounds.NumAndEmpty", HorizonTutorialTestContext)</span>
+
+bool FHorizonTutorialNumAndEmptyTest::RunTest(const FString&amp; Parameters)
+<span style = "background-color:#fdd">{
+    FFixture Fixture(*this);
+    if (!Fixture.Initialize()) return false;
+    auto* System = Fixture.SpawnSystem();
+    if (!System) return false;
+    System-&gt;SetCurrentTutorialIndex(73);
+    const FRequestSnapshot Before(Fixture, *System);
+    TestFalse(TEXT("Index equal to Num is rejected"),</span>
+        System-&gt;StartTutorialByIndex(System-&gt;TutorialSceneClassList.Num()));
+<span style = "background-color:#fdd">    Before.ExpectUnchanged(Fixture, *System);
+    System-&gt;TutorialSceneClassList.Reset();
+    TestFalse(TEXT("Empty-list request is rejected"), System-&gt;StartTutorialByIndex(0));
+    Before.ExpectUnchanged(Fixture, *System);
+    return true;
+}</span>
+
+<span style = "background-color:#dfd">IMPLEMENT_SIMPLE_AUTOMATION_TEST(</span>
+    FHorizonTutorialBusyTest, "Plugin.HorizonFramework.Tutorial.Start.PendingAndCommittedBusy",
+<span style = "background-color:#dfd">    HorizonTutorialTestContext)</span>
+
+bool FHorizonTutorialBusyTest::RunTest(const FString&amp; Parameters)
+<span style = "background-color:#fdd">{
+    FFixture Fixture(*this);
+    if (!Fixture.Initialize()) return false;
+    auto* System = Fixture.SpawnSystem();
+    if (!System) return false;
+    System-&gt;TutorialSceneClassList.Add(AHorizonTutorialTestScene::StaticClass());
+    TestTrue(TEXT("Initial request is accepted"), System-&gt;StartTutorialByIndex(0));
+    const FRequestSnapshot Pending(Fixture, *System);
+    TestFalse(TEXT("Immediate request is rejected while the first start is pending"), System-&gt;StartTutorialByIndex(1));
+    Pending.ExpectUnchanged(Fixture, *System);
+    Fixture.Pump();
+    const FRequestSnapshot Committed(Fixture, *System);
+    TestFalse(TEXT("Request is rejected while a tutorial is committed"), System-&gt;StartTutorialByIndex(1));
+    Committed.ExpectUnchanged(Fixture, *System);
+    return true;
+}</span>
+
+<span style = "background-color:#dfd">IMPLEMENT_SIMPLE_AUTOMATION_TEST(</span>
+    FHorizonTutorialReentrantTest, "Plugin.HorizonFramework.Tutorial.Start.ReentrantRequest",
+<span style = "background-color:#dfd">    HorizonTutorialTestContext)</span>
+
+bool FHorizonTutorialReentrantTest::RunTest(const FString&amp; Parameters)
+<span style = "background-color:#fdd">{
+    FFixture Fixture(*this);
+    if (!Fixture.Initialize()) return false;
+    auto* System = Fixture.SpawnSystem();
+    if (!System) return false;
+    System-&gt;TutorialSceneClassList.Add(AHorizonTutorialTestScene::StaticClass());
+    bool bReentered = false;
+    bool bReentrantAccepted = true;
+    const FDelegateHandle ReentrantHandle = Fixture.Manager-&gt;OnAddSceneNative.AddLambda(</span>
+        [&amp;](AHorizonSceneBase*)
+        {
+            if (!bReentered)
+            {
+                bReentered = true;
+                bReentrantAccepted = System-&gt;StartTutorialByIndex(1);
+            }
+        });
+<span style = "background-color:#fdd">    const bool bOuterAccepted = System-&gt;StartTutorialByIndex(0);
+    Fixture.Manager-&gt;OnAddSceneNative.Remove(ReentrantHandle);
+    TestTrue(TEXT("Outer request is accepted"), bOuterAccepted);
+    TestTrue(TEXT("Scene-add observer attempted reentrant start"), bReentered);
+    TestFalse(TEXT("Reentrant start is rejected"), bReentrantAccepted);
+    TestEqual(TEXT("Reentrant start does not replace the accepted index"), System-&gt;GetCurrentTutorialIndex(), 0);
+    TestEqual(TEXT("Reentrancy leaves one queued event"), Fixture.Manager-&gt;GetSceneEventList().Num(), 1);
+    TestEqual(TEXT("Reentrancy creates one scene"), Fixture.CountScenes(), 1);
+    TestEqual(TEXT("Reentrancy broadcasts one scene addition"), Fixture.AddedSceneCount, 1);
+    return true;
+}</span>
+
+<span style = "background-color:#dfd">IMPLEMENT_SIMPLE_AUTOMATION_TEST(</span>
+    FHorizonTutorialMissingDependencyTest, "Plugin.HorizonFramework.Tutorial.Start.MissingDependencies",
+<span style = "background-color:#dfd">    HorizonTutorialTestContext)</span>
+
+bool FHorizonTutorialMissingDependencyTest::RunTest(const FString&amp; Parameters)
+<span style = "background-color:#fdd">{
+    FFixture Fixture(*this);
+    if (!Fixture.Initialize()) return false;
+    auto* System = Fixture.SpawnSystem();
+    if (!System) return false;
+    System-&gt;SetCurrentTutorialIndex(73);
+    const FRequestSnapshot Before(Fixture, *System);
+    System-&gt;TutorialSceneClassList[0] = nullptr;
+    TestFalse(TEXT("Null tutorial class is rejected"), System-&gt;StartTutorialByIndex(0));
+    Before.ExpectUnchanged(Fixture, *System);
+    System-&gt;TutorialSceneClassList[0] = AHorizonTutorialTestScene::StaticClass();</span>
+    System-&gt;SetTestSceneManager(nullptr);
+<span style = "background-color:#fdd">    TestFalse(TEXT("Missing manager is rejected"), System-&gt;StartTutorialByIndex(0));
+    TestFalse(TEXT("Missing manager is not a running tutorial"), System-&gt;IsTutorialRunning());
+    Before.ExpectUnchanged(Fixture, *System);
+    return true;
+}</span>
+
+<span style = "background-color:#dfd">IMPLEMENT_SIMPLE_AUTOMATION_TEST(</span>
+    FHorizonTutorialCreationFailureTest, "Plugin.HorizonFramework.Tutorial.Start.SceneCreationFailure",
+<span style = "background-color:#dfd">    HorizonTutorialTestContext)</span>
+
+bool FHorizonTutorialCreationFailureTest::RunTest(const FString&amp; Parameters)
+<span style = "background-color:#fdd">{
+    FFixture Fixture(*this);
+    if (!Fixture.Initialize()) return false;
+    auto* System = Fixture.SpawnSystem();
+    if (!System) return false;
+    System-&gt;SetCurrentTutorialIndex(73);
+    System-&gt;TutorialSceneClassList[0] = AHorizonTutorialAbstractTestScene::StaticClass();
+    const FRequestSnapshot Before(Fixture, *System);
+    AddExpectedErrorPlain(TEXT("SpawnActor failed because class HorizonTutorialAbstractTestScene is abstract"));
+    AddExpectedErrorPlain(TEXT("Failed to spawn scene actor for class: HorizonTutorialAbstractTestScene"));</span>
+    int32 ExpectedEnsureCount = 0;
+    {
+        // This non-null abstract class reaches ChangeScene's failed-spawn ensure, not its null-class check.
+<span style = "background-color:#fdd">        FScopedChangeSceneEnsure ExpectedEnsure;
+        TestFalse(TEXT("Real scene-creation failure is rejected"), System-&gt;StartTutorialByIndex(0));
+        ExpectedEnsureCount = ExpectedEnsure.GetHandledCount();
+    }</span>
+    // ensure reports only once per process; an earlier case may already have consumed this call site.
+<span style = "background-color:#fdd">    AddInfo(FString::Printf(TEXT("Expected failed-spawn ensure count: %d"), ExpectedEnsureCount));
+    TestTrue(TEXT("Failed-spawn ensure occurs at most once"), ExpectedEnsureCount &lt;= 1);
+    TestFalse(TEXT("Failed creation leaves no running tutorial"), System-&gt;IsTutorialRunning());
+    Before.ExpectUnchanged(Fixture, *System);
+    return true;
+}</span>
+
+<span style = "background-color:#dfd">IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+    FHorizonTutorialNextOnExitTest, "Plugin.HorizonFramework.Tutorial.Sequence.NextOnExit", HorizonTutorialTestContext)</span>
+
+bool FHorizonTutorialNextOnExitTest::RunTest(const FString&amp; Parameters)
+<span style = "background-color:#fdd">{
+    FFixture Fixture(*this);
+    if (!Fixture.Initialize()) return false;
+    auto* System = Fixture.SpawnSystem();
+    if (!System) return false;
+    System-&gt;TutorialSceneClassList.Add(AHorizonTutorialTestScene::StaticClass());
+    TestTrue(TEXT("First tutorial is accepted"), System-&gt;StartTutorialByIndex(0));
+    Fixture.Pump();
+    auto* First = Cast&lt;AHorizonTutorialTestScene&gt;(Fixture.Manager-&gt;GetTopScene());
+    if (!TestNotNull(TEXT("First tutorial is committed"), First)) return false;
+    const TSharedRef&lt;int32&gt; FirstExitCount = MakeShared&lt;int32&gt;(0);
+    First-&gt;OnExitTutorialSceneDelegateNative.AddLambda([FirstExitCount]() { ++*FirstExitCount; });
+    First-&gt;FinishTutorialTask();
+    TestEqual(TEXT("Task completion advances the selected index once"), System-&gt;GetCurrentTutorialIndex(), 1);
+    Fixture.Pump();
+    auto* Second = Cast&lt;AHorizonTutorialTestScene&gt;(Fixture.Manager-&gt;GetTopScene());
+    if (!TestNotNull(TEXT("Next tutorial is committed after the pop completes"), Second)) return false;
+    TestTrue(TEXT("Next tutorial is a distinct instance"), Second != First);
+    TestEqual(TEXT("Outgoing tutorial exits once"), *FirstExitCount, 1);
+    TestEqual(TEXT("Next tutorial enters once"), Second-&gt;EnterCount, 1);
+    TestEqual(TEXT("Only the two sequenced scenes were created"), Fixture.AddedSceneCount, 2);
+    TestEqual(TEXT("Next tutorial retains its selected index"), System-&gt;GetCurrentTutorialIndex(), 1);
+    TestEqual(TEXT("Sequenced start leaves no unfinished queue work"), Fixture.Manager-&gt;GetSceneEventList().Num(), 0);
+    return true;
+}</span>
+
+<span style = "background-color:#dfd">IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+    FHorizonTutorialFirstRunTest, "Plugin.HorizonFramework.Tutorial.FirstRun.SaveContract", HorizonTutorialTestContext)</span>
+
+bool FHorizonTutorialFirstRunTest::RunTest(const FString&amp; Parameters)
+<span style = "background-color:#fdd">{
+    TStrongObjectPtr&lt;UHorizonGameInstanceTestDouble&gt; GameInstance(NewObject&lt;UHorizonGameInstanceTestDouble&gt;());
+    GameInstance-&gt;bAutoSave = false;
+    if (!CheckFirstRunLaunch(*this, *GameInstance.Get(), true)) return false;
+    UHorizonSaveGame* SaveGame = GameInstance-&gt;GetSaveGame();
+    if (!TestNotNull(TEXT("First-run startup materializes save state"), SaveGame)) return false;
+    TestTrue(TEXT("Startup preserves first-run until a successful write"), SaveGame-&gt;bFirstAppRun);
+    TestEqual(TEXT("Startup does not write"), GameInstance-&gt;WriteCallCount, 0);
+    TestEqual(TEXT("Default slot name is unchanged"), SaveGame-&gt;SaveSlotName, FString(TEXT("HorizonSaveGame")));
+    TestEqual(TEXT("Default user index is unchanged"), SaveGame-&gt;UserIndex, 0);</span>
+
+<span style = "background-color:#fdd">    GameInstance-&gt;bWriteSucceeds = false;
+    GameInstance-&gt;SaveGame();
+    TestEqual(TEXT("Failed persistence attempts one write"), GameInstance-&gt;WriteCallCount, 1);
+    TestTrue(TEXT("Failed persistence preserves first-run eligibility"), SaveGame-&gt;bFirstAppRun);
+    if (!CheckFirstRunLaunch(*this, *GameInstance.Get(), true)) return false;</span>
+
+<span style = "background-color:#fdd">    GameInstance-&gt;bWriteSucceeds = true;
+    GameInstance-&gt;SaveGame();
+    TestEqual(TEXT("Successful retry performs the second write"), GameInstance-&gt;WriteCallCount, 2);
+    TestFalse(TEXT("Successful persistence consumes first-run eligibility"), SaveGame-&gt;bFirstAppRun);
+    TStrongObjectPtr&lt;UHorizonGameInstanceTestDouble&gt; ReloadedInstance(NewObject&lt;UHorizonGameInstanceTestDouble&gt;());
+    ReloadedInstance-&gt;bAutoSave = false;</span>
+    ReloadedInstance-&gt;bReturnLoadedSaveGame = true;
+<span style = "background-color:#fdd">    ReloadedInstance-&gt;LoadedSaveGame = SaveGame;
+    if (!CheckFirstRunLaunch(*this, *ReloadedInstance.Get(), false)) return false;
+    TestTrue(TEXT("Reload selects the existing save object"), ReloadedInstance-&gt;GetSaveGame() == SaveGame);
+    TestEqual(TEXT("Reloaded startup does not rewrite the save"), ReloadedInstance-&gt;WriteCallCount, 0);
+    return true;
+}</span>
+
+#endif</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

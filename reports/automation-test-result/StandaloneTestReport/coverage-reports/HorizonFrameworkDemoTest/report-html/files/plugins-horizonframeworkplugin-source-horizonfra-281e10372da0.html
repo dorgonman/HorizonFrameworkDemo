@@ -304,7 +304,7 @@ tbody tr:hover td {
         <h1>HorizonTutorialSystem.spec.cpp</h1>
         <p>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Test/HorizonTutorialSystem.spec.cpp · Per-file coverage drilldown with source embedded at report generation time when resolvable.</p>
       </div>
-      <div class="chip-row"><span class="chip">Line: 97.21%</span></div>
+      <div class="chip-row"><span class="chip">Line: 6.45%</span></div>
     </header>
     
 <nav class="breadcrumbs"><a href="../index.html">Coverage</a><span class="sep">/</span><a href="../modules/plugins-horizonframeworkplugin-source-horizonfra-9c28051e0357.html">Plugins/HorizonFrameworkPlugin/Source/HorizonFramework</a><span class="sep">/</span><span>HorizonTutorialSystem.spec.cpp</span></nav>
@@ -313,7 +313,7 @@ tbody tr:hover td {
   <h2>File overview</h2>
   <div class="card-grid">
     <div class="card"><span class="label">Module</span><div class="value compact">Plugins/HorizonFrameworkPlugin/Source/HorizonFramework</div></div>
-    <div class="card"><span class="label">Line coverage</span><div class="value metric-good">97.21%</div></div>
+    <div class="card"><span class="label">Line coverage</span><div class="value metric-bad">6.45%</div></div>
     
   </div>
 </section>
@@ -452,29 +452,29 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>    ~FScopedNetworkBindings()</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>27</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    {</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>28</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        FNetDelegates::OnReceivedNetworkEncryptionToken = Token;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>29</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        FNetDelegates::OnReceivedNetworkEncryptionAck = Ack;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>30</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        FNetDelegates::OnReceivedNetworkEncryptionFailure = Failure;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>31</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    }</pre></td>
 </tr><tr class="source-neutral">
@@ -557,9 +557,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>        SetEnsureHandler([this](const FEnsureHandlerArgs&amp; Args)</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>48</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        {</pre></td>
 </tr><tr class="source-neutral">
@@ -567,9 +567,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>            if (Args.Expression &amp;&amp; Args.Message &amp;&amp; FCStringAnsi::Strcmp(Args.Expression, &quot;false&quot;) == 0</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>50</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>                &amp;&amp; FCString::Strcmp(Args.Message, TEXT(&quot;oops! can&#x27;t ChangeScene&quot;)) == 0)</pre></td>
 </tr><tr class="source-neutral">
@@ -577,14 +577,14 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>            {</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>52</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>                ++HandledCount;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>53</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>                return true;</pre></td>
 </tr><tr class="source-neutral">
@@ -597,9 +597,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>            return PreviousHandler ? PreviousHandler(Args) : false;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>56</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        });</pre></td>
 </tr><tr class="source-neutral">
@@ -617,19 +617,19 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>    ~FScopedChangeSceneEnsure()</pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-neutral">
   <td>60</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>    {</pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-neutral">
   <td>61</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>        SetEnsureHandler(MoveTemp(PreviousHandler));</pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-neutral">
   <td>62</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>    }</pre></td>
 </tr><tr class="source-neutral">
@@ -702,19 +702,19 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>    explicit FFixture(FAutomationTestBase&amp; InTest)</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>77</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        : Test(InTest)</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>78</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    {</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>79</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    }</pre></td>
 </tr><tr class="source-neutral">
@@ -727,14 +727,14 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>    ~FFixture()</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>82</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    {</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>83</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        if (UWorld* World = TestWorld.GetTestWorld())</pre></td>
 </tr><tr class="source-neutral">
@@ -742,9 +742,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>        {</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>85</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>            for (TActorIterator&lt;AHorizonTutorialTestSystem&gt; It(World); It; ++It)</pre></td>
 </tr><tr class="source-neutral">
@@ -752,19 +752,19 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>            {</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>87</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>                It-&gt;TutorialSceneClassList.Reset();</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>88</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>            }</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>89</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>            if (Manager)</pre></td>
 </tr><tr class="source-neutral">
@@ -772,9 +772,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>            {</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>91</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>                Manager-&gt;OnAddSceneNative.Remove(AddSceneHandle);</pre></td>
 </tr><tr class="source-neutral">
@@ -782,14 +782,14 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>            }</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>93</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>            World-&gt;SetGameInstance(OriginalGameInstance);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>94</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>            TestWorld.DestroyTestWorld(false);</pre></td>
 </tr><tr class="source-neutral">
@@ -797,9 +797,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>        }</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>96</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    }</pre></td>
 </tr><tr class="source-neutral">
@@ -812,14 +812,14 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>    bool Initialize()</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>99</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    {</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>100</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        if (!Test.TestTrue(TEXT(&quot;Create transient tutorial world&quot;), TestWorld.CreateTestWorld(EWorldType::Game)))</pre></td>
 </tr><tr class="source-neutral">
@@ -837,19 +837,19 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>        }</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>104</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        UWorld* World = TestWorld.GetTestWorld();</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-neutral">
   <td>105</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>        OriginalGameInstance = World-&gt;GetGameInstance();</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>106</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        if (!Test.TestNotNull(TEXT(&quot;Transient tutorial world has settings&quot;), World-&gt;GetWorldSettings()))</pre></td>
 </tr><tr class="source-neutral">
@@ -867,14 +867,14 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>        }</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>110</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        World-&gt;GetWorldSettings()-&gt;DefaultGameMode = AGameModeBase::StaticClass();</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>111</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        if (!Test.TestTrue(TEXT(&quot;Begin transient tutorial world&quot;), TestWorld.BeginPlayInTestWorld()))</pre></td>
 </tr><tr class="source-neutral">
@@ -892,14 +892,14 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>        }</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>115</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        Manager = World-&gt;SpawnActor&lt;AHorizonSceneManager&gt;();</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>116</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        if (!Test.TestNotNull(TEXT(&quot;Spawn tutorial scene manager&quot;), Manager))</pre></td>
 </tr><tr class="source-neutral">
@@ -917,9 +917,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>        }</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>120</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        AddSceneHandle = Manager-&gt;OnAddSceneNative.AddLambda(</pre></td>
 </tr><tr class="source-neutral">
@@ -927,14 +927,14 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>            [this](AHorizonSceneBase*) { ++AddedSceneCount; });</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>122</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        return true;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>123</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    }</pre></td>
 </tr><tr class="source-neutral">
@@ -952,19 +952,19 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>        EHorizonTutorialExecMode::Type Mode = EHorizonTutorialExecMode::Manual)</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>127</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    {</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>128</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        UWorld* World = TestWorld.GetTestWorld();</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>129</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        auto* System = World-&gt;SpawnActorDeferred&lt;AHorizonTutorialTestSystem&gt;(</pre></td>
 </tr><tr class="source-neutral">
@@ -972,9 +972,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>            AHorizonTutorialTestSystem::StaticClass(), FTransform::Identity);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>131</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        if (!Test.TestNotNull(TEXT(&quot;Spawn deferred tutorial system&quot;), System))</pre></td>
 </tr><tr class="source-neutral">
@@ -992,34 +992,34 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>        }</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>135</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        System-&gt;SetTestSceneManager(Manager);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-neutral">
   <td>136</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>        System-&gt;TutorialExecMode = Mode;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>137</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        System-&gt;TutorialSceneClassList.Add(AHorizonTutorialTestScene::StaticClass());</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>138</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        UGameplayStatics::FinishSpawningActor(System, FTransform::Identity);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>139</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        return System;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>140</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    }</pre></td>
 </tr><tr class="source-neutral">
@@ -1032,19 +1032,19 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>    int32 CountScenes() const</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>143</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    {</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>144</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        int32 Count = 0;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>145</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        for (TActorIterator&lt;AHorizonTutorialTestScene&gt; It(TestWorld.GetTestWorld()); It; ++It)</pre></td>
 </tr><tr class="source-neutral">
@@ -1052,14 +1052,14 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>        {</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>147</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>            ++Count;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>148</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        }</pre></td>
 </tr><tr class="source-neutral">
@@ -1067,9 +1067,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>        return Count;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>150</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    }</pre></td>
 </tr><tr class="source-neutral">
@@ -1082,14 +1082,14 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>    void Pump()</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>153</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    {</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>154</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        for (int32 Step = 0; Step &lt; 12; ++Step)</pre></td>
 </tr><tr class="source-neutral">
@@ -1097,14 +1097,14 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>        {</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>156</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>            Manager-&gt;Tick(0.0f);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>157</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>            for (TActorIterator&lt;AHorizonTutorialTestScene&gt; It(TestWorld.GetTestWorld()); It; ++It)</pre></td>
 </tr><tr class="source-neutral">
@@ -1112,14 +1112,14 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>            {</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>159</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>                It-&gt;Tick(0.0f);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>160</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>            }</pre></td>
 </tr><tr class="source-neutral">
@@ -1127,9 +1127,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>        }</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>162</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    }</pre></td>
 </tr><tr class="source-neutral">
@@ -1152,14 +1152,14 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>    FTestWorldWrapper TestWorld;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>167</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    AHorizonSceneManager* Manager = nullptr;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>168</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    UGameInstance* OriginalGameInstance = nullptr;</pre></td>
 </tr><tr class="source-neutral">
@@ -1167,9 +1167,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>    FDelegateHandle AddSceneHandle;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>170</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    int32 AddedSceneCount = 0;</pre></td>
 </tr><tr class="source-neutral">
@@ -1197,39 +1197,39 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>    FRequestSnapshot(FFixture&amp; Fixture, AHorizonTutorialTestSystem&amp; System)</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>176</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        : Index(System.GetCurrentTutorialIndex())</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>177</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        , Events(Fixture.Manager-&gt;GetSceneEventList())</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>178</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        , Stack(Fixture.Manager-&gt;GetSceneStack())</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>179</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        , AddedSceneCount(Fixture.AddedSceneCount)</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>180</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        , SceneCount(Fixture.CountScenes())</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>181</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    {</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>182</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    }</pre></td>
 </tr><tr class="source-neutral">
@@ -1242,14 +1242,14 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>    void ExpectUnchanged(FFixture&amp; Fixture, AHorizonTutorialTestSystem&amp; System) const</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>185</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    {</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>186</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        Fixture.Test.TestEqual(TEXT(&quot;Rejected request preserves selected index&quot;),</pre></td>
 </tr><tr class="source-neutral">
@@ -1257,9 +1257,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>            System.GetCurrentTutorialIndex(), Index);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>188</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        Fixture.Test.TestTrue(TEXT(&quot;Rejected request preserves event identity and order&quot;),</pre></td>
 </tr><tr class="source-neutral">
@@ -1267,9 +1267,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>            Fixture.Manager-&gt;GetSceneEventList() == Events);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>190</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        Fixture.Test.TestTrue(TEXT(&quot;Rejected request preserves scene stack identity&quot;),</pre></td>
 </tr><tr class="source-neutral">
@@ -1277,9 +1277,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>            Fixture.Manager-&gt;GetSceneStack() == Stack);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>192</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        Fixture.Test.TestEqual(TEXT(&quot;Rejected request emits no scene addition&quot;),</pre></td>
 </tr><tr class="source-neutral">
@@ -1287,9 +1287,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>            Fixture.AddedSceneCount, AddedSceneCount);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>194</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        Fixture.Test.TestEqual(TEXT(&quot;Rejected request creates no scene actor&quot;),</pre></td>
 </tr><tr class="source-neutral">
@@ -1297,9 +1297,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>            Fixture.CountScenes(), SceneCount);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>196</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    }</pre></td>
 </tr><tr class="source-neutral">
@@ -1352,19 +1352,19 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>    FAutomationTestBase&amp; Test, UHorizonGameInstanceTestDouble&amp; GameInstance, bool bShouldStart)</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>207</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>{</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>208</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    FFixture Fixture(Test);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>209</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    if (!Fixture.Initialize())</pre></td>
 </tr><tr class="source-neutral">
@@ -1382,24 +1382,24 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>    }</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>213</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    Fixture.TestWorld.GetTestWorld()-&gt;SetGameInstance(&amp;GameInstance);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-neutral">
   <td>214</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>    const int32 WritesBeforeLaunch = GameInstance.WriteCallCount;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>215</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    auto* System = Fixture.SpawnSystem(EHorizonTutorialExecMode::FirstAppRun);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>216</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    if (!System)</pre></td>
 </tr><tr class="source-neutral">
@@ -1417,9 +1417,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>    }</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>220</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    Test.TestEqual(TEXT(&quot;First-run flag determines exactly one startup attempt&quot;),</pre></td>
 </tr><tr class="source-neutral">
@@ -1427,9 +1427,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>        System-&gt;StartAttemptCount, bShouldStart ? 1 : 0);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>222</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    Test.TestEqual(TEXT(&quot;First-run startup queues exactly one accepted scene&quot;),</pre></td>
 </tr><tr class="source-neutral">
@@ -1437,9 +1437,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>        Fixture.Manager-&gt;GetSceneEventList().Num(), bShouldStart ? 1 : 0);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>224</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    Test.TestEqual(TEXT(&quot;First-run startup creates only its accepted scene&quot;),</pre></td>
 </tr><tr class="source-neutral">
@@ -1447,9 +1447,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>        Fixture.CountScenes(), bShouldStart ? 1 : 0);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>226</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    if (bShouldStart)</pre></td>
 </tr><tr class="source-neutral">
@@ -1457,9 +1457,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>    {</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>228</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        Test.TestTrue(TEXT(&quot;Eligible first-run startup reports acceptance&quot;), System-&gt;bLastStartResult);</pre></td>
 </tr><tr class="source-neutral">
@@ -1467,9 +1467,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>    }</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>230</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    Test.TestEqual(TEXT(&quot;First-run startup does not persist or consume the save&quot;),</pre></td>
 </tr><tr class="source-neutral">
@@ -1477,14 +1477,14 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>        GameInstance.WriteCallCount, WritesBeforeLaunch);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>232</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    return true;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>233</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>}</pre></td>
 </tr><tr class="source-neutral">
@@ -1542,34 +1542,34 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>bool FHorizonTutorialValidIdleTest::RunTest(const FString&amp; Parameters)</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>245</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>{</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>246</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    FFixture Fixture(*this);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>247</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    if (!Fixture.Initialize()) return false;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>248</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    auto* System = Fixture.SpawnSystem();</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>249</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    if (!System) return false;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>250</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    System-&gt;SetCurrentTutorialIndex(73);</pre></td>
 </tr><tr class="source-neutral">
@@ -1577,34 +1577,34 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre></pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>252</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestTrue(TEXT(&quot;Valid idle request reports acceptance&quot;), System-&gt;StartTutorialByIndex(0));</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>253</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestEqual(TEXT(&quot;Accepted request selects its index&quot;), System-&gt;GetCurrentTutorialIndex(), 0);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>254</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestEqual(TEXT(&quot;Exactly one event is queued&quot;), Fixture.Manager-&gt;GetSceneEventList().Num(), 1);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>255</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestEqual(TEXT(&quot;Exactly one scene is created&quot;), Fixture.CountScenes(), 1);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>256</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestEqual(TEXT(&quot;Exactly one scene addition is broadcast&quot;), Fixture.AddedSceneCount, 1);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>257</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    auto* Scene = Fixture.Manager-&gt;GetSceneEventList().Num() == 1</pre></td>
 </tr><tr class="source-neutral">
@@ -1612,54 +1612,54 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>        ? Cast&lt;AHorizonTutorialTestScene&gt;(Fixture.Manager-&gt;GetSceneEventList()[0]-&gt;GetTransInScene()) : nullptr;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>259</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    if (!TestNotNull(TEXT(&quot;Accepted event owns a tutorial scene&quot;), Scene)) return false;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>260</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestTrue(TEXT(&quot;Accepted scene points to its tutorial system&quot;), Scene-&gt;GetTutorialSystem() == System);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>261</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestEqual(TEXT(&quot;Acceptance precedes asynchronous scene entry&quot;), Scene-&gt;EnterCount, 0);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>262</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    Fixture.Pump();</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>263</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestEqual(TEXT(&quot;Accepted tutorial enters exactly once&quot;), Scene-&gt;EnterCount, 1);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>264</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestTrue(TEXT(&quot;Accepted scene is the committed top&quot;), Fixture.Manager-&gt;GetTopScene() == Scene);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>265</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestTrue(TEXT(&quot;Committed tutorial is running&quot;), System-&gt;IsTutorialRunning());</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>266</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestEqual(TEXT(&quot;Completed start event leaves an idle queue&quot;), Fixture.Manager-&gt;GetSceneEventList().Num(), 0);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>267</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    return true;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>268</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>}</pre></td>
 </tr><tr class="source-neutral">
@@ -1692,59 +1692,59 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>bool FHorizonTutorialNegativeIndexTest::RunTest(const FString&amp; Parameters)</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>275</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>{</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>276</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    FFixture Fixture(*this);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>277</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    if (!Fixture.Initialize()) return false;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>278</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    auto* System = Fixture.SpawnSystem();</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>279</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    if (!System) return false;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>280</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    System-&gt;SetCurrentTutorialIndex(73);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>281</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    const FRequestSnapshot Before(Fixture, *System);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>282</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestFalse(TEXT(&quot;Negative index is rejected&quot;), System-&gt;StartTutorialByIndex(-1));</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>283</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    Before.ExpectUnchanged(Fixture, *System);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>284</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    return true;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>285</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>}</pre></td>
 </tr><tr class="source-neutral">
@@ -1772,44 +1772,44 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>bool FHorizonTutorialNumAndEmptyTest::RunTest(const FString&amp; Parameters)</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>291</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>{</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>292</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    FFixture Fixture(*this);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>293</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    if (!Fixture.Initialize()) return false;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>294</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    auto* System = Fixture.SpawnSystem();</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>295</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    if (!System) return false;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>296</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    System-&gt;SetCurrentTutorialIndex(73);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>297</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    const FRequestSnapshot Before(Fixture, *System);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>298</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestFalse(TEXT(&quot;Index equal to Num is rejected&quot;),</pre></td>
 </tr><tr class="source-neutral">
@@ -1817,34 +1817,34 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>        System-&gt;StartTutorialByIndex(System-&gt;TutorialSceneClassList.Num()));</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>300</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    Before.ExpectUnchanged(Fixture, *System);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>301</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    System-&gt;TutorialSceneClassList.Reset();</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>302</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestFalse(TEXT(&quot;Empty-list request is rejected&quot;), System-&gt;StartTutorialByIndex(0));</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>303</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    Before.ExpectUnchanged(Fixture, *System);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>304</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    return true;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>305</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>}</pre></td>
 </tr><tr class="source-neutral">
@@ -1877,84 +1877,84 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>bool FHorizonTutorialBusyTest::RunTest(const FString&amp; Parameters)</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>312</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>{</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>313</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    FFixture Fixture(*this);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>314</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    if (!Fixture.Initialize()) return false;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>315</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    auto* System = Fixture.SpawnSystem();</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>316</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    if (!System) return false;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>317</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    System-&gt;TutorialSceneClassList.Add(AHorizonTutorialTestScene::StaticClass());</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>318</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestTrue(TEXT(&quot;Initial request is accepted&quot;), System-&gt;StartTutorialByIndex(0));</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>319</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    const FRequestSnapshot Pending(Fixture, *System);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>320</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestFalse(TEXT(&quot;Immediate request is rejected while the first start is pending&quot;), System-&gt;StartTutorialByIndex(1));</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>321</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    Pending.ExpectUnchanged(Fixture, *System);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>322</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    Fixture.Pump();</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>323</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    const FRequestSnapshot Committed(Fixture, *System);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>324</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestFalse(TEXT(&quot;Request is rejected while a tutorial is committed&quot;), System-&gt;StartTutorialByIndex(1));</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>325</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    Committed.ExpectUnchanged(Fixture, *System);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>326</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    return true;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>327</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>}</pre></td>
 </tr><tr class="source-neutral">
@@ -1987,49 +1987,49 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>bool FHorizonTutorialReentrantTest::RunTest(const FString&amp; Parameters)</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>334</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>{</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>335</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    FFixture Fixture(*this);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>336</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    if (!Fixture.Initialize()) return false;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>337</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    auto* System = Fixture.SpawnSystem();</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>338</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    if (!System) return false;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>339</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    System-&gt;TutorialSceneClassList.Add(AHorizonTutorialTestScene::StaticClass());</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>340</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    bool bReentered = false;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>341</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    bool bReentrantAccepted = true;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>342</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    const FDelegateHandle ReentrantHandle = Fixture.Manager-&gt;OnAddSceneNative.AddLambda(</pre></td>
 </tr><tr class="source-neutral">
@@ -2072,59 +2072,59 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>        });</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>351</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    const bool bOuterAccepted = System-&gt;StartTutorialByIndex(0);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>352</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    Fixture.Manager-&gt;OnAddSceneNative.Remove(ReentrantHandle);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>353</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestTrue(TEXT(&quot;Outer request is accepted&quot;), bOuterAccepted);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>354</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestTrue(TEXT(&quot;Scene-add observer attempted reentrant start&quot;), bReentered);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>355</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestFalse(TEXT(&quot;Reentrant start is rejected&quot;), bReentrantAccepted);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>356</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestEqual(TEXT(&quot;Reentrant start does not replace the accepted index&quot;), System-&gt;GetCurrentTutorialIndex(), 0);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>357</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestEqual(TEXT(&quot;Reentrancy leaves one queued event&quot;), Fixture.Manager-&gt;GetSceneEventList().Num(), 1);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>358</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestEqual(TEXT(&quot;Reentrancy creates one scene&quot;), Fixture.CountScenes(), 1);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>359</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestEqual(TEXT(&quot;Reentrancy broadcasts one scene addition&quot;), Fixture.AddedSceneCount, 1);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>360</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    return true;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>361</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>}</pre></td>
 </tr><tr class="source-neutral">
@@ -2157,89 +2157,89 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>bool FHorizonTutorialMissingDependencyTest::RunTest(const FString&amp; Parameters)</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>368</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>{</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>369</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    FFixture Fixture(*this);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>370</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    if (!Fixture.Initialize()) return false;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>371</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    auto* System = Fixture.SpawnSystem();</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>372</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    if (!System) return false;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>373</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    System-&gt;SetCurrentTutorialIndex(73);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>374</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    const FRequestSnapshot Before(Fixture, *System);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>375</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    System-&gt;TutorialSceneClassList[0] = nullptr;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>376</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestFalse(TEXT(&quot;Null tutorial class is rejected&quot;), System-&gt;StartTutorialByIndex(0));</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>377</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    Before.ExpectUnchanged(Fixture, *System);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>378</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    System-&gt;TutorialSceneClassList[0] = AHorizonTutorialTestScene::StaticClass();</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-neutral">
   <td>379</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>    System-&gt;SetTestSceneManager(nullptr);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>380</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestFalse(TEXT(&quot;Missing manager is rejected&quot;), System-&gt;StartTutorialByIndex(0));</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>381</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestFalse(TEXT(&quot;Missing manager is not a running tutorial&quot;), System-&gt;IsTutorialRunning());</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>382</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    Before.ExpectUnchanged(Fixture, *System);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>383</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    return true;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>384</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>}</pre></td>
 </tr><tr class="source-neutral">
@@ -2272,54 +2272,54 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>bool FHorizonTutorialCreationFailureTest::RunTest(const FString&amp; Parameters)</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>391</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>{</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>392</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    FFixture Fixture(*this);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>393</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    if (!Fixture.Initialize()) return false;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>394</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    auto* System = Fixture.SpawnSystem();</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>395</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    if (!System) return false;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>396</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    System-&gt;SetCurrentTutorialIndex(73);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>397</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    System-&gt;TutorialSceneClassList[0] = AHorizonTutorialAbstractTestScene::StaticClass();</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>398</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    const FRequestSnapshot Before(Fixture, *System);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>399</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    AddExpectedErrorPlain(TEXT(&quot;SpawnActor failed because class HorizonTutorialAbstractTestScene is abstract&quot;));</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>400</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    AddExpectedErrorPlain(TEXT(&quot;Failed to spawn scene actor for class: HorizonTutorialAbstractTestScene&quot;));</pre></td>
 </tr><tr class="source-neutral">
@@ -2337,24 +2337,24 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>        // This non-null abstract class reaches ChangeScene&#x27;s failed-spawn ensure, not its null-class check.</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>404</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        FScopedChangeSceneEnsure ExpectedEnsure;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>405</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        TestFalse(TEXT(&quot;Real scene-creation failure is rejected&quot;), System-&gt;StartTutorialByIndex(0));</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>406</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>        ExpectedEnsureCount = ExpectedEnsure.GetHandledCount();</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>407</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    }</pre></td>
 </tr><tr class="source-neutral">
@@ -2362,34 +2362,34 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>    // ensure reports only once per process; an earlier case may already have consumed this call site.</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>409</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    AddInfo(FString::Printf(TEXT(&quot;Expected failed-spawn ensure count: %d&quot;), ExpectedEnsureCount));</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>410</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestTrue(TEXT(&quot;Failed-spawn ensure occurs at most once&quot;), ExpectedEnsureCount &lt;= 1);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>411</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestFalse(TEXT(&quot;Failed creation leaves no running tutorial&quot;), System-&gt;IsTutorialRunning());</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>412</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    Before.ExpectUnchanged(Fixture, *System);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>413</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    return true;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>414</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>}</pre></td>
 </tr><tr class="source-neutral">
@@ -2417,49 +2417,49 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>bool FHorizonTutorialNextOnExitTest::RunTest(const FString&amp; Parameters)</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>420</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>{</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>421</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    FFixture Fixture(*this);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>422</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    if (!Fixture.Initialize()) return false;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>423</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    auto* System = Fixture.SpawnSystem();</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>424</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    if (!System) return false;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>425</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    System-&gt;TutorialSceneClassList.Add(AHorizonTutorialTestScene::StaticClass());</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>426</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestTrue(TEXT(&quot;First tutorial is accepted&quot;), System-&gt;StartTutorialByIndex(0));</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>427</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    Fixture.Pump();</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>428</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    auto* First = Cast&lt;AHorizonTutorialTestScene&gt;(Fixture.Manager-&gt;GetTopScene());</pre></td>
 </tr><tr class="source-uncovered">
@@ -2467,34 +2467,34 @@ tbody tr:hover td {
   <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    if (!TestNotNull(TEXT(&quot;First tutorial is committed&quot;), First)) return false;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>430</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    const TSharedRef&lt;int32&gt; FirstExitCount = MakeShared&lt;int32&gt;(0);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>431</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    First-&gt;OnExitTutorialSceneDelegateNative.AddLambda([FirstExitCount]() { ++*FirstExitCount; });</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>432</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    First-&gt;FinishTutorialTask();</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>433</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestEqual(TEXT(&quot;Task completion advances the selected index once&quot;), System-&gt;GetCurrentTutorialIndex(), 1);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>434</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    Fixture.Pump();</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>435</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    auto* Second = Cast&lt;AHorizonTutorialTestScene&gt;(Fixture.Manager-&gt;GetTopScene());</pre></td>
 </tr><tr class="source-uncovered">
@@ -2502,44 +2502,44 @@ tbody tr:hover td {
   <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    if (!TestNotNull(TEXT(&quot;Next tutorial is committed after the pop completes&quot;), Second)) return false;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>437</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestTrue(TEXT(&quot;Next tutorial is a distinct instance&quot;), Second != First);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>438</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestEqual(TEXT(&quot;Outgoing tutorial exits once&quot;), *FirstExitCount, 1);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>439</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestEqual(TEXT(&quot;Next tutorial enters once&quot;), Second-&gt;EnterCount, 1);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>440</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestEqual(TEXT(&quot;Only the two sequenced scenes were created&quot;), Fixture.AddedSceneCount, 2);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>441</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestEqual(TEXT(&quot;Next tutorial retains its selected index&quot;), System-&gt;GetCurrentTutorialIndex(), 1);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>442</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestEqual(TEXT(&quot;Sequenced start leaves no unfinished queue work&quot;), Fixture.Manager-&gt;GetSceneEventList().Num(), 0);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>443</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    return true;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>444</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>}</pre></td>
 </tr><tr class="source-neutral">
@@ -2567,54 +2567,54 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>bool FHorizonTutorialFirstRunTest::RunTest(const FString&amp; Parameters)</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>450</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>{</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>451</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TStrongObjectPtr&lt;UHorizonGameInstanceTestDouble&gt; GameInstance(NewObject&lt;UHorizonGameInstanceTestDouble&gt;());</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>452</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    GameInstance-&gt;bAutoSave = false;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>453</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    if (!CheckFirstRunLaunch(*this, *GameInstance.Get(), true)) return false;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>454</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    UHorizonSaveGame* SaveGame = GameInstance-&gt;GetSaveGame();</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>455</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    if (!TestNotNull(TEXT(&quot;First-run startup materializes save state&quot;), SaveGame)) return false;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>456</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestTrue(TEXT(&quot;Startup preserves first-run until a successful write&quot;), SaveGame-&gt;bFirstAppRun);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>457</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestEqual(TEXT(&quot;Startup does not write&quot;), GameInstance-&gt;WriteCallCount, 0);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>458</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestEqual(TEXT(&quot;Default slot name is unchanged&quot;), SaveGame-&gt;SaveSlotName, FString(TEXT(&quot;HorizonSaveGame&quot;)));</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>459</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestEqual(TEXT(&quot;Default user index is unchanged&quot;), SaveGame-&gt;UserIndex, 0);</pre></td>
 </tr><tr class="source-neutral">
@@ -2622,29 +2622,29 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre></pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>461</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    GameInstance-&gt;bWriteSucceeds = false;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>462</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    GameInstance-&gt;SaveGame();</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>463</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestEqual(TEXT(&quot;Failed persistence attempts one write&quot;), GameInstance-&gt;WriteCallCount, 1);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>464</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestTrue(TEXT(&quot;Failed persistence preserves first-run eligibility&quot;), SaveGame-&gt;bFirstAppRun);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>465</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    if (!CheckFirstRunLaunch(*this, *GameInstance.Get(), true)) return false;</pre></td>
 </tr><tr class="source-neutral">
@@ -2652,69 +2652,69 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre></pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>467</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    GameInstance-&gt;bWriteSucceeds = true;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>468</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    GameInstance-&gt;SaveGame();</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>469</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestEqual(TEXT(&quot;Successful retry performs the second write&quot;), GameInstance-&gt;WriteCallCount, 2);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>470</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestFalse(TEXT(&quot;Successful persistence consumes first-run eligibility&quot;), SaveGame-&gt;bFirstAppRun);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>471</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TStrongObjectPtr&lt;UHorizonGameInstanceTestDouble&gt; ReloadedInstance(NewObject&lt;UHorizonGameInstanceTestDouble&gt;());</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>472</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    ReloadedInstance-&gt;bAutoSave = false;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-neutral">
   <td>473</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>    ReloadedInstance-&gt;bReturnLoadedSaveGame = true;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>474</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    ReloadedInstance-&gt;LoadedSaveGame = SaveGame;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>475</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    if (!CheckFirstRunLaunch(*this, *ReloadedInstance.Get(), false)) return false;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>476</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestTrue(TEXT(&quot;Reload selects the existing save object&quot;), ReloadedInstance-&gt;GetSaveGame() == SaveGame);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>477</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    TestEqual(TEXT(&quot;Reloaded startup does not rewrite the save&quot;), ReloadedInstance-&gt;WriteCallCount, 0);</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>478</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>    return true;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>479</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>}</pre></td>
 </tr><tr class="source-neutral">

@@ -304,7 +304,7 @@ tbody tr:hover td {
         <h1>HorizonSceneEvent.cpp</h1>
         <p>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Event/HorizonSceneEvent.cpp · Per-file coverage drilldown with source embedded at report generation time when resolvable.</p>
       </div>
-      <div class="chip-row"><span class="chip">Line: 70.09%</span></div>
+      <div class="chip-row"><span class="chip">Line: 62.50%</span></div>
     </header>
     
 <nav class="breadcrumbs"><a href="../index.html">Coverage</a><span class="sep">/</span><a href="../modules/plugins-horizonframeworkplugin-source-horizonfra-9c28051e0357.html">Plugins/HorizonFrameworkPlugin/Source/HorizonFramework</a><span class="sep">/</span><span>HorizonSceneEvent.cpp</span></nav>
@@ -313,7 +313,7 @@ tbody tr:hover td {
   <h2>File overview</h2>
   <div class="card-grid">
     <div class="card"><span class="label">Module</span><div class="value compact">Plugins/HorizonFrameworkPlugin/Source/HorizonFramework</div></div>
-    <div class="card"><span class="label">Line coverage</span><div class="value metric-warn">70.09%</div></div>
+    <div class="card"><span class="label">Line coverage</span><div class="value metric-bad">62.50%</div></div>
     
   </div>
 </section>
@@ -462,9 +462,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>bool UHorizonSceneEvent::ValidatePendingScenes()</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>29</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>{</pre></td>
 </tr><tr class="source-neutral">
@@ -472,9 +472,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>	AHorizonSceneBase* PendingScene = nullptr;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>31</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>	if (ESceneEvent::WaitTransInNext == SceneEventEnum)</pre></td>
 </tr><tr class="source-neutral">
@@ -482,19 +482,19 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>	{</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>33</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>		PendingScene = TransInScene;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>34</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>	}</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>35</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>	else if (ESceneEvent::WaitTransOutCurrent == SceneEventEnum)</pre></td>
 </tr><tr class="source-neutral">
@@ -547,9 +547,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>		|| PendingScene-&gt;IsActorBeingDestroyed()</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>46</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>		|| !PendingScene-&gt;IsSceneRunning())</pre></td>
 </tr><tr class="source-neutral">
@@ -557,14 +557,14 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>	{</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>48</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>		Cancel();</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>49</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>		return false;</pre></td>
 </tr><tr class="source-neutral">
@@ -582,9 +582,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>	return true;</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>53</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>}</pre></td>
 </tr><tr class="source-neutral">
@@ -652,9 +652,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>	AHorizonSceneManager* SceneManager = SceneSystemWeakPtr.Get();</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-neutral">
   <td>67</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>	AHorizonSceneBase* Scene = TransInScene;</pre></td>
 </tr><tr class="source-covered">
@@ -737,9 +737,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>{</pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-neutral">
   <td>84</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>	UUserWidget* pResult = nullptr;</pre></td>
 </tr><tr class="source-uncovered">
@@ -842,9 +842,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>{</pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-neutral">
   <td>105</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>	UUserWidget* pResult = nullptr;</pre></td>
 </tr><tr class="source-uncovered">
@@ -857,9 +857,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>	{</pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-neutral">
   <td>108</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>		pResult = TransOutScene-&gt;GetUserWidgetObject();</pre></td>
 </tr><tr class="source-neutral">
@@ -1237,9 +1237,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>		{</pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-neutral">
   <td>184</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>			Cancel();</pre></td>
 </tr><tr class="source-neutral">
@@ -1262,9 +1262,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>	{</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>189</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>		TransOutFinished();</pre></td>
 </tr><tr class="source-neutral">
@@ -1272,9 +1272,9 @@ tbody tr:hover td {
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>	}</pre></td>
-</tr><tr class="source-covered">
+</tr><tr class="source-uncovered">
   <td>191</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>}</pre></td>
 </tr><tr class="source-neutral">

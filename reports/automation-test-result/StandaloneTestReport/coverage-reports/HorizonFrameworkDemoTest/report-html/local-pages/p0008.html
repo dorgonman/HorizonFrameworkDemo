@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HorizonTutorialScene.cpp Coverage</title>
+  <title>HorizonStaticMeshComponent.cpp Coverage</title>
   <style>
 :root {
   color-scheme: light dark;
@@ -301,19 +301,19 @@ tbody tr:hover td {
     <header class="hero">
       <div>
         <p class="eyebrow">Kano C++ Test Reports</p>
-        <h1>HorizonTutorialScene.cpp</h1>
-        <p>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Actor/Scene/HorizonTutorialScene.cpp · Per-file coverage drilldown with source embedded at report generation time when resolvable.</p>
+        <h1>HorizonStaticMeshComponent.cpp</h1>
+        <p>Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Component/HorizonStaticMeshComponent.cpp · Per-file coverage drilldown with source embedded at report generation time when resolvable.</p>
       </div>
-      <div class="chip-row"><span class="chip">Line: 38.10%</span></div>
+      <div class="chip-row"><span class="chip">Line: 40.00%</span></div>
     </header>
     
-<nav class="breadcrumbs"><a href="../index.html">Coverage</a><span class="sep">/</span><a href="../modules/plugins-horizonframeworkplugin-source-horizonfra-9c28051e0357.html">Plugins/HorizonFrameworkPlugin/Source/HorizonFramework</a><span class="sep">/</span><span>HorizonTutorialScene.cpp</span></nav>
+<nav class="breadcrumbs"><a href="../index.html">Coverage</a><span class="sep">/</span><a href="../modules/plugins-horizonframeworkplugin-source-horizonfra-9c28051e0357.html">Plugins/HorizonFrameworkPlugin/Source/HorizonFramework</a><span class="sep">/</span><span>HorizonStaticMeshComponent.cpp</span></nav>
 
 <section class="section">
   <h2>File overview</h2>
   <div class="card-grid">
     <div class="card"><span class="label">Module</span><div class="value compact">Plugins/HorizonFrameworkPlugin/Source/HorizonFramework</div></div>
-    <div class="card"><span class="label">Line coverage</span><div class="value metric-bad">38.10%</div></div>
+    <div class="card"><span class="label">Line coverage</span><div class="value metric-bad">40.00%</div></div>
     
   </div>
 </section>
@@ -351,147 +351,147 @@ tbody tr:hover td {
   <td>6</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;Actor/Scene/HorizonTutorialScene.h&quot;</pre></td>
+  <td><pre>#include &quot;Component/HorizonStaticMeshComponent.h&quot;</pre></td>
 </tr><tr class="source-neutral">
   <td>7</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include &quot;HorizonFrameworkPrivate.h&quot;</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>8</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonStaticMeshComponent)</pre></td>
 </tr><tr class="source-neutral">
   <td>9</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonTutorialScene)</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>10</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>void UHorizonStaticMeshComponent::OnRegister()</pre></td>
+</tr><tr class="source-covered">
   <td>11</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>void AHorizonTutorialScene::OnEnter()</pre></td>
-</tr><tr class="source-uncovered">
-  <td>12</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>{</pre></td>
-</tr><tr class="source-uncovered">
-  <td>13</td>
-  <td class="blame-cell no-blame">0</td>
+</tr><tr class="source-covered">
+  <td>12</td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	Super::OnEnter();</pre></td>
+  <td><pre>	Super::OnRegister();</pre></td>
+</tr><tr class="source-neutral">
+  <td>13</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	//if (MaterialInstanceDynamicList.Contains(nullptr) || MaterialInstanceDynamicList.Num() == 0)</pre></td>
 </tr><tr class="source-neutral">
   <td>14</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>}</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	{</pre></td>
+</tr><tr class="source-covered">
   <td>15</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>		GenerateDynamicMaterialList();</pre></td>
 </tr><tr class="source-neutral">
   <td>16</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>void AHorizonTutorialScene::OnExit()</pre></td>
-</tr><tr class="source-uncovered">
+  <td><pre>	}</pre></td>
+</tr><tr class="source-covered">
   <td>17</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>{</pre></td>
-</tr><tr class="source-uncovered">
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
   <td>18</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	Super::OnExit();</pre></td>
-</tr><tr class="source-uncovered">
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
   <td>19</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	OnExitTutorialSceneDelegate.Broadcast();</pre></td>
-</tr><tr class="source-uncovered">
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
   <td>20</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	OnExitTutorialSceneDelegateNative.Broadcast();</pre></td>
+  <td><pre>void UHorizonStaticMeshComponent::GenerateDynamicMaterialList()</pre></td>
 </tr><tr class="source-uncovered">
   <td>21</td>
   <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>}</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>{</pre></td>
+</tr><tr class="source-uncovered">
   <td>22</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	MaterialInstanceDynamicList.Empty();</pre></td>
 </tr><tr class="source-neutral">
   <td>23</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre></pre></td>
-</tr><tr class="source-neutral">
+</tr><tr class="source-uncovered">
   <td>24</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	for (int i = 0; i &lt; GetNumMaterials(); i++)</pre></td>
 </tr><tr class="source-neutral">
   <td>25</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>void AHorizonTutorialScene::FinishTutorialTask()</pre></td>
-</tr><tr class="source-covered">
+  <td><pre>	{</pre></td>
+</tr><tr class="source-uncovered">
   <td>26</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>{</pre></td>
-</tr><tr class="source-covered">
+  <td><pre>		UMaterialInstanceDynamic* pMID = CreateDynamicMaterialInstance(i, GetMaterial(i));</pre></td>
+</tr><tr class="source-uncovered">
   <td>27</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	bTutorialTaskFinished = true;</pre></td>
-</tr><tr class="source-covered">
+  <td><pre>		MaterialInstanceDynamicList.Add(pMID);</pre></td>
+</tr><tr class="source-neutral">
   <td>28</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	OnTutorialTaskFinishedDelegate.Broadcast();</pre></td>
-</tr><tr class="source-covered">
+  <td><pre>	}</pre></td>
+</tr><tr class="source-uncovered">
   <td>29</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	OnTutorialTaskFinishedDelegateNative.Broadcast();</pre></td>
-</tr><tr class="source-covered">
-  <td>30</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
   <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>30</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>31</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>bool AHorizonTutorialScene::IsTutorialTaskFinished() </pre></td>
-</tr><tr class="source-uncovered">
+  <td><pre>#if WITH_EDITOR</pre></td>
+</tr><tr class="source-neutral">
   <td>32</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>void UHorizonStaticMeshComponent::PostEditChangeProperty(FPropertyChangedEvent&amp; PropertyChangedEvent)</pre></td>
+</tr><tr class="source-neutral">
+  <td>33</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>{</pre></td>
-</tr><tr class="source-uncovered">
-  <td>33</td>
-  <td class="blame-cell no-blame">0</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	return bTutorialTaskFinished; </pre></td>
-</tr><tr class="source-uncovered">
+</tr><tr class="source-neutral">
   <td>34</td>
-  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>}</pre></td>
+  <td><pre>	Super::PostEditChangeProperty(PropertyChangedEvent);</pre></td>
 </tr><tr class="source-neutral">
   <td>35</td>
   <td class="blame-cell no-blame"></td>
@@ -501,57 +501,37 @@ tbody tr:hover td {
   <td>36</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	FName PropertyName = (PropertyChangedEvent.Property != nullptr) ? PropertyChangedEvent.Property-&gt;GetFName() : NAME_None;</pre></td>
 </tr><tr class="source-neutral">
   <td>37</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	if (PropertyName == TEXT(&quot;StaticMesh&quot;)) //GET_MEMBER_NAME_CHECKED(UHorizonStaticMeshComponent, StaticMesh)</pre></td>
 </tr><tr class="source-neutral">
   <td>38</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>void AHorizonTutorialScene::SetTutorialSystem(AHorizonTutorialSystem* InTutorialSystem)</pre></td>
-</tr><tr class="source-covered">
+  <td><pre>	{</pre></td>
+</tr><tr class="source-neutral">
   <td>39</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>{</pre></td>
-</tr><tr class="source-covered">
+  <td><pre>		GenerateDynamicMaterialList();</pre></td>
+</tr><tr class="source-neutral">
   <td>40</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	TutorialSystem = InTutorialSystem;</pre></td>
+  <td><pre>	}</pre></td>
 </tr><tr class="source-neutral">
   <td>41</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-covered">
-  <td>42</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
   <td><pre>}</pre></td>
 </tr><tr class="source-neutral">
-  <td>43</td>
+  <td>42</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>AHorizonTutorialSystem* AHorizonTutorialScene::GetTutorialSystem()</pre></td>
-</tr><tr class="source-uncovered">
-  <td>44</td>
-  <td class="blame-cell no-blame">0</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>{</pre></td>
-</tr><tr class="source-uncovered">
-  <td>45</td>
-  <td class="blame-cell no-blame">0</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	return TutorialSystem;</pre></td>
-</tr><tr class="source-uncovered">
-  <td>46</td>
-  <td class="blame-cell no-blame">0</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>}</pre></td>
+  <td><pre>#endif</pre></td>
 </tr></tbody>
   </table>
 </section>
@@ -559,8 +539,8 @@ tbody tr:hover td {
 <section class="section">
   <h2>Source lookup</h2>
   <p>Status: <strong>embedded</strong></p>
-  <p>Resolved path hint: <code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Plugins\HorizonFrameworkPlugin\Source\HorizonFramework\Private\Actor\Scene\HorizonTutorialScene.cpp</code></p>
-  <details><summary>Tried paths</summary><ul><li><code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Mount\s\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Plugins\HorizonFrameworkPlugin\Source\HorizonFramework\Private\Actor\Scene\HorizonTutorialScene.cpp</code></li><li><code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Plugins\HorizonFrameworkPlugin\Source\HorizonFramework\Private\Actor\Scene\HorizonTutorialScene.cpp</code></li><li><code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Source\HorizonFramework\Private\Actor\Scene\HorizonTutorialScene.cpp</code></li></ul></details>
+  <p>Resolved path hint: <code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Plugins\HorizonFrameworkPlugin\Source\HorizonFramework\Private\Component\HorizonStaticMeshComponent.cpp</code></p>
+  <details><summary>Tried paths</summary><ul><li><code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Mount\s\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Plugins\HorizonFrameworkPlugin\Source\HorizonFramework\Private\Component\HorizonStaticMeshComponent.cpp</code></li><li><code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Plugins\HorizonFrameworkPlugin\Source\HorizonFramework\Private\Component\HorizonStaticMeshComponent.cpp</code></li><li><code>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Source\HorizonFramework\Private\Component\HorizonStaticMeshComponent.cpp</code></li></ul></details>
 </section>
 <p class="footer"><a href="../index.html">Back to coverage index</a> · <a href="../modules/plugins-horizonframeworkplugin-source-horizonfra-9c28051e0357.html">Back to module</a></p>
 

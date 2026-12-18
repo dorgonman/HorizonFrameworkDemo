@@ -1,0 +1,268 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonSceneBase.h</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+// Created by dorgon, All Rights Reserved. 
+// Date of intended publication: 2018/02/21
+// email: dorgonman@hotmail.com
+// blog: dorgon.horizon-studio.net
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "Blueprint/UserWidget.h"
+#include "HorizonSceneBase.generated.h"
+
+
+
+
+enum class EHorizonSceneBaseStatusEnum : uint8
+{
+	Init,
+	TransIn,
+	TickScene,
+	TransOut,
+	Finished
+};
+
+class AHorizonSceneManager;
+
+
+UCLASS(NotPlaceable)
+class HORIZONFRAMEWORK_API AHorizonSceneBase : public AActor
+{
+public:
+<span style = "background-color:#dfd">	GENERATED_BODY()</span>
+	DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnHorizonSceneEvent);
+	DECLARE_MULTICAST_DELEGATE(FOnHorizonSceneEventNative);
+#if 1 // override
+public:
+	// Sets default values for this actor's properties
+	AHorizonSceneBase();
+
+
+protected:
+	// Called when the game starts or when spawned
+	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
+
+public:	
+	// Called every frame
+	virtual void Tick(float InDeltaTime) override;
+
+#endif // override
+
+
+
+
+#if 1 // Scene Framework
+public:
+	virtual void Init(AHorizonSceneManager* pSceneManager);
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Framework|ScenBase|UI")
+	AHorizonSceneManager* GetSceneManager();
+	virtual void Enter();
+	UFUNCTION(BlueprintImplementableEvent, Category = "HorizonPlugin|Framework|ScenBase", meta = (DisplayName = "Enter"))
+	void ReceiveEnter();
+	virtual void StartTransIn();
+	UFUNCTION(BlueprintImplementableEvent, Category = "HorizonPlugin|Framework|ScenBase", meta = (DisplayName = "StartTransIn"))
+	void ReceiveStartTransIn();
+
+	UFUNCTION(BlueprintImplementableEvent, Category = "HorizonPlugin|Framework|ScenBase", meta = (DisplayName = "TransInFinished"))
+	void ReceiveTransInFinished();
+
+	virtual void OnEnter();
+	UFUNCTION(BlueprintImplementableEvent, Category = "HorizonPlugin|Framework|ScenBase", meta = (DisplayName = "OnEnter"))
+	void ReceiveOnEnter();
+
+	virtual void TickScene(float InDeltaSeconds);
+	UFUNCTION(BlueprintImplementableEvent, Category = "HorizonPlugin|Framework|ScenBase", meta = (DisplayName = "TickScene"))
+	void ReceiveTickScene(float InDeltaSeconds);
+
+	virtual void Exit();
+	UFUNCTION(BlueprintImplementableEvent, Category = "HorizonPlugin|Framework|ScenBase", meta = (DisplayName = "Exit"))
+	void ReceiveExit();
+
+	virtual void StartTransOut();
+	UFUNCTION(BlueprintImplementableEvent, Category = "HorizonPlugin|Framework|ScenBase", meta = (DisplayName = "StartTransOut"))
+	void ReceiveStartTransOut();
+
+
+
+	UFUNCTION(BlueprintImplementableEvent, Category = "HorizonPlugin|Framework|ScenBase", meta = (DisplayName = "TransOutFinished"))
+	void ReceiveTransOutFinished();
+
+	virtual void OnExit();
+	UFUNCTION(BlueprintImplementableEvent, Category = "HorizonPlugin|Framework|ScenBase", meta = (DisplayName = "OnExit"))
+	void ReceiveOnExit();
+
+#endif // Scene Framework
+
+#if 1 // Widget 
+public:
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Framework|ScenBase|UI")
+	FORCEINLINE TSubclassOf&lt;UUserWidget&gt; GetWidgetClass() const { return WidgetClass; }
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Framework|UI")
+	void SetWidgetClass(TSubclassOf&lt;UUserWidget&gt; InWidgetClass);
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Framework|ScenBase|UI")
+	UUserWidget* GetUserWidgetObject();
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Framework|ScenBase|UI")
+	virtual void InitWidget();
+	virtual void DestroyWidget();
+
+	virtual void SetUserWidgetClassByClassFinder(const FString&amp; InWidgetPath);
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Framework|ScenBase|UI")
+	virtual void EnableWidget(bool bInEnabled);
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Framework|ScenBase|UI")
+	virtual void SetWidgetVisibility(ESlateVisibility InVisiblity);
+
+
+#endif // Widget
+
+
+#if 1 // Widget Animation
+public:
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Framework|ScenBase|Animation")
+	virtual void PlayUserWidgetAnimation(const FName&amp; InAnimeName, float InStartAtTime = 0.0f, int32 InNumLoopsToPlay = 1, EUMGSequencePlayMode::Type InPlayMode = EUMGSequencePlayMode::Forward, float InPlaybackSpeed = 1.0f);
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Framework|ScenBase|Animation")
+	virtual bool IsUserWidgetAnimationFinished(const FName&amp; InAnimeName);
+
+
+	UFUNCTION(BlueprintPure, BlueprintNativeEvent, Category = "HorizonPlugin|Framework|ScenBase|Animation")
+	bool IsTransInFinished();
+	virtual bool IsTransInFinished_Implementation();
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Framework|ScenBase|Animation")
+	virtual bool IsTransInRunning();
+
+	UFUNCTION(BlueprintPure, BlueprintNativeEvent, Category = "HorizonPlugin|Framework|ScenBase|Animation")
+	bool IsTransOutFinished();
+	virtual bool IsTransOutFinished_Implementation();
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Framework|ScenBase|Animation")
+	virtual bool IsTransOutRunning();
+
+	UFUNCTION(BlueprintPure, BlueprintNativeEvent, Category = "HorizonPlugin|Framework|ScenBase|Animation")
+	bool IsAnyAnimationPlaying();
+	virtual bool IsAnyAnimationPlaying_Implementation();
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Framework|ScenBase|Animation")
+<span style = "background-color:#dfd">	virtual FName GetTransInAnimationName() { return TransInAnimationName; };</span>
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Framework|ScenBase|Animation")
+	virtual void SetTransInAnimationName(const FName&amp; InAnimeName);
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Framework|ScenBase|Animation")
+<span style = "background-color:#dfd">	virtual FName GetTransOutAnimationName() { return TransOutAnimationName; };</span>
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Framework|ScenBase|Animation")
+	virtual void SetTransOutAnimationName(const FName&amp; InAnimeName);
+
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Framework|ScenBase|Animation")
+	virtual bool IsSceneRunning();
+	
+#endif // Widget Animation
+
+
+#if 1 // Class Member
+public:
+	UPROPERTY(EditAnywhere, Category = "UI")
+	TSubclassOf&lt;UUserWidget&gt; WidgetClass;
+protected:
+	UPROPERTY(Transient, DuplicateTransient)
+<span style = "background-color:#dfd">	TObjectPtr&lt;UUserWidget&gt; Widget = nullptr;</span>
+	TWeakObjectPtr&lt;AHorizonSceneManager&gt; SceneManagerWeakPtr;
+public:
+	// Setup from SceneManager
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Player")
+<span style = "background-color:#dfd">	int32 ControllerID = 0;</span>
+	/* zorder for UMG UI */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "UI")
+	int32 zOrder = 0;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "UI")
+<span style = "background-color:#dfd">	bool bGreyOutWhenDisableWidget = true;</span>
+
+	// if cached only single instance of scene class will be created.
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "UI")
+	bool bShouldCache = false;
+private:
+	/**
+	* TransInAnimationName in UMG, please select from drop-down list in HorizonPlugin|Animation section
+	*/
+	UPROPERTY(VisibleAnywhere, Category = "Animation")
+	FName TransInAnimationName;
+	/**
+	* TransOutAnimationName in UMG, will play reverse if equal to TransInAnimationName
+	*/
+	UPROPERTY(VisibleAnywhere, Category = "Animation")
+	FName TransOutAnimationName;
+
+public:
+
+	UPROPERTY(BlueprintAssignable, Category = "HorizonPlugin|Framework|ScenBase|Delegate")
+	FOnHorizonSceneEvent OnStartTransIn;
+	FOnHorizonSceneEventNative OnStartTransInNative;
+	//callback when trans in finished
+	UPROPERTY(BlueprintAssignable, Category = "HorizonPlugin|Framework|ScenBase|Delegate")
+	FOnHorizonSceneEvent OnTransInFinished;
+	FOnHorizonSceneEventNative OnTransInFinishedNative;
+
+
+	UPROPERTY(BlueprintAssignable, Category = "HorizonPlugin|Framework|ScenBase|Delegate")
+	FOnHorizonSceneEvent OnStartTransOut;
+	FOnHorizonSceneEventNative OnStartTransOutNative;
+	//callback when trans out finished
+	UPROPERTY(BlueprintAssignable, Category = "HorizonPlugin|Framework|ScenBase|Delegate")
+	FOnHorizonSceneEvent OnTransOutFinished;
+	FOnHorizonSceneEventNative OnTransOutFinishedNative;
+
+	//callback when other scene pushed
+	UPROPERTY(BlueprintAssignable, Category = "HorizonPlugin|Framework|ScenBase|Delegate")
+	FOnHorizonSceneEvent OnTopToBack;
+	FOnHorizonSceneEventNative OnTopToBackNative;
+	//callback when other scene poped
+	UPROPERTY(BlueprintAssignable, Category = "HorizonPlugin|Framework|ScenBase|Delegate")
+	FOnHorizonSceneEvent OnBackToTop;
+	FOnHorizonSceneEventNative OnBackToTopNative;
+
+
+<span style = "background-color:#dfd">	bool bStartTransIn = false;</span>
+	bool bStartTransOut = false;
+private:
+	void FinalizeEnter();
+	void FinalizeExit();
+	void ForceFinalizeExit();
+
+	friend class AHorizonSceneManager;
+
+	EHorizonSceneBaseStatusEnum StatusEnum = EHorizonSceneBaseStatusEnum::Init;
+	bool bEnterFinalized = false;
+<span style = "background-color:#dfd">	bool bExitFinalized = false;</span>
+	bool bEnterFinalizationInProgress = false;
+<span style = "background-color:#dfd">	bool bExitFinalizationInProgress = false;</span>
+#endif // Class Member
+};</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>
