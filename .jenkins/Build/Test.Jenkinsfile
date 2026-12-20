@@ -15,6 +15,7 @@ pipeline {
         KANOBUILD_GAUNTLET_ADDITIONAL_COMMAND_LINE = '-noshaderworker'
         KANOBUILD_GAUNTLET_TEST_NODE_NAME = 'HorizonFrameworkDemoTest'
         KANOBUILD_ALLOW_EXTERNAL_GAUNTLET_TEST_NODE = '1'
+        KANOBUILD_ADDITIONAL_COOKER_OPTIONS = '-ini:Engine:[Core.Log]:LogDerivedDataCache=Verbose -ini:Engine:[Core.Log]:LogZenServiceInstance=Verbose -abslog=C:/Users/dorgo/AppData/Local/Temp/astra-ddc-canary-verbose.log'
     }
 
     triggers {
