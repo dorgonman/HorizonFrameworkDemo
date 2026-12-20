@@ -15,7 +15,6 @@ pipeline {
         KANOBUILD_GAUNTLET_ADDITIONAL_COMMAND_LINE = '-noshaderworker'
         KANOBUILD_GAUNTLET_TEST_NODE_NAME = 'HorizonFrameworkDemoTest'
         KANOBUILD_ALLOW_EXTERNAL_GAUNTLET_TEST_NODE = '1'
-        KANOBUILD_ADDITIONAL_COOKER_OPTIONS = '-ini:Engine:[Core.Log]:LogDerivedDataCache=Verbose -ini:Engine:[Core.Log]:LogZenServiceInstance=Verbose -DDC=(ProjectPak,InstalledProjectPak,EnginePak=InstalledEnginePak,EnterprisePak,ZenLocal,InstalledLocal(PromptIfMissing=false),ZenShared,Cloud)'
     }
 
     triggers {
