@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
-<coverage line-rate="0.5876" branch-rate="0.0000" complexity="0" branches-covered="0" branches-valid="0" timestamp="1797512649" lines-covered="1449" lines-valid="2466" version="0">
-  <sources><source>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package</source></sources><packages><package name="E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Intermediate\BuildArtifacts\BuildPackage\Win64\main\5.9.1.331\Development\Standalone\HorizonFrameworkDemo\Binaries\Win64\HorizonFrameworkDemo.exe" line-rate="0.5876" branch-rate="0.0000" complexity="0" lines-covered="1449" lines-valid="2466" branches-covered="0" branches-valid="0">
+<coverage line-rate="0.5876" branch-rate="0.0000" complexity="0" branches-covered="0" branches-valid="0" timestamp="1798117467" lines-covered="1449" lines-valid="2466" version="0">
+  <sources><source>E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package</source></sources><packages><package name="E:\jenkins_ws\HorizonPlugin\HorizonFrameworkDemo\Package\Intermediate\BuildArtifacts\BuildPackage\Win64\main\5.9.1.341\Development\Standalone\HorizonFrameworkDemo\Binaries\Win64\HorizonFrameworkDemo.exe" line-rate="0.5876" branch-rate="0.0000" complexity="0" lines-covered="1449" lines-valid="2466" branches-covered="0" branches-valid="0">
       <classes><class name="HorizonSceneManager.cpp" filename="Mount/s/jenkins_ws/HorizonPlugin/HorizonFrameworkDemo/Package/Plugins/HorizonFrameworkPlugin/Source/HorizonFramework/Private/Actor/HorizonSceneManager.cpp" line-rate="0.5580" branch-rate="0.0000" complexity="0" lines-covered="226" lines-valid="405" branches-covered="0" branches-valid="0">
           <methods />
           <lines>
