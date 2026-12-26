@@ -1,34 +1,34 @@
 <?xml version='1.0' encoding='utf-8'?>
-<testsuite name="Unreal Automation" tests="31" failures="0" errors="0" skipped="0" time="0.989361">
-  <testcase classname="Plugin.HorizonFramework.GameInstance.Delegates" name="Plugin.HorizonFramework.GameInstance.Delegates.IdempotentRegistration" time="0.030720" />
-  <testcase classname="Plugin.HorizonFramework.GameInstance.SaveGame" name="Plugin.HorizonFramework.GameInstance.SaveGame.AutosaveRequiresMaterialization" time="0.026352" />
-  <testcase classname="Plugin.HorizonFramework.GameInstance.SaveGame" name="Plugin.HorizonFramework.GameInstance.SaveGame.FirstRunRollback" time="0.010283" />
-  <testcase classname="Plugin.HorizonFramework.GameInstance.SaveGame" name="Plugin.HorizonFramework.GameInstance.SaveGame.MaterializationDoesNotWrite" time="0.009282" />
-  <testcase classname="Plugin.HorizonFramework.Materials" name="Plugin.HorizonFramework.Materials.CallerAssignedSharedMID" time="0.041051" />
-  <testcase classname="Plugin.HorizonFramework.Materials" name="Plugin.HorizonFramework.Materials.IntentionalSourceReplacement" time="0.029007" />
-  <testcase classname="Plugin.HorizonFramework.Materials" name="Plugin.HorizonFramework.Materials.RuntimeRepeatedRegistration" time="0.021894" />
-  <testcase classname="Plugin.HorizonFramework.Scene lifecycle" name="Plugin.HorizonFramework.Scene lifecycle.cancels cached change completion when the scene transition callback clears the stack" time="0.161346" />
-  <testcase classname="Plugin.HorizonFramework.Scene lifecycle" name="Plugin.HorizonFramework.Scene lifecycle.clears the stack safely when an exit callback reenters clear" time="0.027600" />
-  <testcase classname="Plugin.HorizonFramework.Scene lifecycle" name="Plugin.HorizonFramework.Scene lifecycle.commits push top before event completion and preserves FIFO removal" time="0.043984" />
-  <testcase classname="Plugin.HorizonFramework.Scene lifecycle" name="Plugin.HorizonFramework.Scene lifecycle.does not commit a push after covered-scene teardown" time="0.021210" />
-  <testcase classname="Plugin.HorizonFramework.Scene lifecycle" name="Plugin.HorizonFramework.Scene lifecycle.does not enter a scene after reentrant manager teardown" time="0.020257" />
-  <testcase classname="Plugin.HorizonFramework.Scene lifecycle" name="Plugin.HorizonFramework.Scene lifecycle.finalizes clear-scene transitions exactly once with one atomic top change" time="0.034083" />
-  <testcase classname="Plugin.HorizonFramework.Scene lifecycle" name="Plugin.HorizonFramework.Scene lifecycle.notifies covered and revealed scenes on push and pop" time="0.059098" />
-  <testcase classname="Plugin.HorizonFramework.Scene lifecycle" name="Plugin.HorizonFramework.Scene lifecycle.rolls back a cached incoming scene when a covered-scene callback clears the stack" time="0.037061" />
-  <testcase classname="Plugin.HorizonFramework.Scene ownership" name="Plugin.HorizonFramework.Scene ownership.adopts caller-spawned scenes and tears them down with the manager" time="0.020584" />
-  <testcase classname="Plugin.HorizonFramework.Scene ownership" name="Plugin.HorizonFramework.Scene ownership.applies widget request data to instances without mutating native CDOs" time="0.049586" />
-  <testcase classname="Plugin.HorizonFramework.Scene ownership" name="Plugin.HorizonFramework.Scene ownership.cancels and drains an event whose scene is destroyed while waiting" time="0.018270" />
-  <testcase classname="Plugin.HorizonFramework.Scene ownership" name="Plugin.HorizonFramework.Scene ownership.cancels in-flight events when their manager is destroyed" time="0.023806" />
-  <testcase classname="Plugin.HorizonFramework.Scene ownership" name="Plugin.HorizonFramework.Scene ownership.clears cached scenes after they become inactive" time="0.029315" />
-  <testcase classname="Plugin.HorizonFramework.Scene ownership" name="Plugin.HorizonFramework.Scene ownership.keeps cached adoption exclusive to one manager and one instance" time="0.021817" />
-  <testcase classname="Plugin.HorizonFramework.Scene ownership" name="Plugin.HorizonFramework.Scene ownership.preserves pending and active cached scenes during normal cache clears" time="0.019872" />
-  <testcase classname="Plugin.HorizonFramework.Scene ownership" name="Plugin.HorizonFramework.Scene ownership.rejects duplicate pending cached transitions" time="0.017014" />
-  <testcase classname="Plugin.HorizonFramework.Scene ownership" name="Plugin.HorizonFramework.Scene ownership.rejects duplicate removal of the same pending scene" time="0.040293" />
-  <testcase classname="Plugin.HorizonFramework.Scene ownership" name="Plugin.HorizonFramework.Scene ownership.reuses one manager-owned direct cached scene without re-entering" time="0.041097" />
-  <testcase classname="Plugin.HorizonFramework.Scene ownership" name="Plugin.HorizonFramework.Scene ownership.reveals the previous scene when an active top is destroyed externally" time="0.019375" />
-  <testcase classname="Plugin.HorizonFramework.Scene ownership" name="Plugin.HorizonFramework.Scene ownership.uses manager ownership for events and spawned scenes" time="0.016104" />
-  <testcase classname="Plugin.HorizonFramework.Subsystem, data, and save contracts" name="Plugin.HorizonFramework.Subsystem, data, and save contracts.destroys subsystem-owned managers during deinitialization" time="0.032615" />
-  <testcase classname="Plugin.HorizonFramework.Subsystem, data, and save contracts" name="Plugin.HorizonFramework.Subsystem, data, and save contracts.keeps a fresh save observable as first-run and UObject-owned" time="0.023802" />
-  <testcase classname="Plugin.HorizonFramework.Subsystem, data, and save contracts" name="Plugin.HorizonFramework.Subsystem, data, and save contracts.keeps world subsystem manager identities stable" time="0.021299" />
-  <testcase classname="Plugin.HorizonFramework.Subsystem, data, and save contracts" name="Plugin.HorizonFramework.Subsystem, data, and save contracts.preserves public request and save defaults" time="0.021283" />
+<testsuite name="Unreal Automation" tests="31" failures="0" errors="0" skipped="0" time="0.972952">
+  <testcase classname="Plugin.HorizonFramework.GameInstance.Delegates" name="Plugin.HorizonFramework.GameInstance.Delegates.IdempotentRegistration" time="0.030363" />
+  <testcase classname="Plugin.HorizonFramework.GameInstance.SaveGame" name="Plugin.HorizonFramework.GameInstance.SaveGame.AutosaveRequiresMaterialization" time="0.026659" />
+  <testcase classname="Plugin.HorizonFramework.GameInstance.SaveGame" name="Plugin.HorizonFramework.GameInstance.SaveGame.FirstRunRollback" time="0.009751" />
+  <testcase classname="Plugin.HorizonFramework.GameInstance.SaveGame" name="Plugin.HorizonFramework.GameInstance.SaveGame.MaterializationDoesNotWrite" time="0.007845" />
+  <testcase classname="Plugin.HorizonFramework.Materials" name="Plugin.HorizonFramework.Materials.CallerAssignedSharedMID" time="0.042787" />
+  <testcase classname="Plugin.HorizonFramework.Materials" name="Plugin.HorizonFramework.Materials.IntentionalSourceReplacement" time="0.030085" />
+  <testcase classname="Plugin.HorizonFramework.Materials" name="Plugin.HorizonFramework.Materials.RuntimeRepeatedRegistration" time="0.022044" />
+  <testcase classname="Plugin.HorizonFramework.Scene lifecycle" name="Plugin.HorizonFramework.Scene lifecycle.cancels cached change completion when the scene transition callback clears the stack" time="0.160916" />
+  <testcase classname="Plugin.HorizonFramework.Scene lifecycle" name="Plugin.HorizonFramework.Scene lifecycle.clears the stack safely when an exit callback reenters clear" time="0.027814" />
+  <testcase classname="Plugin.HorizonFramework.Scene lifecycle" name="Plugin.HorizonFramework.Scene lifecycle.commits push top before event completion and preserves FIFO removal" time="0.041294" />
+  <testcase classname="Plugin.HorizonFramework.Scene lifecycle" name="Plugin.HorizonFramework.Scene lifecycle.does not commit a push after covered-scene teardown" time="0.022027" />
+  <testcase classname="Plugin.HorizonFramework.Scene lifecycle" name="Plugin.HorizonFramework.Scene lifecycle.does not enter a scene after reentrant manager teardown" time="0.019464" />
+  <testcase classname="Plugin.HorizonFramework.Scene lifecycle" name="Plugin.HorizonFramework.Scene lifecycle.finalizes clear-scene transitions exactly once with one atomic top change" time="0.031221" />
+  <testcase classname="Plugin.HorizonFramework.Scene lifecycle" name="Plugin.HorizonFramework.Scene lifecycle.notifies covered and revealed scenes on push and pop" time="0.059304" />
+  <testcase classname="Plugin.HorizonFramework.Scene lifecycle" name="Plugin.HorizonFramework.Scene lifecycle.rolls back a cached incoming scene when a covered-scene callback clears the stack" time="0.036391" />
+  <testcase classname="Plugin.HorizonFramework.Scene ownership" name="Plugin.HorizonFramework.Scene ownership.adopts caller-spawned scenes and tears them down with the manager" time="0.019630" />
+  <testcase classname="Plugin.HorizonFramework.Scene ownership" name="Plugin.HorizonFramework.Scene ownership.applies widget request data to instances without mutating native CDOs" time="0.051123" />
+  <testcase classname="Plugin.HorizonFramework.Scene ownership" name="Plugin.HorizonFramework.Scene ownership.cancels and drains an event whose scene is destroyed while waiting" time="0.016575" />
+  <testcase classname="Plugin.HorizonFramework.Scene ownership" name="Plugin.HorizonFramework.Scene ownership.cancels in-flight events when their manager is destroyed" time="0.022041" />
+  <testcase classname="Plugin.HorizonFramework.Scene ownership" name="Plugin.HorizonFramework.Scene ownership.clears cached scenes after they become inactive" time="0.028993" />
+  <testcase classname="Plugin.HorizonFramework.Scene ownership" name="Plugin.HorizonFramework.Scene ownership.keeps cached adoption exclusive to one manager and one instance" time="0.023247" />
+  <testcase classname="Plugin.HorizonFramework.Scene ownership" name="Plugin.HorizonFramework.Scene ownership.preserves pending and active cached scenes during normal cache clears" time="0.016999" />
+  <testcase classname="Plugin.HorizonFramework.Scene ownership" name="Plugin.HorizonFramework.Scene ownership.rejects duplicate pending cached transitions" time="0.016005" />
+  <testcase classname="Plugin.HorizonFramework.Scene ownership" name="Plugin.HorizonFramework.Scene ownership.rejects duplicate removal of the same pending scene" time="0.039847" />
+  <testcase classname="Plugin.HorizonFramework.Scene ownership" name="Plugin.HorizonFramework.Scene ownership.reuses one manager-owned direct cached scene without re-entering" time="0.040193" />
+  <testcase classname="Plugin.HorizonFramework.Scene ownership" name="Plugin.HorizonFramework.Scene ownership.reveals the previous scene when an active top is destroyed externally" time="0.018991" />
+  <testcase classname="Plugin.HorizonFramework.Scene ownership" name="Plugin.HorizonFramework.Scene ownership.uses manager ownership for events and spawned scenes" time="0.015495" />
+  <testcase classname="Plugin.HorizonFramework.Subsystem, data, and save contracts" name="Plugin.HorizonFramework.Subsystem, data, and save contracts.destroys subsystem-owned managers during deinitialization" time="0.032067" />
+  <testcase classname="Plugin.HorizonFramework.Subsystem, data, and save contracts" name="Plugin.HorizonFramework.Subsystem, data, and save contracts.keeps a fresh save observable as first-run and UObject-owned" time="0.024345" />
+  <testcase classname="Plugin.HorizonFramework.Subsystem, data, and save contracts" name="Plugin.HorizonFramework.Subsystem, data, and save contracts.keeps world subsystem manager identities stable" time="0.021184" />
+  <testcase classname="Plugin.HorizonFramework.Subsystem, data, and save contracts" name="Plugin.HorizonFramework.Subsystem, data, and save contracts.preserves public request and save defaults" time="0.018253" />
 </testsuite>

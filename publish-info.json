@@ -1,6 +1,8 @@
 {
-  "publishDisplayName": "[build-pages] deploy-HorizonFrameworkDemo.5.9.1.341.nupkg-31",
-  "releaseVersion": "[build-pages] deploy-HorizonFrameworkDemo.5.9.1.341.nupkg-31",
-  "publishedAtUtc": "2026-12-25 03:39:54 UTC",
-  "publishedAtIso8601": "2026-12-25T03:39:54Z"
+  "packageId": "HorizonFrameworkDemo",
+  "packageVersion": "5.9.1.341",
+  "publishDisplayName": "[build-pages] deploy-HorizonFrameworkDemo.5.9.1.341.nupkg-32",
+  "publishedAtIso8601": "2026-12-26T05:36:41Z",
+  "publishedAtUtc": "2026-12-26 05:36:41 UTC",
+  "releaseVersion": "[build-pages] deploy-HorizonFrameworkDemo.5.9.1.341.nupkg-32"
 }
