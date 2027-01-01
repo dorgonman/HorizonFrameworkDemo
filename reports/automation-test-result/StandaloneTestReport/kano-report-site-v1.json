@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "contractId": "kano-report-site-v1",
   "title": "Win64-Standalone Development Standalone Report",
-  "generatedAt": "2026-12-25T13:07:54Z",
+  "generatedAt": "2027-01-01T05:15:26Z",
   "reportRoot": "StandaloneTestReport",
   "cards": [
     {
@@ -74,17 +74,16 @@
       "id": "raw-gauntlet-report",
       "title": "Raw Gauntlet report",
       "kind": "raw-evidence",
-      "status": "present",
+      "status": "missing",
       "required": true,
-      "sourcePath": "Result/index.html",
+      "sourcePath": "Result/Report.json",
       "sourceFormat": "raw-gauntlet",
       "evidenceRole": "raw-test-evidence",
       "linkPolicy": {
         "relative": true,
-        "targetExists": true,
+        "targetExists": false,
         "publishWhenMissing": false
-      },
-      "href": "Result/index.html"
+      }
     },
     {
       "id": "screenshots",
@@ -122,7 +121,7 @@
       "kind": "parsed-report",
       "status": "present",
       "required": false,
-      "sourcePath": "ResultStatic/f/index.html",
+      "sourcePath": "ResultStatic/HorizonFrameworkDemoTest/index.html",
       "sourceFormat": "fallback-html",
       "evidenceRole": "fallback-human-report",
       "linkPolicy": {
@@ -130,7 +129,7 @@
         "targetExists": true,
         "publishWhenMissing": false
       },
-      "href": "ResultStatic/f/index.html"
+      "href": "ResultStatic/HorizonFrameworkDemoTest/index.html"
     }
   ],
   "exitCodeMatrix": [
